@@ -330,6 +330,17 @@ const RECIPES = [
   tip:"Our ranch is almost necessary on our fries — it may be the best combination in the restaurant."}
 ];
 
+/* BANQUET MENU — one of the set banquet menus (there are others). Transcribed off the
+   printed banquet sheet. Rendered as a closed accordion on the Food Menu tab. */
+const BANQUET_MENU={
+ title:"Banquet menu option",
+ courses:[
+  ["Salad",[["House Salad","with Peppercorn Ranch"]]],
+  ["Entree choices",[["6 oz Filet Mignon",""],["Salmon Filet","with Remoulade & Trinity Relish"],["Grilled Chicken Breast","with Harissa BBQ Sauce"]]],
+  ["Served with",[["Mashed Potatoes",""],["Grilled Asparagus",""]]],
+  ["Dessert platter",[["Seasonal selections of chef's favorites",""]]]],
+ rules:["Vegetarian options always available.","All steaks will be prepared medium rare."]
+};
 const DRESSINGS = ["House Vinaigrette (whole-grain mustard — the house dressing)","Orange Vinaigrette","Balsamic Vinaigrette","Maple Balsamic","Italian","French","Blue Cheese","Oil & Vinegar","Thousand Island","Caesar","Peppercorn Ranch"];
 
 

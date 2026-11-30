@@ -808,7 +808,7 @@ placeholder(D3, "each temperature, cut open",
   cards(s, [
     ["Steak 47", "$58", "A 4 oz filet base topped with a scallop and a shrimp, chopped asparagus and lobster meat around the plate, hollandaise drizzled by expo. Upgrade math: any filet goes 47 style for its price plus the $25 topping — 6 oz is $79, 10 oz is $104."],
     ["Filet & Lobster", "$105", "A 6 oz filet off the charbroiler, upgradeable to 10 oz, with a 5 oz South African lobster tail steamed gently so it never turns chewy. Menu marks GF."],
-    ["Filet & Scallops", "$82", "A 6 oz filet with two U-10 prosciutto-wrapped scallops, flash-seared hot and fast so they stay tender. The prosciutto means pork rides this plate."]
+    ["Filet & Scallops", "$82", "A 6 oz filet with two U-10 scallops, flash-seared hot and fast so they stay tender."]
   ], { cols: 3, top: 1.72, h: 2.4, bodyFs: 11.5 });
   pullNote(s, "Every steak order is an enhancement conversation:",
     "Oscar it, 47 it, tail it, butter it, mushroom it. Asked warmly, it reads as generosity, not sales.", 4.42);

@@ -256,7 +256,7 @@ Two standing rules. Every steak is **cooked with butter by default, and the kitc
 
 **Filet & Lobster — $105.** A 6 oz filet off the charbroiler (upgrade to 10 oz) with a 5 oz South African lobster tail, steamed gently so it never turns chewy. Menu marks GF.
 
-**Filet & Scallops — $82.** A 6 oz filet with two U-10 prosciutto-wrapped scallops, flash-seared hot and fast so they stay tender. The prosciutto means pork rides this plate.
+**Filet & Scallops — $82.** A 6 oz filet with two U-10 scallops, flash-seared hot and fast so they stay tender.
 
 **Ahi Tuna & Wagyu Beef — $68.** Four ounces of Hawaiian ahi crusted in black and white sesame with a hoisin glaze, plus a 4 oz Australian wagyu filet, sliced. Wasabi mash and asparagus under lemon beurre blanc. The pitch: eight ounces of top-shelf protein — one of the best values on the menu, and the easy step up from a 6 oz filet order.
 

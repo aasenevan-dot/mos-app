@@ -1203,7 +1203,7 @@
   "q": "What's the build on the Filet & Lobster?",
   "a": "6 oz filet with a 5 oz South African lobster tail",
   "w": [
-   "6 oz filet with two prosciutto-wrapped scallops",
+   "6 oz filet with two U-10 scallops",
    "6 oz Australian Wagyu filet with a 5 oz lobster tail",
    "6 oz filet with twin South African lobster tails"
   ],
@@ -1231,18 +1231,18 @@
  },
  {
   "q": "What comes with the filet on the Filet & Scallops?",
-  "a": "Two U-10 prosciutto-wrapped scallops",
+  "a": "Two U-10 scallops",
   "w": [
    "Two cajun-seared scallops over creamed corn",
-   "Three prosciutto-wrapped scallops",
+   "Three U-10 scallops",
    "Two scallops with asparagus and hollandaise"
   ],
-  "why": "6 oz filet with two U-10 prosciutto-wrapped scallops, flash-seared about two minutes so they stay tender.",
+  "why": "6 oz filet with two U-10 scallops, flash-seared about two minutes so they stay tender.",
   "t": "filet",
   "kind": "build",
   "use": 5,
   "diff": 2,
-  "src": "STEAK.entrees_steaks[Filet & Scallops].note: \"A 6 oz filet with two U-10 prosciutto-wrapped scallops, flash-seared hot and fast — about two minutes — so they stay tender.\" (distractors: archived Seared Blackened Scallops \"Two cajun-seared U10 scallops over creamed corn\"; Steak 47 topping \"scallop, lobster meat, asparagus, hollandaise\") [vfy: build/4-data-food.js]"
+  "src": "STEAK.entrees_steaks[Filet & Scallops].note: \"A 6 oz filet with two U-10 scallops, flash-seared hot and fast — about two minutes — so they stay tender.\" (distractors: archived Seared Blackened Scallops \"Two cajun-seared U10 scallops over creamed corn\"; Steak 47 topping \"scallop, lobster meat, asparagus, hollandaise\") [vfy: build/4-data-food.js]"
  },
  {
   "q": "Why is the Filet Mignon the most tender steak on the menu?",
@@ -1603,21 +1603,6 @@
   "use": 4,
   "diff": 2,
   "src": "STEAK.entrees_steaks[Filet & Lobster].note: \"A 6 oz filet off the charbroiler (upgrade to 10 oz)\" [vfy: build/4-data-food.js]"
- },
- {
-  "q": "Which allergen is on the Filet & Scallops but NOT the Filet & Lobster?",
-  "a": "Pork",
-  "w": [
-   "Shellfish",
-   "Dairy",
-   "Beef"
-  ],
-  "why": "The prosciutto on the scallops is pork. Both plates share beef, shellfish and dairy.",
-  "t": "filet",
-  "kind": "allergen",
-  "use": 4,
-  "diff": 2,
-  "src": "ALLERGEN.allergens[Filet & Scallops]: [beef, shellfish, pork, dairy] \"Prosciutto-wrapped scallops.\"; [Filet & Lobster]: [beef, shellfish, dairy] \"GF.\" [vfy: build/4-data-food.js allergen table]"
  },
  {
   "q": "A guest wants their 6 oz Filet Mignon '47 style.' Ring-in and total?",
@@ -1993,21 +1978,6 @@
   "use": 4,
   "diff": 2,
   "src": "SPECIALS_PAST[Steak 47 (as an entree)] $58: \"Off the current menu — pitch the Steak 47 TOPPING at $25 instead. Any filet goes 47 style for its price plus $25.\"; ENHANCE[Steak 47 topping] $25: \"Shrimp, scallop, lobster meat, asparagus, hollandaise.\" (4-data-food.js)"
- },
- {
-  "q": "Which filet plate carries a PORK flag?",
-  "a": "Filet & Scallops — $82",
-  "w": [
-   "Filet & Lobster — $105",
-   "Steak 47 topping — $25",
-   "Crab Oscar — $14"
-  ],
-  "why": "The two U-10 scallops are prosciutto-wrapped. A pork-free or halal guest needs to know before you ring it.",
-  "t": "filet",
-  "kind": "allergen",
-  "use": 4,
-  "diff": 2,
-  "src": "ALLERGEN[Filet & Scallops] $82: flags [beef, shellfish, pork, dairy] — \"Prosciutto-wrapped scallops.\"; ALLERGEN[Filet & Lobster] $105: [beef, shellfish, dairy]; ALLERGEN[Steak 47]: [beef, shellfish, allium, dairy, egg] \"Topping +$25.\"; ALLERGEN[Crab Oscar] $14: [crab, shellfish, dairy, egg, allium]; DIET[Halal]: \"Watch bacon and prosciutto sides.\" (4-data-food.js)"
  },
  {
   "q": "A guest asks, 'What's the PD?'",

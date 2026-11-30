@@ -7,6 +7,14 @@
    ============================================================ */
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
+const vm = require("vm");
+
+/* The cocktail slides read the live drink data, so a new cocktail menu reaches the
+   deck by re-running this script (then python3 mkslides.py). Never type drink names here. */
+const DRK = {};
+vm.runInNewContext(fs.readFileSync(__dirname + "/build/3-data-drinks.js", "utf8") +
+  ";this.COCKTAILS=COCKTAILS;this.DRINK_PITCH=DRINK_PITCH;", DRK);
+const byGrp = g => DRK.COCKTAILS.filter(c => c.grp === g);
 
 const WINE   = "59201C";   // deep burgundy — the dominant color
 const WINE2  = "7C2A24";
@@ -764,10 +772,10 @@ placeholder(D3, "each temperature, cut open",
 {
   const s = page("The Prime Cuts", "The big ones", D3);
   rows(s, [
-    ["•", "Australian Wagyu  32 oz $140.  ", "A ribeye that keeps the whole rib bone. The bone lets marrow render into the meat, a butteriness you can only get this way."],
+    ["•", "Australian Wagyu  32 oz $150.  ", "A ribeye that keeps the whole rib bone. The bone lets marrow render into the meat, a butteriness you can only get this way."],
     ["•", "Australian Wagyu Filet  6 oz $95 / 10 oz $135.  ", "Australian cattle crossbred with Japanese wagyu — even one generation lifts the marbling. Wagyu fat melts lower, so it runs juicy at rare. The easy level-up for a filet person."],
     ["•", "Japanese A5 Wagyu  $25 an ounce.  ", "Kagoshima Prefecture. Learn it as a story, not a spec sheet — see the next slide."],
-    ["•", "48 oz USDA Choice Porterhouse  $170.  ", "Not wagyu, and honest about it. About 22 oz of strip, 12 oz of filet, roughly a 10 oz bone. Two people split it for a manager-cut experience at a great value."],
+    ["•", "48 oz USDA Choice Porterhouse  $180.  ", "Not wagyu, and honest about it. About 22 oz of strip, 12 oz of filet, roughly a 10 oz bone. Two people split it for a manager-cut experience at a great value."],
     ["•", "Spinalis / Ribeye Cap  $14 an ounce, 6 oz minimum.  ", "The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. Spinalis Sunday runs it at $10 an ounce."],
     ["•", "45-Day 22 oz Dry-Aged Bone-In Ribeye.  ", "Forty-five days of cold moving air pulls moisture out and concentrates the beef while enzymes soften the connective tissue. Deep, nutty, brown-butter richness."]
   ], { top: 1.62, fs: 12 });
@@ -830,7 +838,7 @@ placeholder(D3, "each temperature, cut open",
     ["A5 and Porterhouse", "the manager slices",
       "Butcher block, Japanese knife, honing iron, gloves, rosemary salt. The manager slices and tells the story. Your job is a flawless setup and the Hanzo knives preset. The porterhouse, the spinalis, the Australian Wagyu and the A5 are all manager-cut tableside."],
     ["The smoke show", "+$3, huge reaction",
-      "The Smoked Draft Old Fashioned and the Pittsburghed Peach can be smoked. The bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table. Cheap theater, big payoff."]
+      "The Smoked Draft Old Fashioned can be smoked. The bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table. Cheap theater, big payoff."]
   ], { cols: 3, top: 1.72, h: 2.7, bodyFs: 11 });
   pullNote(s, "Mise en place is the whole job here.",
     "All the items a guest needs and none they don't. Presetting the next course sets the stage.", 4.72);
@@ -845,9 +853,9 @@ placeholder(D3, "every tableside setup, tray by tray",
     {
       head: "The four that typically always run",
       items: [
-        "48 oz USDA Choice Porterhouse — $170.",
+        "48 oz USDA Choice Porterhouse — $180.",
         "Spinalis / Ribeye Cap — $14 an ounce, $10 on Spinalis Sunday.",
-        "Australian Wagyu — 32 oz, $140.",
+        "Australian Wagyu — 32 oz, $150.",
         "45-Day Dry-Aged Bone-In Ribeye — 22 oz.",
         "They live on the cut board, not the printed menu — mentioning them makes a guest feel like an insider."
       ]
@@ -1274,19 +1282,9 @@ placeholder(D9, "the straight tequila page from Toast",
   "Never captured. El Charro and LALO are what we pour into cocktails — the straight shelf is a blank we quote from Toast until this lands.", "Document");
 
 {
-  const s = page("The cocktails", "The active summer specialty list", D9);
-  const list = [
-    ["Lemon Bay", "$15", "Lemon vodka, herbal liqueur, coupe, basil oil drip. Light, tart, herbal."],
-    ["Cactus Flower Mule", "$13", "Prickly pear vodka, lime, prickly pear puree, ginger beer, copper mug. Prickly pear can read watermelon, kiwi, strawberry, even bubble gum."],
-    ["Ruby & Jade", "$15", "Strawberry-kiwi infused LALO Blanco. Candy vibe, bright fruit."],
-    ["Chilean Sea Breeze", "$15", "El Charro Reposado, Ancho Reyes chile liqueur, pineapple, sweet and sour. The one for someone who wants to taste the alcohol."],
-    ["Pittsburghed Peach", "$17", "High West Campfire, peach, lemon, orange bitters. Lightly smoky — smokeable for +$3."],
-    ["Street Treat Spritz", "$18", "Watermelon vodka, limoncello, Prosecco, Tajin dust. Bubbly and fresh."],
-    ["Golden Hour", "$15", "Bacardi Limon, passionfruit, mango, lemon. Tropical and balanced."],
-    ["Sweet & Salty", "$13", "The Tito's grapefruit draft-style cocktail with the half-salt rim."],
-    ["Lychee Icee", "$15", "Bombay Sapphire, St-Germain, tonic over a frozen lychee-juice rock. The drier, floral one."]
-  ];
-  cards(s, list, { cols: 3, top: 1.72, h: 1.62, headFs: 13, bodyFs: 10 });
+  const s = page("The cocktails", "The seasonal specialty list", D9);
+  const list = byGrp("specialty").map(c => [c.n, c.p, c.desc]);
+  cards(s, list, { cols: 5, top: 1.72, h: 2.55, headFs: 12, bodyFs: 9.5 });
 }
 
 {
@@ -1294,28 +1292,16 @@ placeholder(D9, "the straight tequila page from Toast",
   twoCol(s,
     {
       head: "Signatures and dessert",
-      items: [
-        "Mo's Signature Old Fashioned $16 — Knob Creek, muddled cherry and orange.",
-        "Smoked Draft Old Fashioned $17 — Buffalo Trace, vanilla, bitters, smoked water on draft. Our one tap line, and the +$3 smoke show.",
-        "Mo's Manifest Manhattan $21 — Angel's Envy Rye, Luxardo cherries.",
-        "HMFIC $40 — Basil Hayden Rye, Peychaud's, absinthe rinse. A smoked tableside Sazerac and the most expensive cocktail on the list.",
-        "Coco Caramel Carajillo $20 · Esso Affo $18 — poured tableside by the FRONT server · Espresso Martini $17."
-      ]
+      items: byGrp("signature").map(c => `${c.n} ${c.p} — ${c.desc}`)
+        .concat([byGrp("dessert").map(c => `${c.n} ${c.p}`).join(" · ") + ". Esso Affo is poured tableside by the FRONT server."])
     },
     {
       head: "The recommendation lanes",
-      items: [
-        "Light and refreshing — Cactus Flower Mule, Lychee Icee, Lemon Bay.",
-        "Sweet and fruity — Ruby & Jade, Golden Hour, Street Treat.",
-        "Spicy tequila — Chilean Sea Breeze.",
-        "Whiskey but approachable — Pittsburghed Peach. Drier — Lychee Icee.",
-        "Classic steakhouse — the Old Fashioneds and the Manhattan.",
-        "Dessert — Carajillo or Esso Affo. No alcohol — Make-A-Mocktail or Bud Zero."
-      ]
+      items: DRK.DRINK_PITCH.map(r => `${r[0]} — ${r[1]}.`)
     },
-    { top: 1.72, fs: 11.5 });
+    { top: 1.72, fs: 10 });
   pullNote(s, "Bartenders get the recipe list.",
-    "It lives in the app's Drinks tab, builds and garnishes included, exactly as the itinerary wanted. Retired drinks are never promised without asking the bar first.", 5.62);
+    "It lives in the app's Drinks tab, builds and garnishes included, exactly as the itinerary wanted. When the menu changes, the old drinks come off every page.", 5.62);
 }
 
 {
@@ -1383,7 +1369,7 @@ placeholder(D9, "the straight tequila page from Toast",
 {
   const s = page("Beer, zero proof, coffee", "", D9);
   cards(s, [
-    ["Draft", "two facts", "The Smoked Draft Old Fashioned is our one confirmed tap line. Sweet & Salty is confirmed NOT on tap."],
+    ["Draft", "on tap", "The Smoked Draft Old Fashioned pours off the tap. Ask the bar what else is on tap tonight before you pitch it."],
     ["Bottles", "the range", "Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style."],
     ["Elysian Space Dust", "8.2%", "The strongest beer on the list. Know it — it gets asked."],
     ["Zero proof", "", "Bud Zero and the Make-A-Mocktail. Ask which lane: citrus, berry, tropical, herbal."],

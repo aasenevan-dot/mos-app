@@ -214,7 +214,7 @@ function drinkCard(c){
     <div class="crow"><div><div class="cname">${esc(c.n)}</div><div class="csub">${esc(c.sub||"")}</div></div><div class="cprice">${esc(c.p)}</div></div>
     <div class="cbody">${c.build?`<b>Build:</b> ${esc(c.build)}<br>`:""}${c.desc?`<b>${c.build?"Tastes like":"Say this"}:</b> ${esc(c.desc)}`:""}</div>
     ${c.garnish&&c.garnish!=="—"?`<div class="garnish"><b>Garnish:</b> ${esc(c.garnish)}</div>`:""}
-    ${c.note?`<div class="tags"><span class="tag ${c.cat==="verify"?"warn":""}">${esc(c.note)}</span></div>`:""}
+    ${c.note?`<div class="tags"><span class="tag">${esc(c.note)}</span></div>`:""}
   </div>`;
 }
 /* ---------- ONE DRINK LIST ----------
@@ -224,8 +224,7 @@ function drinkCard(c){
    shape the cocktails already use, so nothing on screen looks like a second system. */
 const DRINK_CATS=[["all","All drinks"],["cocktail","Cocktails"],["bourbon","Bourbon"],
   ["whiskey","Whiskey"],["scotch","Scotch"],["tequila","Tequila"],["cognac","Cognac"],
-  ["beer","Beer & seltzer"],["cordial","Cordials"],["nonalc","Coffee, Tea & Water"],
-  ["verify","Archive — off the menu"]];
+  ["beer","Beer & seltzer"],["cordial","Cordials"],["nonalc","Coffee, Tea & Water"]];
 const DRINK_BUDGETS=[["all","Any price"],["0-17","Under $18"],["18-35","$18–35"],
   ["36-9999","$35+"]];
 /* which filter chip each SPIRITS heading belongs under */
@@ -235,13 +234,13 @@ const SPIRIT_CAT={"Bourbon":"bourbon","Bardstown":"bourbon","High-End Whiskey":"
 /* rows that point somewhere else rather than name something pourable */
 const DRINK_NOTES=[
   ["Smoked Draft Old Fashioned","One of the two draft lines. It is in the list as a cocktail — the full build is on its card."],
-  ["Tito's and Cranberry","The other draft line. It pours ready off the tap."],
+  ["Anything else on tap?","Ask the bar what is pouring tonight before you pitch it."],
   ["Straight tequila list","The straight tequila shelf was never captured. Pull the current list from Toast before you quote one. El Charro and LALO are the two we pour into cocktails."]
 ];
 var DRINKS_ALL=[];
 function buildDrinkIndex(){
   const out=[];
-  COCKTAILS.forEach(c=>out.push({n:c.n,p:c.p,cat:c.grp==="verify"?"verify":"cocktail",
+  COCKTAILS.forEach(c=>out.push({n:c.n,p:c.p,cat:"cocktail",
     sub:c.base+(c.glass&&c.glass!=="—"?" · "+c.glass:""),build:c.build,desc:c.desc,
     garnish:c.garnish,note:c.note,grp:c.grp,from:COCKTAIL_GRPS.reduce((a,g)=>g[0]===c.grp?g[1]:a,"Cocktail")}));
   /* Pointer rows, not drinks: they made sense as the last line of their own table,
@@ -270,7 +269,7 @@ function renderDrinks(){
   /* Archived drinks stay OUT of "All drinks" — they are off the menu and people were
      reading them as orderable. They only appear when the Archive chip is picked. */
   const list=DRINKS_ALL.filter(d=>{
-    const inGrp = drinkFilter.grp==="all" ? d.cat!=="verify" : d.cat===drinkFilter.grp;
+    const inGrp = drinkFilter.grp==="all" || d.cat===drinkFilter.grp;
     if(!inGrp) return false;
     if(drinkFilter.price!=="all"){const v=drinkPrice(d); if(v<lo||v>hi) return false;}
     return !q||(d.n+d.build+d.garnish+d.desc+d.sub+d.from).toLowerCase().includes(q);
@@ -355,7 +354,7 @@ function smartPick(src,n){
     for(;j<pool.length-1;j++){r-=pool[j].k;if(r<=0)break;}
     out.push(pool[j].i);pool.splice(j,1);}
   return out;}
-const TOPIC_LABEL={seasonal:"Fall cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",vocab:"Vocab",garnish:"Garnish",price:"Price"};
+const TOPIC_LABEL={seasonal:"Seasonal cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",vocab:"Vocab",garnish:"Garnish",price:"Price"};
 function startQuiz(subset,bank,review,picked){
   clearQTimer(); if(!review&&!picked)QMODE=bank?QMODE:""; if(QMODE==="blitz"&&review)QMODE="game";
   QBANK=bank||MC;
@@ -437,7 +436,7 @@ function vocabQuiz(){
   QMODE="game"; startQuiz(qs.map((_,i)=>i),qs);
 }
 /* Today's 10 — the SAME ten on every phone all day (seeded by the date, never by your own
-   history), built to hit what matters most: the fall cocktails, the steaks, allergens, temps,
+   history), built to hit what matters most: the seasonal cocktails, the steaks, allergens, temps,
    and the current Wine of the Week, all from the highest floor-value questions. */
 function todaysTen(){
   const t=new Date(), seed=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();
@@ -472,7 +471,7 @@ function lightning(){
   },1000)};
 }
 function garnishMatch(){
-  const pool=COCKTAILS.filter(c=>c.grp!=="verify"&&c.garnish&&c.garnish!=="\u2014"&&c.garnish!=="-");
+  const pool=COCKTAILS.filter(c=>c.garnish&&c.garnish!=="\u2014"&&c.garnish!=="-");
   const gs=[...new Set(pool.map(c=>c.garnish))];
   const qs=shuffled(pool).slice(0,10).map(c=>{
     const wrong=shuffled(gs.filter(g=>g!==c.garnish)).slice(0,3);
@@ -495,7 +494,7 @@ function priceBlitz(){
   Object.entries(MENU).forEach(([sec,items])=>items.forEach(i=>{
     const raw=String(i[1]); const m=raw.match(/^\$(\d+)/);
     if(m&&!raw.includes("/")&&+m[1]>=5)pool.push({n:i[0],p:+m[1]});}));
-  COCKTAILS.filter(c=>c.grp!=="verify").forEach(c=>{const m=String(c.p).match(/^\$(\d+)$/);if(m)pool.push({n:c.n,p:+m[1]});});
+  COCKTAILS.forEach(c=>{const m=String(c.p).match(/^\$(\d+)$/);if(m)pool.push({n:c.n,p:+m[1]});});
   WINES.filter(w=>w.btg).forEach(w=>{const m=String(w.p).match(/^\$(\d+)/);if(m)pool.push({n:w.n+" (glass)",p:+m[1]});});
   const prices=[...new Set(pool.map(x=>x.p))].sort((a,b)=>a-b);
   const qs=shuffled(pool).slice(0,10).map(it=>{
@@ -1527,7 +1526,7 @@ function build(){
     ${tbl(["Front","POS #"],FRONT_POS.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))}`;
 
   /* ---------- STUDY — "Floor IQ" ---------- */
-  const QT=[["all","Everything"],["seasonal","Fall cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"]];
+  const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"]];
   const qtCount=t=>t==="all"?MC.length:MC.filter(m=>m.t===t).length;
   const lc=keys=>MC.filter(m=>keys.includes(m.t)).length;
   $("#p-study").innerHTML=`<div class="iqwrap">
@@ -1538,7 +1537,7 @@ function build(){
     <div class="iqmodes">
       <button class="iqmode m1" id="quizDaily"><div class="t">⚡ Today's 10</div><div class="s">Same ten for the whole crew today — compare at pre-shift</div></button>
       <button class="iqmode m2" id="quizStart"><div class="t">\u{1F9E0} Smart Mix</div><div class="s">Your misses come back, new questions first, no repeats today</div></button>
-      <button class="iqmode m3" id="gSeasonal"><div class="t">\u{1F342} Seasonal Sprint</div><div class="s">${lc(["seasonal"])} on the fall cocktails — builds, glass, garnish, the pitch</div></button>
+      <button class="iqmode m3" id="gSeasonal"><div class="t">\u{1F342} Seasonal Sprint</div><div class="s">${lc(["seasonal"])} on the seasonal cocktails — builds, glass, garnish, the pitch</div></button>
       <button class="iqmode m4" id="gSteak"><div class="t">\u{1F969} Steak School</div><div class="s">${lc(["filet","ribeye","temps"])} on filets, ribeyes, the big cuts and temps</div></button>
       <button class="iqmode m5" id="gAllergyQ"><div class="t">\u{1F6A8} Allergy Alarm</div><div class="s">${lc(["allergen"])} on what is really in it and how you ring it in</div></button>
       <button class="iqmode m6" id="gLightning"><div class="t">⏱️ Lightning</div><div class="s">60 seconds, every topic — streaks multiply your XP</div></button>
@@ -1668,11 +1667,6 @@ function build(){
       ${WOTW.last?`<p class="sub" style="margin:6px 0"><b>Last week</b></p><div class="grid wide">${wotwCard(WOTW.last)}</div>`:""}
       ${(WOTW.past||[]).map(f=>`<p class="sub" style="margin:14px 0 6px"><b>${esc(f.title)}</b></p>
         <div class="grid wide">${[f.a,f.b].filter(Boolean).map(w=>wotwCard(w)).join("")}</div>${wotwContrast(f.contrast)}`).join("")}`)}
-
-    ${acc("Archived cocktails","off the printed list — ask the bar before promising one",
-      `<div class="grid wide">${COCKTAILS.filter(c=>c.grp==="verify").map(c=>`<div class="card">
-        <div class="crow"><div class="cname">${esc(c.n)}</div><div class="cprice">${esc(c.p)}</div></div>
-        <div class="cbody"><b>Was:</b> ${esc(c.build)}</div></div>`).join("")}</div>`)}
 
     ${acc("The printed floor plans","photographed off the wall — the live, tappable plan lives on the Money tab",
       FLOOR.map(r=>`<p class="sub" style="margin:10px 0 4px"><b>${esc(r.n)}</b> — ${esc(r.sub)}</p>
@@ -2408,6 +2402,24 @@ function mToggle(head){ const o=head.parentElement.classList.toggle("open"); hea
    already escaped and trusted, so it is injected raw, never through esc(). */
 var BOOKCH;
 function bkShort(t){const m=String(t).match(/^(Day \d+|Start Here|The Get List)/);return m?m[1]:String(t).slice(0,14);}
+/* ---------- the book's cocktail pages read the live drink data ----------
+   book.md carries [[COCKTAILS]], [[LANES]] and [[PICKS]] instead of drink names, so a
+   new cocktail menu reaches the book without anyone editing it. */
+function bookCocktails(){
+  return COCKTAIL_GRPS.filter(g=>g[0]!=="all").map(g=>{
+    const list=COCKTAILS.filter(c=>c.grp===g[0]);
+    if(!list.length)return "";
+    return `<b>${esc(g[1].replace(/\s*\(.*\)$/,""))}:</b> `+list.map(c=>`<b>${esc(c.n)}</b> ${esc(c.p)} (${esc(c.base.toLowerCase())}) — ${esc(c.desc)}`).join(" ");
+  }).filter(Boolean).join("</p><p>");
+}
+function bookLanes(){
+  return DRINK_PITCH.map(r=>`${esc(r[0])} — ${esc(r[1])}`).join(". ")+".";
+}
+function bookPicks(){
+  return `light and refreshing: ${esc(pitchLane("Light and refreshing"))}; sweet and fruity: ${esc(pitchLane("Sweet and fruity"))}; whiskey: ${esc(pitchLane("Whiskey forward"))}`;
+}
+BOOK.forEach(c=>{c.h=c.h.replace("[[COCKTAILS]]",bookCocktails).replace("[[LANES]]",bookLanes).replace("[[PICKS]]",bookPicks);});
+
 function openBook(i){
   const w=$("#bkWrap"), m=$("#houseMain");
   if(!w||!m)return;

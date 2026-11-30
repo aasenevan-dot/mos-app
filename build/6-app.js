@@ -3011,3 +3011,10 @@ function renderSchedHist(day){
     const d2=+b.dataset.d; renderSchedHist(d2===day?null:d2);};
 }
 setInterval(()=>{ if(SCHED_DAY && schedToday()!==SCHED_DAY) fillSched(); },60000);
+/* Offline helper (sw.js at the repo root). Only on the live https site. The file:// copy and
+   the Claude artifact viewer skip it quietly, and any failure leaves the app working as before. */
+try{
+  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+}catch(e){}

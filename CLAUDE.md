@@ -983,3 +983,17 @@ technical details, sources. The guide carries a `note` saying pages 1 and 2 are 
   and 2 come, add `quick`, `story`, `region` (+ `regionHead`), `describe`, `pairings` as they appear.
 - The 2021 figures match the 2021 bottle on the list, but leave the wine card as is.
 - No Playwright browser in the cloud container; verified in jsdom. Run both suites on the Mac.
+
+## 11/30 — the 10/30 paper sheets, rebuilt on main (replaces PR #1)
+
+PR #1 (10/30, branch claude/project-thread-fyuces) conflicted with the 11/20 and 11/21 rounds.
+Only its sheets were carried over. Its pre-shift emphasis, wine of the week (Justin Cab), the
+Grass-Fed strip and pork chop specials, the fagioli soup edit and the eight quiz changes were
+NOT, because the newer 11/20 and 11/21 sheets already replaced them.
+- `HOUSE.expo.close` is [duty, requirement] pairs plus `closeRule` (the expo sign-out sheet).
+- `HOUSE.closesheet` is an object: slow vs busy columns, `front`, `backTeam`, `back`, `closer`, `rules`.
+- `HOUSE.signout` + `signoutRule`, `HOUSE.cleaning` (Wed → Tue, no initials), `HOUSE.recook`.
+- `BANQUET_MENU` in 4-data-food.js, an accordion just above the Archives on the Food Menu tab.
+- All are searchable. Spanish for the new strings is not done yet; it falls back to English.
+- Fixed a search tie the 11/20 round left behind: the pre-shift "Wine of the week" line beat the
+  real Wine of the Week card. It is labeled "Wine on the latest sheet" now.

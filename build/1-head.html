@@ -981,6 +981,8 @@ html.dark .totop{background:var(--brand2);color:var(--cream)}
 @media(min-width:769px){
   nav button{padding:8px 8px 9px;font-size:11.5px}
 }
+/* keyboard focus ring for the tappable rows, photos and cards that a11yMark() turns into buttons */
+[role=button]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>

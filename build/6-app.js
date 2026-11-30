@@ -2395,7 +2395,7 @@ function openPic(name){
 function closePic(){ $("#lb").classList.remove("open"); $("#lbin").innerHTML=""; }
 /* menu rows: tap the header to open the description. Only rows long enough to be
    worth hiding get the chevron — short ones just read straight through. */
-function mToggle(head){ head.parentElement.classList.toggle("open"); }
+function mToggle(head){ const o=head.parentElement.classList.toggle("open"); head.setAttribute("aria-expanded",o?"true":"false"); }
 
 /* ---------- THE MO'S BOOK — reader inside How We Work ----------
    Function declarations at TOP LEVEL on purpose: the contents rows and the
@@ -3016,5 +3016,36 @@ setInterval(()=>{ if(SCHED_DAY && schedToday()!==SCHED_DAY) fillSched(); },60000
 try{
   if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
     navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+}catch(e){}
+
+/* Screen readers and keyboards. Menu rows, dish photos, floor plan tables and the book cards
+   are tapped through a plain div or img with onclick, which a screen reader reads as text and a
+   keyboard skips. This marks every such element as a button the moment it is painted, puts it
+   in the tab order, and lets Enter or Space press it. Menu rows also say whether they are open.
+   Nothing changes for a finger on a phone. */
+var A11YOBS;
+function a11yMark(root){
+  if(!root||!root.querySelectorAll) return;
+  const els=[...(root.matches&&root.matches("[onclick]")?[root]:[]), ...root.querySelectorAll("[onclick]")];
+  els.forEach(el=>{
+    if(/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) return;
+    if(!el.hasAttribute("role")) el.setAttribute("role","button");
+    if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex","0");
+    if(el.classList.contains("mhead")&&el.parentElement)
+      el.setAttribute("aria-expanded", el.parentElement.classList.contains("open")?"true":"false");
+  });
+}
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  const el=e.target;
+  if(!el||el.getAttribute("role")!=="button"||/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) return;
+  e.preventDefault(); el.click();
+});
+try{
+  a11yMark(document.body);
+  if(typeof MutationObserver!=="undefined"){
+    A11YOBS=new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1) a11yMark(n); });
+    A11YOBS.observe(document.body,{childList:true,subtree:true});
   }
 }catch(e){}

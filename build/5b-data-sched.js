@@ -121,28 +121,28 @@ const SCHEDULE={
    ["","","","","","","",""]
   ]],
   ["Fronts",[
-   ["Alexis","345","2","3 MGR","330","","","1 MGR"],
+   ["Alexis","345","2","3 MGR","230 BQT","","","1 MGR"],
    ["Chad","OFF","2","330","3 MGR","OFF","OFF","OFF"],
    ["Hunter","OFF","OFF","330","330","OFF","OFF","345"],
    ["Diana","345","330","330","RO","RO","RO",""],
    ["MorganB","OFF","","330","330","3","345","OFF"],
-   ["Nathan","OFF","330","330 OS","330","OFF","345","345"],
+   ["Nathan","OFF","330","330 OS","230 BQT","OFF","345","345"],
    ["Fabian","OFF","330","330","330","3","345","345"],
    ["Alex","345","","330","330","3","OFF","345"]
   ],["42","100","62","130","27","31","59"]],
   ["Backs",[
    ["Lupe","","","","","","",""],
-   ["Morgan W","345","330","330","330","3","","OFF"],
-   ["Evan","OFF","OFF","330 OS","330","","345","OFF"],
-   ["Meagan","OFF","330","330","330","","","345"],
-   ["D","OFF","OFF","330","330","3","OFF","OFF"],
+   ["Morgan W","345","330","330","230 BQT","3","","OFF"],
+   ["Evan","OFF","OFF","330 OS","330","3","345","OFF"],
+   ["Meagan","OFF","330","330","330","3 expo","","345"],
+   ["D","OFF","OFF","330","330","","OFF","OFF"],
    ["Barbie","345","330","330","330","","OFF","345"],
-   ["Erin","345","","330 OS","330","OFF","345","OFF"],
-   ["Abby","OFF","330","330","330","OFF","OFF","345"],
+   ["Erin","345 Expo","","330 OS","230 BQT","OFF","345","OFF"],
+   ["Abby","OFF","330","330 Expo","330","OFF","OFF","345"],
    ["Victoria","","330 FR Follow","330","330","","345","345 FR Follow"],
    ["Josh","","330","330","330","3","","345"],
    ["Sarah","","","","","","",""],
-   ["Evah","","","330","330","","",""]
+   ["Evah","","","330","330 expo","","",""]
   ]],
   ["Bar",[
    ["Krista","3","2","3","5","","",""],
@@ -151,17 +151,16 @@ const SCHEDULE={
   ]],
   ["Cktail",[
    ["Jenny","345 Front","330","330","330","","345",""],
-   ["Taylor","345","","330 Front","","3","OFF","345"]
+   ["Taylor","345","","330 Front","330","3","OFF","345"]
   ]],
   ["Host",[
    ["Mackenzie","4","330 Busser","4","12","","4 Busser",""],
-   ["Leila","RO","3","","4","4","4","4"],
-   ["Bella","4","430","OFF","5","","","5"],
-   ["Maria","","RO","5","RO","","4 Busser",""]
+   ["Leila","RO","4","","4","4","4","4"],
+   ["Bella","OFF","430","","5","","","5"],
+   ["Maria","4","RO","5","RO","","4 Busser",""]
   ]],
   ["Expo",[
-   ["Jackson","345 Back","3","4","4","","4","4"],
-   ["Nick","4","3","5","430","4","",""]
+   ["Jackson","345 Back","4","4","4","","4","4"]
   ]],
   ["Busser",[
    ["Conner","4","","430","4","","","4"],
@@ -170,7 +169,7 @@ const SCHEDULE={
    ["LUCAS","OFF","OFF","OFF","OFF","OFF","OFF","OFF"]
   ]]
  ],
- note:"Transcribed from the printed sheet (photo). The BQTs and Sales Goals rows are empty this week. CARTER and Bryson are off the sheet, so Expo is just Jackson and Nick. No new names. \u201cOS\u201d is a new tag this week (Nathan, Evan and Erin on Friday); \u201cMGR\u201d / \u201cFront\u201d / \u201cBack\u201d / \u201cBusser\u201d / \u201cFR Follow\u201d are tags kept as written. Mackenzie\u2019s Saturday cell is printed \u201c12\u201d. Jennea\u2019s Friday 5 and Nick\u2019s Sunday 4 sit at the right edge of their boxes. LUCAS is on the sheet but blacked out all week.", src:"schedule photo 12/2-12/8"
+ note:"Transcribed from the updated printed sheet (photo). The BQTs and Sales Goals rows are empty this week. Expo is just Jackson. \u201cBQT\u201d (printed in red) marks the Saturday banquet crew at 2:30: Alexis and Nathan in Fronts, Morgan W and Erin in Backs. \u201cOS\u201d / \u201cMGR\u201d / \u201cFront\u201d / \u201cBack\u201d / \u201cBusser\u201d / \u201cExpo\u201d / \u201cFR Follow\u201d are tags kept as written. Mackenzie\u2019s Saturday cell is printed \u201c12\u201d. Jennea\u2019s Friday 5 sits at the right edge of its box. LUCAS is on the sheet but blacked out all week.", src:"schedule photo 12/2-12/8"
 };
 const SCHEDULE_HISTORY=[
 {

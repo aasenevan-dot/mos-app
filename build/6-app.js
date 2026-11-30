@@ -734,7 +734,7 @@ function calcIP(){
     ["<b>Teams (front + back)</b>",String(lad.teams),String(schedTeams||0),callFor(lad.teams,schedTeams||0)],
     ["<b>Cocktailers</b>",String(lad.cktail),String(inf.cnt.cktail),callFor(lad.cktail,inf.cnt.cktail)],
     ["<b>Bussers</b>",String(lad.busser),String(inf.cnt.busser),callFor(lad.busser,inf.cnt.busser)],
-    ["<b>Food runners / expo</b>",`${lad.expo}<div class="sub" style="font-size:11px;color:var(--dim2);margin-top:2px">1 expo${lad.runners?` + ${lad.runners} runner${lad.runners>1?"s":""}`:""}</div>`,String(inf.cnt.expo),callFor(lad.expo,inf.cnt.expo)],
+    ["<b>Food runners / expo</b>",`${lad.expo}<div class="sub" style="font-size:12px;color:var(--dim2);margin-top:2px">1 expo${lad.runners?` + ${lad.runners} runner${lad.runners>1?"s":""}`:""}</div>`,String(inf.cnt.expo),callFor(lad.expo,inf.cnt.expo)],
     ["<b>Polisher</b>",String(lad.polisher),"—",`<span style="color:var(--dim2)">${lad.polisherNote}</span>`]])}
   <p class="sub" style="margin:8px 0 0;color:var(--dim2);font-size:12px">Skip big banquets in this net — a banquet brings its own staffing. Pools split evenly across whoever's on the role — fewer on, more each. Bands anchored to real nights (3 teams &asymp; $4.1k, 4 teams + a banquet &asymp; $8.9k, over $10k is all hands).</p>
   <p class="sub" style="margin:8px 0 0;color:var(--dim2);font-size:12px">Cut math is calibrated against real Toast checkouts — lands within a few dollars of actual nights. A model, not a promise.</p>`;

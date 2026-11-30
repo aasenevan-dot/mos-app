@@ -1268,7 +1268,7 @@ function devourBlock(){
   return `
     <div class="sechead" id="sec-devour"><h2>&#127860; ${esc(D.title)}</h2><span>${esc(D.window)} \u2014 the menu, the deal, the blueprint</span></div>
     <div class="note gold"><b>${esc(D.window)}.</b> ${esc(D.blurb)}</div>
-    <img class="menupic" src="${D.img}" alt="Devour menu \u2014 tap to open" loading="lazy" onclick="openDevour()">
+    ${D.img?`<img class="menupic" src="${D.img}" alt="Devour menu \u2014 tap to open" loading="lazy" onclick="openDevour()">`:""}
     <div style="margin:2px 0 6px"><button class="btn sec" onclick="openDevourMenu()">See the menu as text</button></div>
     ${acc("The deal, in plain terms","what to actually say to a guest",plain,true)}
     ${acc("The upsell blueprint","how we maximize the check",blue,true)}

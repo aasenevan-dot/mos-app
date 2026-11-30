@@ -1067,11 +1067,14 @@ async def devour():
         for want in ["DEVOUR Indy Summerfest","The deal, in plain terms","The upsell blueprint",
                      "Spinalis","Vegan Stuffed Tomatoes","Always plant an enhancement"]:
             if want not in mt: bad.append(f"Devour section missing {want!r}")
-        if not await pg.evaluate("(()=>{const im=document.querySelector('#p-menu img.menupic');return im&&im.complete&&im.naturalWidth>0;})()"):
+        # build.py only ships the Devour photo when the BUILD date is inside the event window,
+        # so a build made outside it has no picture to check. The words above still must render.
+        has_img = await pg.evaluate("!!DEVOUR.img")
+        if has_img and not await pg.evaluate("(()=>{const im=document.querySelector('#p-menu img.menupic');return im&&im.complete&&im.naturalWidth>0;})()"):
             bad.append("Devour menu picture did not render")
         # the picture opens in a full-screen lightbox
-        await pg.evaluate("openDevour()"); await pg.wait_for_timeout(150)
-        if await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');return w?getComputedStyle(w).position:'';})()")!="fixed":
+        if has_img: await pg.evaluate("openDevour()"); await pg.wait_for_timeout(150)
+        if has_img and await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');return w?getComputedStyle(w).position:'';})()")!="fixed":
             bad.append("Devour lightbox is not a fixed-position overlay")
         await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');if(w)w.remove();})()")
         if "DEVOUR Indy — 3-course" not in mt: bad.append("Devour not on the specials board")

@@ -43,7 +43,17 @@ for f in ["2-data-wine.js", "3-data-drinks.js", "4-data-food.js",
           "5j-data-bourbon.js", "5j-data-bourbon-img.js"]:
     _part = (B / f).read_text().replace("__BUILDDATE__", f"{d.month}/{d.day}/{d.year}")
     if "__DEVOURIMG__" in _part:
-        _part = _part.replace("__DEVOURIMG__", (B / "devour.b64").read_text().strip())
+        # The Devour menu photo (~286 KB) only ships while the event can show (the week of
+        # lead time through the day after it ends, same window as devourActive() in 6-app.js).
+        # Outside it the app never displays the photo, so it stays out of the file.
+        # Dates come from DEVOUR in 4-data-food.js. devour.b64 stays in build/ for next time.
+        import re as _re
+        _y = int(_re.search(r"year:\s*(\d+)", _part).group(1))
+        _s = _re.search(r'start:\s*"(\d+)/(\d+)"', _part); _e = _re.search(r'end:\s*"(\d+)/(\d+)"', _part)
+        _from = datetime.date(_y, int(_s.group(1)), int(_s.group(2))) - datetime.timedelta(days=7)
+        _to = datetime.date(_y, int(_e.group(1)), int(_e.group(2))) + datetime.timedelta(days=1)
+        _img = (B / "devour.b64").read_text().strip() if _from <= d <= _to else ""
+        _part = _part.replace("__DEVOURIMG__", _img)
     parts.append(_part)
 
 # The live-sync client ships straight out of server/client/ rather than a copy in build/.

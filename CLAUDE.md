@@ -1020,3 +1020,8 @@ Deck/book prices: mkdeck.js and book.md still said Porterhouse $170 / Australian
 the shipped 5c/5e (hand-edited) said $180 / $150, matching the menu data. Both sources were
 brought to $180 / $150 so regenerating no longer rolls the prices back.
 
+
+**Spinalis wording** (Evan, 11/30): its tenderness RIVALS a filet. It is not quite as tender as a
+filet mignon, so no line may say "filet tenderness", "filet-level" or "as tender as" about it. The
+special card, book, deck and drill say so out loud. (The Australian Wagyu Filet "just as tender as
+the prime filet" line is about a filet and stays.)

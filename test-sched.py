@@ -1068,11 +1068,14 @@ async def devour():
         for want in ["DEVOUR Indy Summerfest","The deal, in plain terms","The upsell blueprint",
                      "Spinalis","Vegan Stuffed Tomatoes","Always plant an enhancement"]:
             if want not in mt: bad.append(f"Devour section missing {want!r}")
-        if not await pg.evaluate("(()=>{const im=document.querySelector('#p-menu img.menupic');return im&&im.complete&&im.naturalWidth>0;})()"):
+        # build.py only ships the Devour photo when the BUILD date is inside the event window,
+        # so a build made outside it has no picture to check. The words above still must render.
+        has_img = await pg.evaluate("!!DEVOUR.img")
+        if has_img and not await pg.evaluate("(()=>{const im=document.querySelector('#p-menu img.menupic');return im&&im.complete&&im.naturalWidth>0;})()"):
             bad.append("Devour menu picture did not render")
         # the picture opens in a full-screen lightbox
-        await pg.evaluate("openDevour()"); await pg.wait_for_timeout(150)
-        if await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');return w?getComputedStyle(w).position:'';})()")!="fixed":
+        if has_img: await pg.evaluate("openDevour()"); await pg.wait_for_timeout(150)
+        if has_img and await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');return w?getComputedStyle(w).position:'';})()")!="fixed":
             bad.append("Devour lightbox is not a fixed-position overlay")
         await pg.evaluate("(()=>{const w=document.querySelector('.picwrap');if(w)w.remove();})()")
         if "DEVOUR Indy — 3-course" not in mt: bad.append("Devour not on the specials board")
@@ -1083,7 +1086,7 @@ async def devour():
         sch=await pg.evaluate("document.querySelector('#p-sched').innerText")
         if "DEVOUR Indy Summerfest" not in sch: bad.append("Devour dropped from upcoming events mid-run")
         if "running now" in sch.lower(): bad.append("Schedule still says 'running now'")
-        if not await pg.evaluate("!!document.querySelector('#p-sched button[onclick*=openDevour]')"):
+        if has_img and not await pg.evaluate("!!document.querySelector('#p-sched button[onclick*=openDevour]')"):
             bad.append("'See the Devour menu' button missing from Events")
         await ctx.close()
         # BEFORE the window is fully open (Aug 12) -> no section, no popup

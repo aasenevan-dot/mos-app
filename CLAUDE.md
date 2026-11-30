@@ -1019,3 +1019,27 @@ Deck/book prices: mkdeck.js and book.md still said Porterhouse $170 / Australian
 the shipped 5c/5e (hand-edited) said $180 / $150, matching the menu data. Both sources were
 brought to $180 / $150 so regenerating no longer rolls the prices back.
 
+
+## 11/30 — quick wins round (bad wifi, Spanish, size, text, screen readers)
+
+- **Offline helper.** `sw.js` at the repo root, registered at the end of 6-app.js only on https
+  (or localhost). Network first, but if the network has not answered in 4 seconds it serves the
+  saved copy, so bad wifi in the building never means a blank screen. Same-origin GETs only, the
+  workers.dev floor sync is untouched. Bump `CACHE` in sw.js to drop every saved copy.
+- **Spanish.** 247 newer strings (Sea Smoke and Robert Craig guides, fall cocktails, the order pad,
+  menu and allergen lines) live in an `Object.assign(ES,{...})` block at the END of
+  build/5g-data-es.js, so a regen of the main map does not wipe them. Proper names stay English.
+- **Lighter file.** build.py only injects the Devour photo when the BUILD date is inside the
+  Devour window (start minus 7 days to end plus 1, same as devourActive). Outside it the app
+  hides the picture and the button. Bourbon dinner photos recompressed (600px q60), mkbourbon.py
+  matches. index.html went 3.71 MB to 3.32 MB.
+- **Text sizes.** 10 to 11px labels in 1-head.html raised (10 and 10.5 to 11.5, 11 to 12). The
+  floor plan map labels, the narrow nav and the print footer were left alone on purpose. The
+  bottom bar is 11px, not 11.5, because 11.5 wraps "Food Menu" at 393 wide.
+- **Screen readers.** `a11yMark()` (end of 6-app.js) turns every div/img with onclick into
+  role=button with tabindex, Enter/Space press it, menu rows carry aria-expanded. A
+  MutationObserver keeps newly painted rows marked.
+- **Search tie fix.** The pre-shift sheet is now indexed last so "wine of the week" lands on the
+  Wine of the Week card first (that test had been failing on main).
+- Python Playwright installs fine in the cloud now (`pip install playwright==<node version>`),
+  and both suites ran green here.

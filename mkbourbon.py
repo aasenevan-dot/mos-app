@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(__file__).resolve().parent / "build" / "5j-data-bourbon-img.js"
-PX, Q = 720, 68
+PX, Q = 600, 60
 # key -> (file name ending, crop box on the upright original or None)
 SHOTS = {
     "overview": ("IMG_1424.jpeg", None),

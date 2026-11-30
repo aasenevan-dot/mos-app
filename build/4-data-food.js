@@ -382,7 +382,6 @@ const LEADS = {
  "45-Day 22 oz Dry-Aged Bone-In Ribeye":"Forty-five days of aging — deep, nutty, brown-butter richness on the bone.",
  "Tomahawk Tuesday":"Tuesdays: 32 oz wagyu tomahawk for two, soups or salads, a shared side, Brown Butter Cake.",
  "Buffalo Trace Dinner":"A five-course bourbon dinner — proof we run them.",
- "Retired printed cocktails":"Six specialty cocktails that came off the printed list.",
  "Spinalis Sunday":"The ribeye cap at $10/oz, one day a week.",
  "Spinalis / Ribeye Cap":"The cap of the ribeye — filet tenderness with ribeye richness. Manager cut.",
  "48 oz USDA Choice Porterhouse":"48 oz for two, cut tableside by a manager.",
@@ -641,12 +640,9 @@ const SPECIALS_PAST=[
  ["14 oz Bone-In Filet","past special","Bone marrow add-on was +$25; sometimes came with roasted red potatoes.","not running"],
  ["Chicken Marsala","$35 when it ran","White cheddar mash and asparagus with an au jus gravy over the top of all of it. Off the rotation for now — it may well come back.","archive"],
  ["Buffalo Trace Dinner","past event","Five-course bourbon dinner with Buffalo Trace: salmon cucumber canape, strawberry salad, BT-glazed chicken with truffled cauliflower, eye of ribeye with marsala mash, berry verrine — with tastings of Weller Special Reserve, Eagle Rare 10, EH Taylor Small Batch, and Blanton's. Proof we run bourbon dinners.","archive"],
- ["Retired printed cocktails","see Drinks tab","Sunny Day, Tito's & Cran X Ten Again, Mo's Paper Plane, Hugo Empress, Cherry Blossom, Christian's Cucumber Kick — all archived in the Drinks tab under Archive.","archive"],
  ["Seared Blackened Ahi Tuna (appetizer)","$26","Replaced by Crispy Ahi Tuna Bites on the current menu — menu test Q2 changed with it.","ended 7/3/26"],
  ["Seared Blackened Scallops (starter)","$26","Two cajun-seared U10 scallops over creamed corn with white truffle oil. Gone from the current menu.","archive"],
  ["Roasted Green Beans (side)","$14","Green beans with red bell pepper and onion in sesame oil, oven roasted. Gone from the current menu.","archive"],
- ["Lisa's Delight","dessert cocktail","Removed from the dessert cocktail list.","ended 7/11/26"],
- ["The Nutty Martinez","dessert cocktail","Removed from the printed list — but the bar may still make it if a guest asks. The old build: butter-washed Elijah Craig Toasted, Frangelico, Disaronno, black walnut bitters, brown sugar syrup.","archived, maybe orderable"]
 ];
 const SOUPS_STANDING=[
  ["How soups run","one per day","One soup of the day per shift, trading daily — and it comes COMPLIMENTARY with entrees. Guests can upcharge $4 to lobster bisque or baked French onion. Bisque is on every day. Most soups get a parsley garnish. Chili is off the menu right now and floats back in as a SOTD or bonus soup."],

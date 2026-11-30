@@ -462,8 +462,8 @@ async def main():
         await pg.evaluate("go('cocktails')")
         await pg.wait_for_timeout(250)
         shown=await pg.evaluate("document.querySelectorAll('#drinkGrid .card').length")
-        active=await pg.evaluate("DRINKS_ALL.filter(d=>d.cat!=='verify').length")
-        if shown!=active: bad.append(f"All drinks shows {shown}, expected {active} (archive leaking)")
+        active=await pg.evaluate("DRINKS_ALL.length")
+        if shown!=active: bad.append(f"All drinks shows {shown}, expected {active}")
         # 8/7: the drink tab is ONE organizer now — no per-spirit section headings
         dsecs=await pg.evaluate("[...document.querySelectorAll('#p-cocktails .sechead h2')].map(h=>h.textContent)")
         if dsecs!=["Garnishes","Flavors","Drink Menu"]:
@@ -476,33 +476,34 @@ async def main():
           BEER.forEach(b=>{if(!names.has(b[0])) gone.push(b[0]);});
           return gone;})()""")
         if miss: bad.append(f"drinks missing from the one list: {miss[:6]}")
-        # archive chip reveals them
-        await pg.evaluate("document.querySelector('#drinkGrps button[data-g=\"verify\"]').click()")
-        await pg.wait_for_timeout(200)
-        arch=await pg.evaluate("document.querySelectorAll('#drinkGrid .card').length")
-        if arch!=await pg.evaluate("DRINKS_ALL.filter(d=>d.cat==='verify').length"):
-            bad.append("archive chip does not show exactly the archived drinks")
-        await pg.evaluate("document.querySelector('#drinkGrps button[data-g=\"all\"]').click()")
-        # no duplicate drink names in the merged list
+        # 11/30: retired cocktails are GONE, not archived. No archive chip, no retired
+        # name anywhere in the drink tab, and nothing in the quiz bank names one.
+        if await pg.evaluate("!!document.querySelector('#drinkGrps button[data-g=verify]')"):
+            bad.append("the old cocktail archive chip is back")
         dup=await pg.evaluate("(function(){const s={};DRINKS_ALL.forEach(d=>s[d.n]=(s[d.n]||0)+1);return Object.keys(s).filter(k=>s[k]>1);})()")
         if dup: bad.append(f"duplicate drinks in the one list: {dup}")
-        if await pg.evaluate("document.querySelector('#drinkGrid').innerHTML.includes('Sunny Day')"):
-            bad.append("archived cocktail visible under All drinks")
-        arch=await pg.evaluate("""(function(){
-          [...document.querySelectorAll('#drinkGrps button')].find(b=>b.dataset.g==='verify').click();
-          return document.querySelector('#drinkGrid').innerHTML.includes('Sunny Day');})()""")
-        if not arch: bad.append("archive chip does not show archived drinks")
+        leak=await pg.evaluate("""(function(){const h=document.querySelector('#p-cocktails').innerHTML;
+          return RETIRED_COCKTAILS.filter(n=>h.includes(n)||h.includes(n.replace(/&/g,'&amp;')));})()""")
+        if leak: bad.append(f"retired cocktails still on the drink tab: {leak}")
+        qleak=await pg.evaluate("RETIRED_COCKTAILS.filter(n=>JSON.stringify(MC).includes(n))")
+        if qleak: bad.append(f"quiz still names retired cocktails: {qleak}")
+        # the greet picks and the recommendation lanes only name drinks that are on the menu
+        lanes=await pg.evaluate("""(function(){const names=COCKTAILS.map(c=>c.n);
+          return DRINK_PITCH.slice(0,8).map(r=>r[1]).join(', ').split(/,\\s*| or /).map(x=>x.trim()).filter(x=>x&&!names.includes(x));})()""")
+        if lanes: bad.append(f"recommendation lanes name drinks not on the menu: {lanes}")
+        if "Newton's Law" not in await pg.evaluate("PICK_LINE"):
+            bad.append("greet picks do not follow DRINK_PITCH")
         # the reference tab
         await pg.evaluate("go('extra')")
         await pg.wait_for_timeout(250)
         ex=await pg.evaluate("""(function(){const p=document.querySelector('#p-extra');
           const d=[...p.querySelectorAll('details.acc')];
           return {n:d.length, open:d.filter(x=>x.open).length, html:p.innerHTML};})()""")
-        # 8/13: Reference & Archive now holds WOTW, archived cocktails, printed floor plans,
-        # private rooms, and house history (5 accordions) + the Book/Slideshow launcher cards
-        if ex["n"]<5: bad.append(f"reference tab has {ex['n']} accordions, expected 5")
+        # Reference & Archive holds WOTW, printed floor plans, private rooms and house
+        # history (the archived-cocktails accordion was removed 11/30)
+        if ex["n"]<4: bad.append(f"reference tab has {ex['n']} accordions, expected 4")
         if ex["open"]: bad.append("reference tab sections start open")
-        for cell in ["Caymus Special","Sunny Day","Smockton"]:
+        for cell in ["Caymus Special","Smockton"]:
             if cell not in ex["html"]: bad.append(f"reference tab missing {cell}")
         if await pg.evaluate("document.querySelector('#p-wine').innerHTML.includes('Power vs Precision')"):
             bad.append("wine of the week still on the wine tab")

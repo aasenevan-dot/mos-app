@@ -4879,15 +4879,15 @@
   "a": "Mo's Make-A-Mocktail ($12) or Bud Zero",
   "w": [
    "Mo's Make-A-Mocktail ($15) or Michelob Ultra",
-   "Sweet & Salty off the tap or Bud Zero",
+   "A Michelob Ultra or a NUTRL seltzer",
    "Mo Berry without the rum or a NUTRL seltzer"
   ],
-  "why": "Mocktail at $12 or Bud Zero (0.0%). Michelob Ultra and NUTRL have alcohol; Sweet & Salty is Tito's on tap.",
+  "why": "Mocktail at $12 or Bud Zero (0.0%). Michelob Ultra and NUTRL both have alcohol.",
   "t": "cocktail",
   "kind": "pairing",
   "use": 5,
   "diff": 1,
-  "src": "DRINK_PITCH[Nothing with alcohol]: \"Mo's Make-A-Mocktail ($12) or Bud Zero\" (3-data-drinks.js:161); BEER[Bud Zero]: \"0.0%\"; BEER[Michelob Ultra]: \"4.2%\"; BEER[NUTRL ...]: \"4.5%\"; SPIRITS[On Draft][Sweet & Salty (the Transfusion)]: \"Grapefruit and Tito's on the draft\""
+  "src": "DRINK_PITCH[Nothing with alcohol]: \"Mo's Make-A-Mocktail ($12) or Bud Zero\" (3-data-drinks.js:161); BEER[Bud Zero]: \"0.0%\"; BEER[Michelob Ultra]: \"4.2%\"; BEER[NUTRL ...]: \"4.5%\""
  },
  {
   "q": "An Esso Affo is shaken and sitting at the bar for table 12. Who pours it at the table?",
@@ -5160,21 +5160,6 @@
   "src": "COCKTAILS_OTHER.drink_pitch[Dessert drink]: \"Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode\"; SEASONAL[The Great Pumpkin].note: \"Make It Ala Mode (add ice cream) for $3.\" (build has no espresso)"
  },
  {
-  "q": "Which two cocktails pour from the tap lines?",
-  "a": "Smoked Draft Old Fashioned and the Transfusion",
-  "w": [
-   "Smoked Draft Old Fashioned and Mo's Signature OF",
-   "Mo's Signature OF and the Transfusion",
-   "Smoked Draft Old Fashioned and HMFIC"
-  ],
-  "why": "Two lines: the Smoked Draft OF and the Sweet & Salty (Transfusion). The Transfusion is off the printed menu — confirm with the bar it's still pouring before promising one.",
-  "t": "cocktail",
-  "kind": "spec",
-  "use": 4,
-  "diff": 1,
-  "src": "SPIRITS[On Draft — the two lines]: [\"Smoked Draft Old Fashioned\", \"$17\"], [\"Sweet & Salty (the Transfusion)\", \"on tap\", \"The second line...\"]; COCKTAILS_OTHER.archive[Sweet & Salty].note: \"confirm with the bar whether it is still pouring\""
- },
- {
   "q": "Guest adds the +$3 smoke to a Draft Old Fashioned. Who smokes it, and where?",
   "a": "You — under the lid on your tray, lifted at the table",
   "w": [
@@ -5368,21 +5353,6 @@
   "use": 3,
   "diff": 2,
   "src": "COCKTAILS_OTHER.dessert_cocktails[Esso Affo].garnish: \"Coffee sea salt\""
- },
- {
-  "q": "What's in the Transfusion on the second draft line?",
-  "a": "Grapefruit and Tito's, salted rim, topped with Sprite",
-  "w": [
-   "Tito's, apple cider, hot honey, ginger beer",
-   "Buffalo Trace, vanilla and orange bitters",
-   "Pearl Lemon vodka, peach liqueur, triple sec"
-  ],
-  "why": "Grapefruit and Tito's off the tap, salted rim, Sprite on top. The others are At The Orchard, the Draft OF and the Mystery Martini.",
-  "t": "cocktail",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SPIRITS[On Draft — the two lines][Sweet & Salty (the Transfusion)]: \"Grapefruit and Tito's on the draft, salted rim, topped with Sprite.\""
  },
  {
   "q": "Which bitters go in the Smoked Draft Old Fashioned?",

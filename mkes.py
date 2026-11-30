@@ -333,13 +333,12 @@ if _comp.exists():
     print(f"  merged {len(_c):,} composite templates from composite-es.json")
 
 # Keep these English on purpose:
-#  - "Sweet & Salty": a cocktail name — a server calls it to the bar under the name Toast prints.
 #  - "Good"/"Better"/"Best": the house selling-lane jargon. The tab's own lede keeps them English
 #    ("Good / Better / Best es un carril de venta"), and "Better" and "Best" BOTH translated to
 #    "Mejor", making the two tier filter buttons and the card tier chips indistinguishable in ES.
 #  - "Advice From John Merlot": a wine name — translating it ("Consejo de John Merlot") misfiled a
 #    C-name under the A divider and clashed with its own bottle sibling card.
-for _pn in ("Sweet & Salty", "Good", "Better", "Best", "Advice From John Merlot"):
+for _pn in ("Good", "Better", "Best", "Advice From John Merlot"):
     if pairs.pop(_pn, None) is not None:
         print(f"  kept English (dropped translation): {_pn!r}")
 

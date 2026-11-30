@@ -982,6 +982,20 @@ technical details, sources. The guide carries a `note` saying pages 1 and 2 are 
 - The 2021 figures match the 2021 bottle on the list, but leave the wine card as is.
 - No Playwright browser in the cloud container; verified in jsdom. Run both suites on the Mac.
 
+## 11/30 — the 10/30 paper sheets, rebuilt on main (replaces PR #1)
+
+PR #1 (10/30, branch claude/project-thread-fyuces) conflicted with the 11/20 and 11/21 rounds.
+Only its sheets were carried over. Its pre-shift emphasis, wine of the week (Justin Cab), the
+Grass-Fed strip and pork chop specials, the fagioli soup edit and the eight quiz changes were
+NOT, because the newer 11/20 and 11/21 sheets already replaced them.
+- `HOUSE.expo.close` is [duty, requirement] pairs plus `closeRule` (the expo sign-out sheet).
+- `HOUSE.closesheet` is an object: slow vs busy columns, `front`, `backTeam`, `back`, `closer`, `rules`.
+- `HOUSE.signout` + `signoutRule`, `HOUSE.cleaning` (Wed → Tue, no initials), `HOUSE.recook`.
+- `BANQUET_MENU` in 4-data-food.js, an accordion just above the Archives on the Food Menu tab.
+- All are searchable. Spanish for the new strings is not done yet; it falls back to English.
+- The "wine of the week" search tie was fixed on main by #19 (pre-shift indexed last). This
+  branch's rename of that line was dropped in the merge.
+
 ## 11/30 — only the current cocktails, and how to swap the menu next time
 
 Evan (on a call, training on front): the old summer cocktails are not on the menu and he has to
@@ -1034,3 +1048,27 @@ technique and renders under a "not from Mo's own sheets, confirm with a manager"
 manager confirms or corrects a general line, move it into `mos` in the manager's words. Open:
 which side cold drinks go in from here (sheets only name hot beverages for the right). Plain
 text only in both lists, because the Spanish map matches whole text nodes.
+
+## 11/30 — quick wins round (bad wifi, Spanish, size, text, screen readers)
+
+- **Offline helper.** `sw.js` at the repo root, registered at the end of 6-app.js only on https
+  (or localhost). Network first, but if the network has not answered in 4 seconds it serves the
+  saved copy, so bad wifi in the building never means a blank screen. Same-origin GETs only, the
+  workers.dev floor sync is untouched. Bump `CACHE` in sw.js to drop every saved copy.
+- **Spanish.** 247 newer strings (Sea Smoke and Robert Craig guides, fall cocktails, the order pad,
+  menu and allergen lines) live in an `Object.assign(ES,{...})` block at the END of
+  build/5g-data-es.js, so a regen of the main map does not wipe them. Proper names stay English.
+- **Lighter file.** build.py only injects the Devour photo when the BUILD date is inside the
+  Devour window (start minus 7 days to end plus 1, same as devourActive). Outside it the app
+  hides the picture and the button. Bourbon dinner photos recompressed (600px q60), mkbourbon.py
+  matches. index.html went 3.71 MB to 3.32 MB.
+- **Text sizes.** 10 to 11px labels in 1-head.html raised (10 and 10.5 to 11.5, 11 to 12). The
+  floor plan map labels, the narrow nav and the print footer were left alone on purpose. The
+  bottom bar is 11px, not 11.5, because 11.5 wraps "Food Menu" at 393 wide.
+- **Screen readers.** `a11yMark()` (end of 6-app.js) turns every div/img with onclick into
+  role=button with tabindex, Enter/Space press it, menu rows carry aria-expanded. A
+  MutationObserver keeps newly painted rows marked.
+- **Search tie fix.** The pre-shift sheet is now indexed last so "wine of the week" lands on the
+  Wine of the Week card first (that test had been failing on main).
+- Python Playwright installs fine in the cloud now (`pip install playwright==<node version>`),
+  and both suites ran green here.

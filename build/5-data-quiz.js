@@ -956,7 +956,18 @@ front:[
 expo:{
 open:["Check the book for covers","Make bread for the day (3-5 trays minimum, baking so it is ready by 4:30)","Polish metal ramekins and expo silver from last night","Chop parsley if needed","Stock + label to-go butter and sour cream in the expo fridge","Stock all entree garnishes","Check to-go boxes and deli containers","Melt drawn butter into containers","Stock take-out boxes under the cold line","Get the night's team list from the MOD"],
 mid:["Keep the expo line clear of trash, old food, dirty silverware","Clear trash, loose tickets, and debris off the floor","Keep clean expo silverware stocked and organized","Collect extra legs and trays from the cocktail area"],
-close:["Clean and wipe the expo line","Clean server trays with SaniQuat water","Wipe the expo fridge inside and out","Date, label, wrap, and organize everything in the fridge","Sort expo silverware into racks for wash","Polish all expo silverware with hot water and clean linen","Check out with the closing back, then shake out with the closing manager"]},
+close:[
+ ["Sauces","All sauces are properly wrapped or disposed of. Remaining sauces are dated and labeled with fresh labels and stored correctly."],
+ ["Expo trays","All trays are cleared and thoroughly wiped down."],
+ ["Silverware","All silverware at expo is sorted and polished. No unsorted or unpolished silverware remains at the station."],
+ ["Ramekins","All ramekins are collected, polished, and properly stocked or put away."],
+ ["Expo workstation","Entire expo station is cleaned and fully sanitized, including counters, shelves, surfaces, and surrounding work areas."],
+ ["Sanitizer","Sanitizer buckets and containers are emptied and put away. No used sanitizer water remains at the station."],
+ ["Tickets","All excess, completed, and unnecessary tickets are removed from the expo line and discarded."],
+ ["Trash","All expo trash is taken out and new liners are placed in trash cans."],
+ ["Miscellaneous items","All remaining food, product, and miscellaneous expo items are properly wrapped, labeled, dated, and put away in the correct locations."],
+ ["Final station check","Expo is completely clean, organized, stocked, and ready for the next shift."]],
+closeRule:"Do not clock out until expo has been checked and approved by a manager. The closing expo and a manager both sign the sheet."},
 tableside:[
 ["FarBuckle — full show","Ring the steak at the guest's temp. Bring: sizzling skillet, tongs, gloves, tray, rosemary salt, beef tallow, warm butter. At the table: steaks into the skillet, let them cook while you talk, butter them, apply beef tallow before pulling, finish with rosemary salt, serve."],
 ["A5 / Porterhouse mise en place","Butcher block, Japanese (Kobe) knife, honing iron, gloves, rosemary salt. A manager slices and tells the story — your job is the setup."],
@@ -976,12 +987,53 @@ backclose:[
 "Chocolate, ketchup, caramel, clarified butter, honey → deli containers, DATED, into the fridge. Used containers through dish.",
 "Wipe all remaining countertops and under silverware bins. Wipe the window edges on the service side.",
 "All silverware polished and sorted, wipe the station, clear debris. Then the manager walkthrough — nobody clocks out until side work is approved."],
-closesheet:[
-"FRONT (slow night / busy night): reset your section — sets + glassware. Polish 5-10 / 15 wine glasses. 25 / 40 napkin folds. Oyster napkins daily. Salt + pepper your section. Final table reset for tomorrow. Weekly side work every shift. Manager walkthrough required.",
-"BACK team stations, divided evenly: bread station, soup station, soda machine breakdown, tea station, to-go station, expo/service trays wiped.",
-"Silverware: rack, polish, store — 1 full rack slow / 2 busy.",
-"BACK CLOSER: all trash out, sweep, mop, clean + stock the dessert station, clean the chocolate, final closing walkthrough.",
-"House rules: side work divides equally, the team helps each other so everyone finishes together, and managers give final approval before checkout."],
+closesheet:{
+ slow:"Slow night (2–3 teams)", busy:"Busy night (6 teams or a weekend)",
+ front:[
+  ["Reset assigned section","Sets and glassware","Sets and glassware"],
+  ["Polish wine glasses","5–10 glasses","15 glasses"],
+  ["Fold napkins","25 folds","40 folds"],
+  ["Fold oyster napkins","Complete daily","Complete daily"],
+  ["Fill salt & pepper shakers","Assigned section","Assigned section"],
+  ["Final table reset","Ready for next day","Ready for next day"],
+  ["Weekly side work","Complete before leaving","Complete before leaving"],
+  ["Manager walkthrough","Required","Required"]],
+ backTeam:["Bread station","Soup station","Soda machine breakdown","Tea station","To-go station","Wipe down expo and service trays"],
+ back:[
+  ["Rack, polish & store silverware","1 full rack","2 full racks"],
+  ["Weekly side work","Complete before leaving","Complete before leaving"]],
+ closer:["Take out all trash","Sweep floors","Mop floors","Clean & stock dessert station","Clean chocolate machine","Final closing walkthrough"],
+ rules:["Side work is divided equally among all scheduled employees.","Weekly side work must be completed every shift.",
+  "No employee may clock out until side work is complete and approved by a manager.",
+  "Team members should help one another so the entire team finishes together.","Managers have final approval before checkout."]},
+/* SERVER SIGN-OUT CHECKLIST — the paper every server, cocktailer and closer signs. */
+signout:[
+ ["Front of house servers",["Tables completely reset","Salt & pepper shakers filled","Chairs wiped down",
+   "10–12 wine glasses polished on weekdays, 15–20 on weekends","25 folds completed","Lamps plugged in and wiped down","Assigned FOH side work completed"]],
+ ["Back of house servers",["1–2 racks of silverware completed","Assigned BOH portion completed","Assigned BOH side work completed","Area clean and organized"]],
+ ["Cocktailers",["Tables completely reset, salt & pepper shakers filled","Chairs wiped down","7–8 wine glasses polished",
+   "30 folds on weekdays, 50 on weekends","Lamps plugged in and wiped down","Assigned cocktail and FOH side work completed"]],
+ ["Front of house closer — final house shutdown",["Cotton candy machine cleaned and shut down","All sticks wiped down and boards wiped down",
+   "Tables reset, salt & peppers filled","Wine glasses covered with tablecloths","Check all server and cocktail sections",
+   "Complete anything missed by servers and cocktailers","Final FOH walkthrough completed"]],
+ ["Back of house closer — final house shutdown",["BOH swept and mopped","BOH wiped down, labeled and wrapped","Check all BOH server side work",
+   "Complete anything missed by servers","All remaining house shutdown duties completed","Final BOH walkthrough completed"]],
+ ["Manager final approval",["FOH checked","BOH checked","Cocktail area checked","Closing duties verified"]]],
+signoutRule:"Servers and cocktailers may leave only after all assigned duties are completed and signed off. Closing servers are responsible for completing anything that was missed or left undone.",
+/* WEEKLY CLEANING LOG — one deep-clean job a day, initialed by the employee, signed by the
+   manager. Stored Wed → Tue because the week starts Wednesday. */
+cleaning:[
+ ["Wednesday","Wipe the storage shelves. Wipe the busser shelves and run coffee mugs through dish."],
+ ["Thursday","Throw out expired or old containers in the expo fridge. Wipe all stainless steel counters, including underneath. Clean the expo fridge: shelves, doors, gaskets, handles."],
+ ["Friday","Clean the ice cream freezer. Spot-check the expo fridge and server stations."],
+ ["Saturday","Tea urn scrub, inside and outside. Declutter the tea and soup station."],
+ ["Sunday","Burn ice in all wells. Clean out the bar cooler. All salt & peppers get dumped and run through dish."],
+ ["Monday","Wipe server stations top to bottom. Wipe tray jacks. Run all server trays through dish."],
+ ["Tuesday","Pull out the expo counters, sweep and mop underneath. Clean the drain under the ice cream freezer."]],
+/* STEAK RECOOK TICKET — the form that goes with any steak sent back. */
+recook:{
+ fields:["Table #","Ticket #","Time","Team name","Entrée","Steak cut","Ordered temp","Cooked temp","Accessories / mods","Recook fired at","Manager / expo initials","Notes"],
+ reasons:["Undercooked","Overcooked","Incorrect temp","Cold","Guest change","Other"]},
 barsteps:[
 "Greet within 60 SECONDS of a guest sitting at the bar top. Water + menus inside 2 minutes ('still, sparkling, or regular ice water?'). First drink inside 5 minutes.",
 "Menu wrap must-mentions: soup of the day + the comp/$4 protocol, oysters, cut specials, daily features, 86'd items. Must-knows: the porterhouse, the A5, the daily sorbet, the FarBuckle.",

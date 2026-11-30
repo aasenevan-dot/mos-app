@@ -102,7 +102,6 @@ S=[Paragraph("Mo's app — the open questions", H1),
 
  Paragraph("Ask a manager", H2),
  q("Voids — do they come off team net sales before tip-outs? Comps yes and promos no are locked."),
- q("The second draft line — what is pouring on it now?"),
  q("FLOOR PLAN — a copy with table numbers and seat numbers. The app is waiting on this one."),
  q("The dinner you wanted listed beside the Buffalo Trace dinner — what is it called exactly? "
    "It sounded like “keelah” and I did not want to guess a name into the app."),

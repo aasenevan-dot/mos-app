@@ -8,7 +8,7 @@ const COCKTAILS = [
  {n:"At The Orchard",p:"$13",grp:"specialty",base:"Vodka",
  build:"Tito's, apple cider, lemon, hot honey syrup & ginger beer.",
  glass:"Specialty mule mug",garnish:"Dried apple & orange slice",
- desc:"Crisp fall cider, warm hot-honey, a ginger-beer bite. Easy and refreshing.",note:"Also called the Tito's Draft Mule."},
+ desc:"Crisp fall cider, warm hot-honey, a ginger-beer bite. Easy and refreshing.",note:"Also called the Tito's Draft Mule. It pours off our second draft line. Finish it with the dried apple and orange slice before it goes out."},
  {n:"Last Summer Sunset",p:"$15",grp:"specialty",base:"Blanco tequila",
  build:"Apricot-infused LALO Blanco tequila, Select Aperitivo, apricot liqueur & sweet and sour.",
  glass:"Collins glass",garnish:"Star anise",
@@ -209,7 +209,8 @@ const SPIRITS = {
 
 /* ============ BEER ============ */
 SPIRITS["On Draft — the two lines"]=[
- ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."]
+ ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."],
+ ["At The Orchard","$13","Seasonal — the second draft line. Garnish it before it goes out; full build up in the cocktail list."]
 ];
 
 SPIRITS["Cordials on the rail (after-dinner asks)"]=[

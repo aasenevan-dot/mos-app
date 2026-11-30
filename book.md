@@ -246,7 +246,7 @@ Two standing rules. Every steak is **cooked with butter by default, and the kitc
 
 **48 oz USDA Choice Porterhouse — $180 when it runs.** Not wagyu — USDA Choice, and honest about it. About 22 oz of NY strip, 12 oz of filet, and a 10 oz bone. Board service, manager slices tableside. The move: two people split it for a high-class manager-cut experience at a great value. Know the cut: a porterhouse is a T-bone where the filet side has to be nearly as big as the strip side — that is rare, and it is why good porterhouses are hard to find.
 
-**Spinalis / Ribeye Cap — $14 an ounce, minimum 6 oz.** The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. Spinalis Sunday runs it at $10 an ounce.
+**Spinalis / Ribeye Cap — $14 an ounce, minimum 6 oz.** The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. Spinalis Sunday runs it at $10 an ounce.
 
 **45-Day 22 oz Dry-Aged Bone-In Ribeye — $110.** Forty-five days of cold, moving air pulls the moisture out and concentrates the beef, while the meat's own enzymes break proteins down into amino acids and soften the connective tissue. That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy, with the bone adding even more depth.
 
@@ -510,7 +510,7 @@ Service ritual, non-negotiable: the front server sets the glasses; a **manager o
 
 ## Beer, zero proof, coffee
 
-Draft: the Smoked Draft Old Fashioned pours off the tap. Ask the bar what else is on tap tonight before you pitch it. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
+Draft: two cocktails pour off the tap, the Smoked Draft Old Fashioned and At The Orchard. Neither leaves the bar bare: the Old Fashioned gets its orange slice and Luxardo cherry, At The Orchard gets its dried apple and orange slice. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
 
 ---
 

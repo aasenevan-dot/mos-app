@@ -201,7 +201,7 @@ as Merlot, white Burgundy as Chardonnay. New wines added later MUST get a WINE_V
 Comps come OFF team net before tip-outs; promos do NOT; gift cards DO hit net sales;
 voids still open. Banquet 3% is ONLY for banquets booked through Lillian (23 = 20 + her
 3) — walk-in big parties are NOT banquets. Esso Affo: FRONT server pours tableside.
-Bartender wage $2.13 confirmed. Second draft line still a mystery. Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
+Bartender wage $2.13 confirmed. Second draft line is At The Orchard (Evan, 11/30). Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
 Toast confirms. Events are dated in Specials (8/13 Sangria, 9/8 golf, 9/17 Prisoner
 dinner, RSVP Lillian@mosgreenwood.com — her real email, used app-wide now). "About this
 app" note lives at the end of How We Work. STILL OPEN for distribution: voids, 45-day
@@ -285,8 +285,7 @@ The app is shared with coworkers and may sit in a PUBLIC repo. So:
   soy-sauce wheat, blue cheese/crab dip mayo, demi and au gratin flour, calamari breading
   egg, Chicken Parmesan $39 entree real or not, Marsala/salmon prices, 45-day dry-aged
   price + oz, banquet minimums (ask Lillian). Newer opens: do comps/voids come off team
-  net sales before tip-outs (Evan wants this chased); identity of the SECOND draft line
-  (ask the bar what is pouring on it now);
+  net sales before tip-outs (Evan wants this chased);
   wine decanting threshold ($250+ = Bordeaux glasses is known, decant rule is not);
   photos owed: wine BTG, dessert menu, straight tequila, cut specials board.
 - Facts locked 8/4 round 4: every steak is buttered by default but CAN be made fully
@@ -296,7 +295,7 @@ The app is shared with coworkers and may sit in a PUBLIC repo. So:
   95% crab with breadcrumbs; meatballs = steak trim + breadcrumbs; brussels = balsamic
   glaze now; Marsala $35 / Bourbon Salmon $45 / Cajun Salmon $35; Chicken Parm $39 entree
   is real; celebration drop = free Sundae or comp cookie; sorbets off-menu; banquet
-  minimums negotiated per event by Lillian; only one tap line (Smoked Draft OF).
+  minimums negotiated per event by Lillian; two tap lines (Smoked Draft OF and At The Orchard, Evan 11/30).
 - PHOTO ARCHIVE MINED 8/4 (all 187 read; catalog at ../archive/photo-catalog.md). New
   "How We Work" tab (key: house) under More holds: mission, 16 Points of Passion,
   Isaac's 11 Non-Negotiables, back + front server steps of service, expo side work,
@@ -667,7 +666,7 @@ bottle? We need every drink here... It needs to pretty much copy the layout of i
 - `drinkCard()` takes the uniform shape and drops empty rows, so a bottle with only a
   descriptor and a cocktail with a full build render as the same object.
 - `DRINK_NOTES` holds the four rows that POINT somewhere instead of naming something pourable
-  (the draft Old Fashioned duplicate, "anything else on tap?", the missing tequila page, the
+  (the two draft cocktails, which point back to their cards, the missing tequila page, the
   coffee-cocktail cross-reference). They render as notes under the grid, not as cards.
 - Only three headings left on the tab: Garnishes, Flavors, Drink Menu. A test enforces that.
 
@@ -1025,14 +1024,30 @@ The Spanish greet-picks line falls back to English after a swap until its ES ent
 mkes.py regenerates 5g from a journal on Evan's Mac that still holds the old keys; a regen would
 bring the retired Spanish strings back, and qc.py will catch it.
 
-The second draft line is still unconfirmed. The app now says "ask the bar what else is on tap
-tonight" and names nothing. At The Orchard carries the note "Also called the Tito's Draft Mule",
-which may be the answer; ask Evan before writing it in.
+**The second draft line is At The Orchard** (Evan, 11/30, on a voice call): it pours off the tap
+and the server finishes it with its listed garnish, the dried apple and orange slice, before it goes
+out. It sits in the "On Draft" rows and in DRINK_NOTES beside the Smoked Draft OF, and the book and
+deck say both draft cocktails get their garnish. Only the garnish already in the drinks list is named;
+if the bar adds anything else, ask Evan before writing it in.
 
 Deck/book prices: mkdeck.js and book.md still said Porterhouse $170 / Australian Wagyu $140 while
 the shipped 5c/5e (hand-edited) said $180 / $150, matching the menu data. Both sources were
 brought to $180 / $150 so regenerating no longer rolls the prices back.
 
+
+**Spinalis wording** (Evan, 11/30): its tenderness RIVALS a filet. It is not quite as tender as a
+filet mignon, so no line may say "filet tenderness", "filet-level" or "as tender as" about it. The
+special card, book, deck and drill say so out loud. (The Australian Wagyu Filet "just as tender as
+the prime filet" line is about a filet and stays.)
+
+**Drink service section** (Evan, 11/30): `HOUSE.drinkservice` in 5-data-quiz.js renders as the
+"Drink service: carry, set, clear" accordion in How We Work, right after the front server steps.
+`mos` holds only what our own sheets already say (tray, left/right, ladies first, clear and mark,
+guest right of way, the smoked OF lid, managers pour wine). `general` is general fine dining
+technique and renders under a "not from Mo's own sheets, confirm with a manager" label. If a
+manager confirms or corrects a general line, move it into `mos` in the manager's words. Open:
+which side cold drinks go in from here (sheets only name hot beverages for the right). Plain
+text only in both lists, because the Spanish map matches whole text nodes.
 
 ## 11/30 — quick wins round (bad wifi, Spanish, size, text, screen readers)
 

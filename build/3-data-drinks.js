@@ -85,68 +85,22 @@ const COCKTAILS = [
  {n:"DDB Chocolate Espresso Martini",p:"$17",grp:"dessert",base:"Vodka / coffee",
  build:"Chocolate espresso martini.",glass:"Martini",garnish:"—",
  desc:"Chocolate version of the espresso martini.",note:""},
-
- {n:"Lemon Bay",p:"$15",grp:"verify",base:"Vodka / herbal",
- build:"New Amsterdam Lemon Vodka, Font Bonne Herbal Liqueur, lemon juice, simple syrup.",
- glass:"Coupe glass",garnish:"Basil oil drip",
- desc:"Light, tart, herbal, lemon-forward, slightly sweet.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Cactus Flower Mule",p:"$13",grp:"verify",base:"Vodka",
- build:"1.5 oz prickly pear vodka, 0.75 oz lime, 1 oz prickly pear puree, top with ginger beer.",
- glass:"Tall copper mule mug",garnish:"Lime wheel and mint bundle",
- desc:"Light, refreshing, fruity and floral. Prickly pear can taste like watermelon, kiwi, strawberry, or bubble gum.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Ruby & Jade",p:"$15",grp:"verify",base:"Blanco tequila",
- build:"2 oz strawberry-and-kiwi infused LALO Blanco, 0.5 oz strawberry puree, 0.25 oz kiwi puree, 2 oz sweet and sour, 1 muddled kiwi slice.",
- glass:"Collins glass",garnish:"Candied kiwi",
- desc:"Candy vibe, sweet and tart, bright fruit.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Chilean Sea Breeze",p:"$15",grp:"verify",base:"Reposado tequila",
- build:"1.5 oz El Charro Reposado, 0.75 oz Ancho Reyes Chile Liqueur, 2 oz pineapple, 1 oz sweet and sour, 1 oz cane syrup. Shake hard.",
- glass:"Martini glass",garnish:"Dried pineapple",
- desc:"Sweet, spicy, sour, lightly acidic. The stronger tequila drink for someone who wants to taste the alcohol.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Pittsburghed Peach OF",p:"$17",grp:"verify",base:"Whiskey",
- build:"2 oz High West Campfire, 1 oz lemon, 1 oz peach puree, 0.5 oz cane syrup, 2 dashes orange bitters.",
- glass:"Rocks glass",garnish:"Large cube and orange twist",
- desc:"Lightly sweet, smoky, peachy, refreshing whiskey drink.",note:"Off the summer menu — archived here. Recipe kept. Could be smoked for +$3 when it ran."},
- {n:"Street Treat Spritz",p:"$18",grp:"verify",base:"Vodka / cordial / bubbles",
- build:"1 oz watermelon vodka, 1 oz limoncello, 1 oz lemon, 1 oz watermelon puree, top with Prosecco.",
- glass:"Wine glass over ice",garnish:"Tajin dusting and lemon wheel",
- desc:"Watermelon-forward, fresh, vibrant, bubbly, not overly sweet.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Golden Hour",p:"$15",grp:"verify",base:"Rum",
- build:"1.5 oz Bacardi Limon, 0.5 oz passionfruit puree, 0.5 oz mango puree, 1 oz lemon, orange bitters mist.",
- glass:"Coupe glass",garnish:"Dried orange wheel and Luxardo cherry in the bottom of the glass",
- desc:"Tropical, fun, sweet but balanced, citrusy finish.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Sweet & Salty",p:"$13",grp:"verify",base:"Draft vodka cocktail",
- build:"Tito's, triple sec, grapefruit, 0.25 oz lime, Sprite topper.",
- glass:"Highball glass",garnish:"Half-salt rim and orange slice",
- desc:"Tart, slightly bitter, easy-drinking draft cocktail.",note:"Off the printed menu — archived here. This is the second draft line (the Transfusion); confirm with the bar whether it is still pouring."},
- {n:"Lychee Icee",p:"$15",grp:"verify",base:"Gin",
- build:"1.5 oz Bombay Sapphire, 0.25 oz St-Germain, 0.25 oz simple, top with tonic.",
- glass:"Rocks glass",garnish:"Frozen lychee juice big rock, lime wedge, lychee fruit",
- desc:"Light, floral, drier cocktail. Lychee reads like pear and grape with citrus, strawberry, and rose.",note:"Off the summer menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Mo's-jito",p:"$15",grp:"verify",base:"Rum",
- build:"Bacardi Rum, sweet and sour, cane syrup, fresh lime, mint.",
- glass:"Collins",garnish:"Fresh lime and mint",
- desc:"Limey, minty, refreshing.",note:"Off the printed menu — archived here. Recipe kept. Ask the bar before promising one."},
- {n:"Sunny Day",p:"$17",grp:"verify",base:"Reposado tequila",
- build:"El Charro Reposado, Cointreau, amaretto, lime juice, pineapple, cane simple syrup.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."},
- {n:"Tito's & Cran X Ten Again",p:"$13",grp:"verify",base:"Vodka",
- build:"Tito's Vodka, cranberry juice, orange juice, Sprite.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."},
- {n:"Mo's Paper Plane",p:"$18",grp:"verify",base:"Bourbon",
- build:"Knob Creek Bourbon, Aperol, amaro, lemon juice, orange juice.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."},
- {n:"Hugo Empress",p:"$19",grp:"verify",base:"Gin",
- build:"Empress Gin, St-Germain, lavender syrup, lemon juice, Prosecco.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."},
- {n:"Cherry Blossom",p:"$18",grp:"verify",base:"Gin",
- build:"Roku Gin, Lychee Soju, Luxardo cherry liqueur, lemon juice, Luxardo cherry juice.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."},
- {n:"Christian's Cucumber Kick",p:"$18",grp:"verify",base:"Blanco tequila",
- build:"Cucumber and jalapeno infused LALO Blanco Tequila, triple sec, sweet and sour, cane simple syrup.",
- glass:"—",garnish:"—",desc:"Archived printed specialty — off the menu.",note:"Retired from the printed menu — archived here. Ask the bar before promising one."}
 ];
 
-const COCKTAIL_GRPS = [["all","All drinks"],["specialty","Seasonal Cocktails (active)"],["signature","Mo's Signatures"],["dessert","Dessert Cocktails"],["verify","Archive — off the menu"]];
+const COCKTAIL_GRPS = [["all","All drinks"],["specialty","Seasonal Cocktails (active)"],["signature","Mo's Signatures"],["dessert","Dessert Cocktails"]];
+
+/* RETIRED_COCKTAILS: drinks that came OFF the menu. To swap the cocktail menu:
+   1. delete the old drinks from COCKTAILS and add the new ones,
+   2. put the old names here,
+   3. point DRINK_PITCH (the recommendation lanes) at the new drinks.
+   The greet picks, the book and the slideshow read DRINK_PITCH and COCKTAILS live.
+   Any quiz question that still names a retired drink is dropped at load, and qc.py
+   fails the build if any shipped text still names one. */
+const RETIRED_COCKTAILS = ["Lemon Bay","Cactus Flower","Ruby & Jade","Ruby and Jade",
+ "Chilean Sea Breeze","Pittsburghed Peach","Street Treat","Golden Hour","Sweet & Salty",
+ "Sweet and Salty","Transfusion","Lychee Icee","Mo's-jito","Sunny Day","Ten Again",
+ "Paper Plane","Hugo Empress","Cherry Blossom","Cucumber Kick","Lisa's Delight",
+ "Nutty Martinez"];
 
 const DRINK_PITCH = [
  ["Light and refreshing","At The Orchard, The Herbologist"],
@@ -255,8 +209,7 @@ const SPIRITS = {
 
 /* ============ BEER ============ */
 SPIRITS["On Draft — the two lines"]=[
- ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."],
- ["Sweet & Salty (the Transfusion)","on tap","The second line. Grapefruit and Tito's on the draft, salted rim, topped with Sprite. Poured off the tap, not built."]
+ ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."]
 ];
 
 SPIRITS["Cordials on the rail (after-dinner asks)"]=[

@@ -201,8 +201,7 @@ as Merlot, white Burgundy as Chardonnay. New wines added later MUST get a WINE_V
 Comps come OFF team net before tip-outs; promos do NOT; gift cards DO hit net sales;
 voids still open. Banquet 3% is ONLY for banquets booked through Lillian (23 = 20 + her
 3) — walk-in big parties are NOT banquets. Esso Affo: FRONT server pours tableside.
-Bartender wage $2.13 confirmed. Sweet & Salty confirmed NOT on tap; second line still a
-mystery. Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
+Bartender wage $2.13 confirmed. Second draft line still a mystery. Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
 Toast confirms. Events are dated in Specials (8/13 Sangria, 9/8 golf, 9/17 Prisoner
 dinner, RSVP Lillian@mosgreenwood.com — her real email, used app-wide now). "About this
 app" note lives at the end of How We Work. STILL OPEN for distribution: voids, 45-day
@@ -287,7 +286,7 @@ The app is shared with coworkers and may sit in a PUBLIC repo. So:
   egg, Chicken Parmesan $39 entree real or not, Marsala/salmon prices, 45-day dry-aged
   price + oz, banquet minimums (ask Lillian). Newer opens: do comps/voids come off team
   net sales before tip-outs (Evan wants this chased); identity of the SECOND draft line
-  (was a Transfusion, maybe cucumber vodka now — and is Sweet & Salty on draft or not);
+  (ask the bar what is pouring on it now);
   wine decanting threshold ($250+ = Bordeaux glasses is known, decant rule is not);
   photos owed: wine BTG, dessert menu, straight tequila, cut specials board.
 - Facts locked 8/4 round 4: every steak is buttered by default but CAN be made fully
@@ -303,7 +302,7 @@ The app is shared with coworkers and may sit in a PUBLIC repo. So:
   Isaac's 11 Non-Negotiables, back + front server steps of service, expo side work,
   tableside mise en place master list, uniform + house facts. Enrichments: Farbuckle
   full show, tower pasta procedure, king crab setup, house salad build, ranch recipe
-  flags, oyster warm/cold, Kristen trivia, Nutty Martinez build, Buffalo Trace
+  flags, oyster warm/cold, Kristen trivia, Buffalo Trace
   Dinner archived, premium-wine selling lines, +8 quiz questions (65 MC total).
 - Evan will dictate his back-server SIDE WORK list and the manager CLOSING TASKS —
   side work goes under the More group, not a main tab (his call, 8/4).
@@ -983,3 +982,40 @@ technical details, sources. The guide carries a `note` saying pages 1 and 2 are 
   and 2 come, add `quick`, `story`, `region` (+ `regionHead`), `describe`, `pairings` as they appear.
 - The 2021 figures match the 2021 bottle on the list, but leave the wine card as is.
 - No Playwright browser in the cloud container; verified in jsdom. Run both suites on the Mac.
+
+## 11/30 — only the current cocktails, and how to swap the menu next time
+
+Evan (on a call, training on front): the old summer cocktails are not on the menu and he has to
+sell the new ones (Newton's Law and the rest). Every retired drink is now GONE, not archived:
+the 16 `grp:"verify"` cocktails, the Archive chip, the Reference tab's "Archived cocktails"
+accordion, the retired cocktail rows in SPECIALS_PAST (incl. Lisa's Delight and Nutty Martinez),
+the Transfusion/Sweet & Salty draft row and its two quiz questions, and the old names in the
+greet picks, the book, the slideshow, the Spanish map and the daily drill file. Git history keeps
+the old builds if anyone ever needs them.
+
+**Swapping the cocktail menu (do exactly this):**
+1. In `build/3-data-drinks.js`, delete the old drinks from COCKTAILS and add the new ones.
+2. Add every old name to `RETIRED_COCKTAILS` (same file).
+3. Point `DRINK_PITCH` (the recommendation lanes) at the new drinks.
+4. `node mkdeck.js && python3 mkslides.py` (the deck reads COCKTAILS and DRINK_PITCH). Where
+   pptxgenjs is not installed (cloud sessions), point NODE_PATH at a no-op `pptxgenjs` stub
+   whose addSlide() returns a Proxy of no-ops and whose writeFile() resolves; it still records
+   deck-content.json, just no pptx.
+5. `python3 qc.py && python3 build.py && python3 test.py && python3 test-sched.py`.
+What follows by itself: the greet picks (`PICK_LINE` in 5-data-quiz.js, built from DRINK_PITCH),
+the book's cocktail pages (`[[COCKTAILS]]`, `[[LANES]]`, `[[PICKS]]` tokens in book.md, filled at
+load in 6-app.js), the price and garnish games, and the quiz (any question naming a retired drink
+is dropped at load). qc.py FAILS if any shipped file still names a retired drink or if a lane names
+a drink that is not in COCKTAILS. Quiz questions about the new drinks still have to be written.
+The Spanish greet-picks line falls back to English after a swap until its ES entry is updated.
+mkes.py regenerates 5g from a journal on Evan's Mac that still holds the old keys; a regen would
+bring the retired Spanish strings back, and qc.py will catch it.
+
+The second draft line is still unconfirmed. The app now says "ask the bar what else is on tap
+tonight" and names nothing. At The Orchard carries the note "Also called the Tito's Draft Mule",
+which may be the answer; ask Evan before writing it in.
+
+Deck/book prices: mkdeck.js and book.md still said Porterhouse $170 / Australian Wagyu $140 while
+the shipped 5c/5e (hand-edited) said $180 / $150, matching the menu data. Both sources were
+brought to $180 / $150 so regenerating no longer rolls the prices back.
+

@@ -94,6 +94,32 @@ missing = [n for n in names if n not in photos]
 notes.append(f"dishes without a photo: {len(missing)}")
 
 for n in notes: print("   " + n)
+# Retired cocktails stay retired. RETIRED_COCKTAILS (3-data-drinks.js) lists every drink that
+# came off the menu; no shipped text may still name one, so a server is never taught or quizzed
+# on a drink the bar no longer makes. The list itself is the one allowed mention.
+_drk = js("3-data-drinks.js", ["COCKTAILS","DRINK_PITCH","RETIRED_COCKTAILS"])
+_retired = _drk["RETIRED_COCKTAILS"]
+_live = {c["n"] for c in _drk["COCKTAILS"]}
+for n in _retired:
+    if n in _live: problems.append(f"{n!r} is both on the menu and in RETIRED_COCKTAILS")
+_ret_src = [ROOT/"build"/f for f in ("2-data-wine.js","3-data-drinks.js","4-data-food.js",
+            "5-data-quiz.js","5b-data-sched.js","5c-data-book.js","5e-data-deck.js",
+            "5g-data-es.js","6-app.js")] + [ROOT/"book.md", ROOT/"mkdeck.js",
+            ROOT/"quiz-bank.json", ROOT/"quiz-es.json"]
+for path in _ret_src:
+    if not path.exists(): continue
+    txt = path.read_text(encoding="utf-8")
+    txt = re.sub(r"const RETIRED_COCKTAILS = \[.*?\];", "", txt, flags=re.S)
+    for n in _retired:
+        if n in txt or n.replace("&", "&amp;") in txt:
+            problems.append(f"{path.name} still names the retired cocktail {n!r}")
+# every drink a recommendation lane names must be on the menu (the lanes feed the greet picks)
+for lane, picks in _drk["DRINK_PITCH"]:
+    for d in re.split(r",\s*(?:or\s+)?|\s+or\s+", re.sub(r"\(.*?\)|ala mode", "", picks)):
+        d = d.strip()
+        if d and d not in _live and d not in ("Bud Zero",) and not d.startswith("The Great Pumpkin"):
+            problems.append(f"DRINK_PITCH lane {lane!r} names {d!r}, which is not in COCKTAILS")
+
 if problems:
     print(f"\nQC FAILED — {len(problems)} problem(s):")
     for p in problems: print("  - " + p)

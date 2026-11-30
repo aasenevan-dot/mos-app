@@ -238,13 +238,13 @@ Two standing rules. Every steak is **cooked with butter by default, and the kitc
 
 **Delmonico Ribeye — 16 oz $80.** Named for Delmonico's, the old New York steakhouse that made the style famous. Our most marbled prime cut — rich, buttery, beefy fat rendering between the cap and the eye with every bite. The old-school steakhouse ribeye.
 
-**Australian Wagyu — 32 oz $140.** A ribeye that keeps the whole rib bone. Even more heavily marbled than the Delmonico, and the bone lets marrow render into the meat as it cooks, a butteriness you can only get this way. The juiciest, most flavorful cut we offer besides the Japanese A5.
+**Australian Wagyu — 32 oz $150.** A ribeye that keeps the whole rib bone. Even more heavily marbled than the Delmonico, and the bone lets marrow render into the meat as it cooks, a butteriness you can only get this way. The juiciest, most flavorful cut we offer besides the Japanese A5.
 
 **Australian Wagyu Filet — 6 oz $95 / 10 oz $135.** Australian cattle crossbred with Japanese wagyu — even one generation lifts the marbling dramatically. Wagyu fat melts at a lower temperature, so it runs juicy even at rare. Just as tender as the prime filet with more richness — the easy level-up for a filet person. Serve rare to medium rare; nudge, never argue.
 
 **Japanese A5 Wagyu — $25 an ounce.** From Kagoshima Prefecture. This is the one you learn as a story, not a spec sheet — the full pitch: Japanese farmers can spend a lifetime chasing A5 grade. Generations of breeding go into cattle this rich. The stories are real selling points — cows kept calm and unstressed, classical music, no roaming so no fat burns off — but the diet is the real secret: grain only in the final months, rich in oleic acid. The fat is so ready to melt that a fingertip drawn across the steak leaves a shine on your skin from body heat alone. That is why it is served rare to medium rare. Eating it is closer to bone marrow or butter than to steak — an extremely soft texture, juices with every bite, a beefy richness unmatched by any cut in the city. A manager slices it tableside on a butcher's block with a Japanese knife, torch-finishes it with rosemary salt, and tells that story. Preset the special Kobe Hanzo steak knives.
 
-**48 oz USDA Choice Porterhouse — $170 when it runs.** Not wagyu — USDA Choice, and honest about it. About 22 oz of NY strip, 12 oz of filet, and a 10 oz bone. Board service, manager slices tableside. The move: two people split it for a high-class manager-cut experience at a great value. Know the cut: a porterhouse is a T-bone where the filet side has to be nearly as big as the strip side — that is rare, and it is why good porterhouses are hard to find.
+**48 oz USDA Choice Porterhouse — $180 when it runs.** Not wagyu — USDA Choice, and honest about it. About 22 oz of NY strip, 12 oz of filet, and a 10 oz bone. Board service, manager slices tableside. The move: two people split it for a high-class manager-cut experience at a great value. Know the cut: a porterhouse is a T-bone where the filet side has to be nearly as big as the strip side — that is rare, and it is why good porterhouses are hard to find.
 
 **Spinalis / Ribeye Cap — $14 an ounce, minimum 6 oz.** The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. Spinalis Sunday runs it at $10 an ounce.
 
@@ -272,11 +272,11 @@ Every steak order is an enhancement conversation: Oscar it, 47 it, tail it, butt
 
 **A5 and Porterhouse mise en place.** Butcher block, Japanese knife, honing iron, gloves, rosemary salt. The manager slices and tells the story — your job is a flawless setup and the Hanzo knives preset.
 
-**The smoke show.** The Smoked Draft Old Fashioned and the Pittsburghed Peach can be smoked for +$3: the bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table. Cheap theater, huge reaction.
+**The smoke show.** The Smoked Draft Old Fashioned can be smoked for +$3: the bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table. Cheap theater, huge reaction.
 
 ## Off-menu items
 
-Four cut specials typically always run: the **48 oz USDA Choice Porterhouse** at $170, the **Spinalis** at $14 an ounce ($10 on Spinalis Sunday), the **Australian Wagyu** — 32 oz at $140 — and the **45-Day Dry-Aged Bone-In Ribeye** at 22 oz. They live on the cut board, not the printed menu, which is exactly why mentioning them makes a guest feel like an insider.
+Four cut specials typically always run: the **48 oz USDA Choice Porterhouse** at $180, the **Spinalis** at $14 an ounce ($10 on Spinalis Sunday), the **Australian Wagyu** — 32 oz at $150 — and the **45-Day Dry-Aged Bone-In Ribeye** at 22 oz. They live on the cut board, not the printed menu, which is exactly why mentioning them makes a guest feel like an insider.
 
 ## How to talk about specials
 
@@ -390,7 +390,7 @@ The busser drops the waters. The front server greets — drinks and apps. The BA
 
 **The greet.** Your name and your back server's name. First time in? Celebrating anything? Allergies? Would you like the wine list? Point to cocktails, beer, wine, whiskey. Warm and short.
 
-**Drinks first.** Get them started quickly. Unsure guests get two confident choices — light and refreshing: Cactus Flower Mule or Lychee Icee; sweet and fruity: Ruby & Jade or Golden Hour; whiskey: Pittsburghed Peach Old Fashioned. Wine bottles: you set the glasses, and a MANAGER opens and pours at the table, every time. A bottle over $250 also gets the big Bordeaux glasses.
+**Drinks first.** Get them started quickly. Unsure guests get a couple of confident choices — [[PICKS]]. Wine bottles: you set the glasses, and a MANAGER opens and pours at the table, every time. A bottle over $250 also gets the big Bordeaux glasses.
 
 **Appetizers.** Recommend two or three with confidence: shrimp cocktail, calamari, crispy ahi tuna bites, oysters, or a tower. Send them fast and tell your back server. Apps buy you time — but course the rest.
 
@@ -480,15 +480,11 @@ The everyday bourbon wall runs $11 to $25 — Buffalo Trace is the classic house
 
 ## The cocktails
 
-Summer specialty list, the active nine: **Lemon Bay** $15 — lemon vodka, herbal liqueur, coupe, basil oil drip; light, tart, herbal. **Cactus Flower Mule** $13 — prickly pear vodka, lime, prickly pear puree, ginger beer in the copper mug; prickly pear can read watermelon, kiwi, strawberry, even bubble gum. **Ruby & Jade** $15 — strawberry-kiwi infused LALO Blanco, candy vibe, bright fruit. **Chilean Sea Breeze** $15 — El Charro Reposado with Ancho Reyes chile liqueur, pineapple, sweet and sour; the stronger tequila drink for someone who wants to taste the alcohol. **Pittsburghed Peach Old Fashioned** $17 — High West Campfire, peach, lemon, orange bitters; lightly smoky, and smokeable for +$3. **Street Treat Spritz** $18 — watermelon vodka, limoncello, Prosecco, Tajin dust; bubbly and fresh. **Golden Hour** $15 — Bacardi Limon, passionfruit, mango, lemon; tropical and balanced. **Sweet & Salty** $13 — the Tito's grapefruit draft-style cocktail with the half-salt rim. **Lychee Icee** $15 — Bombay Sapphire, St-Germain, tonic over a frozen lychee-juice rock; the drier, floral one.
+[[COCKTAILS]]
 
-Mo's signatures: **Mo's Signature Old Fashioned** $16 — Knob Creek, muddled cherry and orange. **Smoked Draft Old Fashioned** $17 — Buffalo Trace, vanilla, bitters, smoked water on draft — our one tap line, and the +$3 smoke show: bartender builds it, you smoke it under the lid on your tray, lift the lid at the table. **Mo's Manifest Manhattan** $21 — Angel's Envy Rye, Luxardo cherries. **Mo's Cosmo** $15. **Mo's-jito** $15. **Mo Berry** $15 — Diplomatico rum, Licor 43, berry, vanilla cold foam. **HMFIC** $40 — Basil Hayden Rye, Peychaud's, absinthe rinse — a smoked tableside Sazerac and the most expensive cocktail on the list. **Mo's Make-A-Mocktail** $12 — custom, guest-led; ask which lane: citrus, berry, tropical, herbal.
+The recommendation lanes, memorized: [[LANES]]
 
-Dessert cocktails: **Coco Caramel Carajillo** $20 — Werther's caramel-infused toasted coconut rum, Licor 43 Vanilla, espresso, salted vanilla cold foam. **Esso Affo** $18 — affogato meets espresso martini, no simple, a scoop of vanilla ice cream, coffee sea salt — shaken by the bartender, poured tableside by the FRONT server. **Espresso Martini** $17 and the **DDB Chocolate Espresso Martini** $17.
-
-The recommendation lanes, memorized: light and refreshing — Cactus Flower Mule, Lychee Icee, Lemon Bay. Sweet and fruity — Ruby & Jade, Golden Hour, Street Treat. Spicy tequila — Chilean Sea Breeze. Whiskey but approachable — Pittsburghed Peach. Drier — Lychee Icee. Classic steakhouse — the Old Fashioneds and the Manhattan. Dessert — Carajillo or Esso Affo. No alcohol — Make-A-Mocktail or Bud Zero.
-
-Seasonal note: specialty lists rotate by season — the archive of retired cocktails lives in the app, and a retired drink is never promised without asking the bar first. **Bartenders get the recipe list** — it lives in the app's Drinks tab, builds and garnishes included, exactly as the itinerary wanted.
+Seasonal note: the specialty list rotates with the season. When it changes, the old drinks come out of this book, the quiz and the picks, so what you read here is what is on the menu tonight. **Bartenders get the recipe list** — it lives in the app's Drinks tab, builds and garnishes included, exactly as the itinerary wanted.
 
 ## Origins of wine — the four ideas
 
@@ -514,7 +510,7 @@ Service ritual, non-negotiable: the front server sets the glasses; a **manager o
 
 ## Beer, zero proof, coffee
 
-Two draft facts: the Smoked Draft Old Fashioned is our one confirmed tap line, and Sweet & Salty is confirmed NOT on tap. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
+Draft: the Smoked Draft Old Fashioned pours off the tap. Ask the bar what else is on tap tonight before you pitch it. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
 
 ---
 

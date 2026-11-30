@@ -1025,3 +1025,12 @@ brought to $180 / $150 so regenerating no longer rolls the prices back.
 filet mignon, so no line may say "filet tenderness", "filet-level" or "as tender as" about it. The
 special card, book, deck and drill say so out loud. (The Australian Wagyu Filet "just as tender as
 the prime filet" line is about a filet and stays.)
+
+**Drink service section** (Evan, 11/30): `HOUSE.drinkservice` in 5-data-quiz.js renders as the
+"Drink service: carry, set, clear" accordion in How We Work, right after the front server steps.
+`mos` holds only what our own sheets already say (tray, left/right, ladies first, clear and mark,
+guest right of way, the smoked OF lid, managers pour wine). `general` is general fine dining
+technique and renders under a "not from Mo's own sheets, confirm with a manager" label. If a
+manager confirms or corrects a general line, move it into `mos` in the manager's words. Open:
+which side cold drinks go in from here (sheets only name hot beverages for the right). Plain
+text only in both lists, because the Spanish map matches whole text nodes.

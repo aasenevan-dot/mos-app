@@ -694,6 +694,9 @@ const MC = [
  {"q": "A guest wants to buy a gift card on the way out. Where do you send them?", "o": ["The bar top", "The host stand", "The to-go station", "The MOD's office"], "t": "house", "why": "Gift cards live at the BAR TOP, not the host stand — walk them to the bar.", "use": 4, "kind": "service"},
  {"q": "Pre-shift is…", "o": ["4:15 every day, run by the MOD", "4:30 daily, run by the chef", "5:00 on weekends only", "3:30 daily, run by the GM"], "t": "house", "why": "4:15 with the MOD — teams, floor plan, soup, specials, need-to-knows and recent reviews.", "use": 4, "kind": "service"},
  {"q": "Walking behind someone with a full tray, you say…", "o": ["\"Behind you\" — every single time", "\"Pardon my reach\" — every time", "\"Hot\" — whether or not it's hot", "\"Excuse me\" — only in the kitchen"], "t": "house", "why": "Communicate every time you're moving with full trays or glassware — 'pardon my reach' is for the guest's space, not the aisle.", "use": 4, "kind": "service"},
+ {"q": "You are carrying a full tray of drinks and a guest is walking toward you in the aisle. What do you do?", "o": ["Stop and let the guest pass", "Say \"Behind you\" and keep moving", "Turn sideways and squeeze past", "Hold the tray up high and keep walking"], "t": "service", "why": "Guest right of way. Yield every aisle, tray or no tray. If a guest has to move out of your way, you failed.", "use": 4, "kind": "service"},
+ {"q": "Why do you ALWAYS carry a tray when you go out to a table?", "o": ["There is almost always something extra to grab on the way back", "It is only required for drinks", "So the front can load the next course on it", "It is only required on tables of 6 or more"], "t": "service", "why": "Always carry a tray out. There is almost always something extra to grab, and clearing on the way back saves a trip.", "use": 4, "kind": "service"},
+ {"q": "Under the house direction rule, which of these goes in from the guest's RIGHT?", "o": ["A hot coffee", "A salad", "An appetizer", "An entree"], "t": "service", "why": "Serve from the left, clear from the right. Soups and hot beverages are the exception and go in from the right.", "use": 4, "kind": "service"},
  {"q": "A guest wants a cocktail-style reception for about 110 people. Which rooms could handle it?", "o": ["The Smockton or the Curry", "The Lounge or the Vault", "The Curry only", "The Smockton only"], "t": "house", "why": "Both big rooms do 125 cocktail-style — Smockton 70 seated/125, Curry 72 seated/125. The Lounge is 25 seated, the Vault 15.", "use": 3, "kind": "spec"},
  {"q": "A regular asks about a private dinner for 12. Which room is the smallest fit, and how many does it seat?", "o": ["The Vault — 15 seated", "The Lounge — 25 seated", "The Curry — 72 seated", "The Smockton — 70 seated"], "t": "house", "why": "The Vault is the smallest fully private room at 15. Point them to Lillian to book it.", "use": 3, "kind": "spec"},
  {"q": "Wait staff uniform: which piece do YOU buy rather than the house providing it?", "o": ["Black non-slip shoes", "The white oxford", "The black vest", "The black tie"], "t": "house", "why": "The house provides the oxford, vest and tie; you bring black pants, socks and black non-slip shoes — no tennis shoes. Checked before every shift with your crumber.", "use": 3, "kind": "spec"},
@@ -994,6 +997,39 @@ barsteps:[
 "Check stands tall in front of the guest, run it the second the card is in the holster, use names on the goodbye. Energy is everything behind a bar — smile."],
 /* MISE EN PLACE — everything in its place. What goes down BEFORE the food, and what
    utensil rides out WITH each dish. Grouped the way a shift actually runs. */
+/* DRINK SERVICE — carry, set, clear. mos = what our own sheets already say (trainer manual,
+   steps of service, Non-Negotiables, drink specs). general = general fine dining technique,
+   NOT from Mo's sheets, shown under a confirm-with-a-manager label. Plain text only: the
+   Spanish map matches whole text nodes, so no inline tags. */
+drinkservice:{
+mos:[
+"Always carry a tray to the table. There is almost always something extra to grab on the way back.",
+"Serve from the left, clear from the right. Soups and hot beverages are the exception and go in from the right.",
+"Ladies first under normal service. The circled seats on the Captain's Pad are the women, so whoever runs the drinks knows who goes first.",
+"Clear and mark in one trip. Everything goes onto the tray, then the right silverware for the next course goes down.",
+"Guest right of way. Yield every aisle, tray or no tray. If a guest has to move out of your way, you failed.",
+"Walking behind someone with a full tray, say \"Behind you\" every single time.",
+"Respect personal space. Say \"pardon my reach\" when you have to reach in, and never stack glasses or plates at the table.",
+"Smoked Draft Old Fashioned: the bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table.",
+"Wine bottles: a manager opens and pours every bottle. $250 and up gets the big Bordeaux glasses.",
+"Maintain beverages on every pass. The salad clear is the moment to offer another round or a bottle."],
+general:[
+["Carrying",[
+ "The tray rides on your left hand, flat on your fingertips and palm, about chest high. Your right hand stays free to set and clear.",
+ "Tallest and heaviest glasses go in the middle, right over your palm. Shorter ones go around them.",
+ "Load from the center out and unload from the outside in, so the tray stays balanced the whole way.",
+ "Walk at an even pace and look where you are going, not at the glasses."]],
+["Setting the drink down",[
+ "Cocktail napkin first, then the drink on top of it.",
+ "The drink lands just above the knife, to the right of the plate.",
+ "Hold every glass by the stem or the base. Your fingers never touch the rim.",
+ "Set by seat number and name the drink quietly as it lands, so nobody has to ask whose is whose.",
+ "Most fine dining rooms set every drink from the guest's right. Our sheets only name hot beverages for the right, so ask a manager which side cold drinks go in from here."]],
+["Clearing glasses",[
+ "Clear from the right, by the stem or the base. Never put fingers inside a glass.",
+ "Ask before you pull a glass that still has anything in it.",
+ "Glasses ride the tray upright. Never stack or nest glasses.",
+ "Pull empties as you pass so the table never collects dead glassware."]]]},
 mise:[
 ["Preset before the food ever lands","cocktail fork on the table first",[
  "The COCKTAIL FORK goes down before the plate arrives — never after, never with. Anything a guest picks meat out of a shell with earns one: <b class=\"inl\">shrimp cocktail</b>, <b class=\"inl\">king crab legs</b>, <b class=\"inl\">seasonal oysters</b>, the <b class=\"inl\">iced seafood tower</b>, the <b class=\"inl\">roasted seafood tower</b>, the <b class=\"inl\">5 oz lobster tail add-on</b>, and the <b class=\"inl\">twin South African lobster tails</b> entree.",

@@ -1006,7 +1006,7 @@ function search(q){
       if(matches([label,r[0],r[1]]))add(label,r[0],r[1],"house");}));
   Object.entries({isaacs:"Non-negotiables",back:"Back server steps",front:"Front server steps",
                   expo:"Expo side work",backclose:"Back-of-house close",closesheet:"Close sheet",
-                  barsteps:"Bar steps"})
+                  barsteps:"Bar steps",drinkservice:"Drink service"})
     .forEach(([k,label])=>{
       const v=HOUSE[k]; if(!v)return;
       const flat=(Array.isArray(v)?v:Object.values(v)).flat(Infinity);
@@ -1631,6 +1631,11 @@ function build(){
     ${acc("Isaac's Non-Negotiables — the 11","the standards that never bend",`<ol class="steps">${HOUSE.isaacs.map(d=>`<li>${esc(d)}</li>`).join("")}</ol>`)}
     ${acc("Back server steps of service","your role, from the official handout",`<ul class="steps">${HOUSE.back.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`)}
     ${acc("Front server steps of service","what your front is juggling — know their job too",`<ul class="steps">${HOUSE.front.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`)}
+    ${acc("Drink service: carry, set, clear","how a drink gets to the table and back",`
+      <p class="sub" style="margin:4px 0"><b>What our sheets say</b></p><ul class="steps">${HOUSE.drinkservice.mos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+      <p class="sub" style="margin:14px 0 2px"><b>General fine dining standard</b></p>
+      <p class="sub" style="margin:0 0 4px">This part is not from Mo's own sheets. Confirm it with a manager before you teach it.</p>
+      ${HOUSE.drinkservice.general.map(([t,rows])=>`<p class="sub" style="margin:10px 0 4px"><b>${esc(t)}</b></p><ul class="steps">${rows.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`).join("")}`)}
     ${acc("Expo / runner side work","opening, mid-shift, closing",`
       <p class="sub" style="margin:4px 0"><b>Opening</b></p><ul class="steps">${HOUSE.expo.open.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
       <p class="sub" style="margin:10px 0 4px"><b>Mid-shift</b></p><ul class="steps">${HOUSE.expo.mid.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>

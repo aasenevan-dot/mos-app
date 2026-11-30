@@ -234,7 +234,7 @@ const SPIRIT_CAT={"Bourbon":"bourbon","Bardstown":"bourbon","High-End Whiskey":"
 /* rows that point somewhere else rather than name something pourable */
 const DRINK_NOTES=[
   ["Smoked Draft Old Fashioned","One of the two draft lines. It is in the list as a cocktail — the full build is on its card."],
-  ["Anything else on tap?","Ask the bar what is pouring tonight before you pitch it."],
+  ["At The Orchard","The other draft line. It pours off the tap, then you finish it with the dried apple and orange slice before it goes out. The full build is on its card."],
   ["Straight tequila list","The straight tequila shelf was never captured. Pull the current list from Toast before you quote one. El Charro and LALO are the two we pour into cocktails."]
 ];
 var DRINKS_ALL=[];

@@ -9477,11 +9477,6 @@ function search(q){
      non-negotiables, every steps-of-service list, the side work and the house facts
      were all invisible to search. "uniform", "boxing station", the chef's name: nothing. */
   if(matches(["Mission",HOUSE.mission]))add("How we work","Mission",HOUSE.mission,"house");
-  if(HOUSE.emphasis){const e=HOUSE.emphasis;
-    [["Point of Passion",e.popnn]].concat(e.points.map(t=>["Point of emphasis",t]),
-      [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
-      e.offmenu.map(t=>["Off menu",t])).forEach(([k,t])=>{
-      if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
   Object.entries({points:"Points of Passion",facts:"House facts",tableside:"Tableside show"})
     .forEach(([k,label])=>(HOUSE[k]||[]).forEach(r=>{
       if(matches([label,r[0],r[1]]))add(label,r[0],r[1],"house");}));
@@ -9574,6 +9569,14 @@ function search(q){
     const on=SCHEDULE.days.map((d,i)=>{const c=String(r[i+1]||"").trim();
       return c?`${d[1]} ${/^(off|ro)\??$/i.test(c)?c.toUpperCase():schedTime(c)}`:null;}).filter(Boolean);
     add("Schedule · "+sec,r[0],on.length?on.join(" · "):"not on the posted week","sched");}));
+  /* The pre-shift sheet is indexed LAST on purpose. Ties keep insertion order, and its lines
+     repeat names that have a proper home ("Wine of the week" ties the Wine of the Week card),
+     so the home should win the tie and the sheet line shows right under it. */
+  if(HOUSE.emphasis){const e=HOUSE.emphasis;
+    [["Point of Passion",e.popnn]].concat(e.points.map(t=>["Point of emphasis",t]),
+      [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
+      e.offmenu.map(t=>["Off menu",t])).forEach(([k,t])=>{
+      if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
   return hits.sort((a,b)=>b.score-a.score).slice(0,40);
 }
 function renderSearch(q){

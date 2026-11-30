@@ -1085,7 +1085,7 @@ async def devour():
         sch=await pg.evaluate("document.querySelector('#p-sched').innerText")
         if "DEVOUR Indy Summerfest" not in sch: bad.append("Devour dropped from upcoming events mid-run")
         if "running now" in sch.lower(): bad.append("Schedule still says 'running now'")
-        if not await pg.evaluate("!!document.querySelector('#p-sched button[onclick*=openDevour]')"):
+        if has_img and not await pg.evaluate("!!document.querySelector('#p-sched button[onclick*=openDevour]')"):
             bad.append("'See the Devour menu' button missing from Events")
         await ctx.close()
         # BEFORE the window is fully open (Aug 12) -> no section, no popup

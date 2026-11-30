@@ -2176,13 +2176,13 @@
  },
  {
   "q": "A guest asks what the Spinalis actually is. Best answer?",
-  "a": "The cap of the ribeye — filet tenderness, ribeye richness",
+  "a": "The cap of the ribeye — tenderness that rivals a filet, ribeye richness",
   "w": [
    "The eye of the ribeye, trimmed of its cap",
    "A prime chuck cut, heartier through the belly",
    "A 32 oz ribeye with the whole rib bone"
   ],
-  "why": "Filet tenderness with ribeye richness — the best of both cuts in one piece.",
+  "why": "Tenderness that rivals a filet with ribeye richness — the best of both cuts in one piece. Never say it is as tender as a filet.",
   "t": "ribeye",
   "kind": "spiel",
   "use": 5,
@@ -2581,7 +2581,7 @@
  },
  {
   "q": "Guest says ribeye is too fatty but filet is boring. Your pitch?",
-  "a": "Spinalis — filet tenderness, ribeye richness",
+  "a": "Spinalis — tenderness that rivals a filet, ribeye richness",
   "w": [
    "Delmonico — our most marbled prime cut",
    "Denver Cut — chuck, heartier, less marbling",
@@ -2592,7 +2592,7 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "STEAK.specials_on[Spinalis / Ribeye Cap]: \"it rivals filet tenderness while keeping ribeye richness\" (4-data-food.js L603); leads[Spinalis / Ribeye Cap]: \"The cap of the ribeye — filet tenderness with ribeye richness. Manager cut.\" (L376)"
+  "src": "STEAK.specials_on[Spinalis / Ribeye Cap]: \"it rivals filet tenderness while keeping ribeye richness\" (4-data-food.js L603); leads[Spinalis / Ribeye Cap]: \"The cap of the ribeye — tenderness that rivals a filet, with ribeye richness. Manager cut.\" (L376)"
  },
  {
   "q": "On Sunday a guest orders 8 oz of Spinalis. What rings?",
@@ -2629,7 +2629,7 @@
   "a": "Deep, nutty, brown-butter richness",
   "w": [
    "Buttery fat renders between the cap and the eye",
-   "Filet tenderness with ribeye richness",
+   "Tenderness that rivals a filet, with ribeye richness",
    "The richest cut after Japanese A5"
   ],
   "why": "Say nutty and brown-butter. Cap-and-eye is the Delmonico; tenderness is the Spinalis; richest-after-A5 is the Australian Wagyu.",
@@ -2737,7 +2737,7 @@
    "A fat cap down one side bastes it as it renders",
    "Fattier and heartier through the belly"
   ],
-  "why": "The cap of the ribeye: filet-level tenderness with ribeye richness. It ends the filet-or-ribeye debate.",
+  "why": "The cap of the ribeye: tenderness that rivals a filet, with ribeye richness. It ends the filet-or-ribeye debate.",
   "t": "ribeye",
   "kind": "spiel",
   "use": 4,
@@ -2805,7 +2805,7 @@
   "src": "mos-app/build/4-data-food.js SPECIALS_ON[Australian Wagyu]: \"32 oz wagyu ribeye with the whole rib bone... the heavy marbling makes it the richest cut after Japanese A5\""
  },
  {
-  "q": "Guest wants ribeye richness with filet tenderness. Which special?",
+  "q": "Guest wants ribeye richness with tenderness that rivals a filet. Which special?",
   "a": "Spinalis / Ribeye Cap",
   "w": [
    "Denver Cut",
@@ -2817,7 +2817,7 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "mos-app/build/4-data-food.js SPECIALS_ON[Spinalis / Ribeye Cap]: \"$14/oz\" / \"Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. A manager cuts it tableside.\""
+  "src": "mos-app/build/4-data-food.js SPECIALS_ON[Spinalis / Ribeye Cap]: \"$14/oz\" / \"Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. A manager cuts it tableside.\""
  },
  {
   "q": "Ribeye guest wants a bold, structured red that is NOT Napa. Which bottle?",

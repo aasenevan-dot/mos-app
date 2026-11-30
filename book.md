@@ -246,7 +246,7 @@ Two standing rules. Every steak is **cooked with butter by default, and the kitc
 
 **48 oz USDA Choice Porterhouse — $180 when it runs.** Not wagyu — USDA Choice, and honest about it. About 22 oz of NY strip, 12 oz of filet, and a 10 oz bone. Board service, manager slices tableside. The move: two people split it for a high-class manager-cut experience at a great value. Know the cut: a porterhouse is a T-bone where the filet side has to be nearly as big as the strip side — that is rare, and it is why good porterhouses are hard to find.
 
-**Spinalis / Ribeye Cap — $14 an ounce, minimum 6 oz.** The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. Spinalis Sunday runs it at $10 an ounce.
+**Spinalis / Ribeye Cap — $14 an ounce, minimum 6 oz.** The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. Spinalis Sunday runs it at $10 an ounce.
 
 **45-Day 22 oz Dry-Aged Bone-In Ribeye — $110.** Forty-five days of cold, moving air pulls the moisture out and concentrates the beef, while the meat's own enzymes break proteins down into amino acids and soften the connective tissue. That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy, with the bone adding even more depth.
 

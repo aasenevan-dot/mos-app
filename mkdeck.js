@@ -776,7 +776,7 @@ placeholder(D3, "each temperature, cut open",
     ["•", "Australian Wagyu Filet  6 oz $95 / 10 oz $135.  ", "Australian cattle crossbred with Japanese wagyu — even one generation lifts the marbling. Wagyu fat melts lower, so it runs juicy at rare. The easy level-up for a filet person."],
     ["•", "Japanese A5 Wagyu  $25 an ounce.  ", "Kagoshima Prefecture. Learn it as a story, not a spec sheet — see the next slide."],
     ["•", "48 oz USDA Choice Porterhouse  $180.  ", "Not wagyu, and honest about it. About 22 oz of strip, 12 oz of filet, roughly a 10 oz bone. Two people split it for a manager-cut experience at a great value."],
-    ["•", "Spinalis / Ribeye Cap  $14 an ounce, 6 oz minimum.  ", "The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. Spinalis Sunday runs it at $10 an ounce."],
+    ["•", "Spinalis / Ribeye Cap  $14 an ounce, 6 oz minimum.  ", "The cap of the ribeye — rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. Spinalis Sunday runs it at $10 an ounce."],
     ["•", "45-Day 22 oz Dry-Aged Bone-In Ribeye.  ", "Forty-five days of cold moving air pulls moisture out and concentrates the beef while enzymes soften the connective tissue. Deep, nutty, brown-butter richness."]
   ], { top: 1.62, fs: 12 });
 }

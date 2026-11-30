@@ -372,7 +372,7 @@ const LEADS = {
  "Tomahawk Tuesday":"Tuesdays: 32 oz wagyu tomahawk for two, soups or salads, a shared side, Brown Butter Cake.",
  "Buffalo Trace Dinner":"A five-course bourbon dinner — proof we run them.",
  "Spinalis Sunday":"The ribeye cap at $10/oz, one day a week.",
- "Spinalis / Ribeye Cap":"The cap of the ribeye — filet tenderness with ribeye richness. Manager cut.",
+ "Spinalis / Ribeye Cap":"The cap of the ribeye — tenderness that rivals a filet, with ribeye richness. Manager cut.",
  "48 oz USDA Choice Porterhouse":"48 oz for two, cut tableside by a manager.",
  "Australian Wagyu":"32 oz bone-in wagyu tomahawk, $150, cut tableside by a manager.",
  "Japanese A5 Wagyu":"From Kagoshima. A manager slices it tableside — the best cut in the city."
@@ -602,7 +602,7 @@ const SPECIALS_ON=[
  ["Denver Cut","$58","Running in place of the Dry Aged New York Strip, at the same price. A chuck cut — prime, fattier and heartier through the belly, with less marbling than the strip. Serve it rare, medium-rare or medium; past that it turns gamey.",""],
  ["48 oz USDA Choice Porterhouse","$180 when it runs","NOT wagyu — USDA Choice. 48 oz total: roughly a 22 oz NY strip, a 12 oz filet, and about a 10 oz bone — it varies a little with the cut. A manager slices it tableside off the board. The pitch: two people split it for a high-class manager-cut steak experience at a serious value — and there's no split-plate charge.","Manager cut"],
  ["MS10 Diamonte Ribeye","$167","Off the printed menu. Ask a manager for the ounces, the grade and the plate before you pitch it.","Off menu"],
- ["Spinalis / Ribeye Cap","$14/oz","Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. A manager cuts it tableside.","Manager cut"],
+ ["Spinalis / Ribeye Cap","$14/oz","Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. A manager cuts it tableside.","Manager cut"],
  ["Spinalis Sunday","$10/oz every Sunday","The same ribeye cap, four dollars an ounce cheaper, one day a week. Minimum 6 oz. It is on the restaurant's own weekly-features page — the easiest upsell we have on a Sunday.","weekly feature"],
  ["45-Day 22 oz Dry-Aged Bone-In Ribeye","$110","Menu item of the week. Forty-five days of cold, moving air pulls the moisture out and concentrates the beef, while the meat's own enzymes break proteins down into amino acids and soften the connective tissue. That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy, with the bone adding even more depth.",""],
  ["Tomahawk Tuesday","$150 dinner for two","Every Tuesday: the 32 oz Australian Wagyu tomahawk for two with two soups or salads, one side to share, and our signature Brown Butter Cake — $150. Any other night the same 32 oz tomahawk is $150 on its own, with no sides or cake. Mo's is seed-oil free — cooked with 100% beef tallow and grass-fed butter.","weekly feature"],

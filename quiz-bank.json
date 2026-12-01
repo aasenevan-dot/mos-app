@@ -815,7 +815,7 @@
   "w": [
    "Bearnaise and Brandy Peppercorn",
    "Crab Oscar and Steak 47 topping",
-   "Roasted Mushrooms and Forest Mushrooms"
+   "Roasted Mushrooms and Bleu Cheese Crust"
   ],
   "why": "Both butters are $6 and the torch melts them on tableside — a small show that sells itself. Garlic Butter is always available even though it is not printed.",
   "t": "filet",
@@ -2398,21 +2398,6 @@
   "use": 4,
   "diff": 2,
   "src": "ENHANCE[Black Truffle Butter]: \"$6 — Truffle butter steak finish. A torch is available to melt it onto the steak at the table.\" + TRAINER §8: \"Torch available to melt butter on steak\" (wrongs: tealight warmer = lobster/towers; skillet+tongs = FarBuckle; spoon = Roasted Mushrooms)"
- },
- {
-  "q": "Roasted Mushrooms and Forest Mushrooms — what are the two prices?",
-  "a": "$8 and $14",
-  "w": [
-   "$6 and $14",
-   "$8 and $25",
-   "$14 and $14"
-  ],
-  "why": "Roasted is the $8 one in the small soup bowl; Forest is $14 and rings as +Forest. Know which one you're ringing.",
-  "t": "temps",
-  "kind": "price",
-  "use": 4,
-  "diff": 2,
-  "src": "ENHANCE[Roasted Mushrooms]: \"$8 — Comes in a small soup bowl with a big spoon\" / ENHANCE[Forest Mushrooms]: \"$14 — Serving spoon; the mushrooms are distributed tableside\" + CAPTAIN.addons: \"+Mush ($8)\", \"+Forest ($14)\". NOTE: the Forest row carries the app's own tag \"VERIFY vs Roasted Mushrooms — confirm whether it and the $8 Roasted Mushrooms are two things or one\"; prices are literal, the two-item framing is what the data flags."
  },
  {
   "q": "Bearnaise, brandy peppercorn or hollandaise — how do they come out by default?",

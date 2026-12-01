@@ -14,8 +14,7 @@ const ENHANCE = [
   ["Black Truffle Butter","$6","Truffle butter steak finish. A torch is available to melt it onto the steak at the table.","GF"],
   ["Garlic Butter","$6","Always available even though it is not on the printed enhancements list. A torch is available to melt it onto the steak at the table.",""],
   ["Steak Butter","VERIFY","A piped rosette of our steak butter set beside the steak. Ask the kitchen what goes into it before you describe it to a guest.","VERIFY recipe and price"],
-  ["Roasted Mushrooms","$8","Comes in a small soup bowl with a big spoon — confirm with the guest, then scoop it over their steak.",""],
-  ["Forest Mushrooms","$14","Serving spoon; the mushrooms are distributed tableside onto the steak. The trainer manual lists this as a live enhancement — confirm whether it and the $8 Roasted Mushrooms are two things or one.","VERIFY vs Roasted Mushrooms"]
+  ["Roasted Mushrooms","$8","Comes in a small soup bowl with a big spoon — confirm with the guest, then scoop it over their steak.",""]
 ];
 
 /* ============ MISE EN PLACE ============ */
@@ -294,8 +293,7 @@ const CAPTAIN = {
   ["+Pepp","Brandy Peppercorn Sauce ($6)"],
   ["+TrufB","Black Truffle Butter ($6)"],
   ["+GB","Garlic Butter ($6)"],
-  ["+Mush","Roasted Mushrooms ($8)"],
-  ["+Forest","Forest Mushrooms ($14)"]
+  ["+Mush","Roasted Mushrooms ($8)"]
  ],
  mods:[
   ["+","add / extra (e.g. C+ = extra anchovies, +LT = add lobster tail)"],
@@ -476,7 +474,6 @@ const ALLERGENS = [
  ["Creamed Spinach w/ Butternut Squash","$16",["dairy","gluten"],"Cream sauce over roasted butternut squash. Marked g on the current menu — contains gluten."],
  ["Roasted Green Beans","$14",["sesame","allium","nightshade"],"Off the menu. Sesame oil, red bell pepper, white onion."],
  ["Lobster Mac N' Cheese","$26",["shellfish","gluten","dairy","allium"],"Lobster stock, roux, pasta, cheese, panko."],
- ["Forest Mushrooms","$14",["dairy","allium"],"Live enhancement per the trainer manual. Garlic herb butter."],
  ["Jalapeno Potatoes Au Gratin","$15",["dairy","pork","allium","capsaicin","nightshade","egg"],"Bacon is mixed in — it cannot be removed. Mayo in the build is the egg flag. Ask if the cheese sauce starts with flour."],
  ["Creamed Corn","$12",["dairy","allium"],"Cream, dijon, horseradish, dill. GF."],
  ["Brussels Sprouts","$15",["capsaicin","soy","cross-contact"],"Deep fried in the SHARED fryer — cross-contact. Balsamic glaze is the standard finish; if the sriracha hot honey version shows up, that is the capsaicin and soy — ask which is on tonight."],

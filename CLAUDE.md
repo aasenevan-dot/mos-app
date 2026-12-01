@@ -1203,3 +1203,12 @@ the accents are new hues by request.
   landscape and the home indicator; short landscape hides the top tab strip.
 - **Search tie:** a dish's own card beats its allergen row on equal score.
 - A web app cannot draw in the Dynamic Island; that needs a native iOS app with Live Activities.
+
+## 12/1 — Forest Mushrooms are off (Evan)
+
+Evan: the $14 Forest Mushrooms are off the menu; only the mushroom steak enhancement exists,
+which is the **$8 Roasted Mushrooms** in ENHANCE. Forest is gone from ENHANCE, the Captain's Pad
+add-ons (+Forest), the allergen rows, the trainer checklist (section 8), and the quiz (its price
+question deleted, its torch-question distractor swapped). This supersedes the 9/7 note that put it
+back as a live enhancement. test-sched.py now fails if it comes back. mkquestions.py and
+mkshotlist.py keep it in their off-menu lists on purpose.

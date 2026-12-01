@@ -359,7 +359,7 @@ async def main():
           return {forest:en.includes('Forest Mushrooms'),
                   parm:dish('Chicken Parmesan'), lava:dish('Molten Lava Cake'),
                   torch:ENHANCE.filter(e=>/torch/i.test(e[2])).length};})()""")
-        if not tm["forest"]: bad.append("Forest Mushrooms is not a live enhancement")
+        if tm["forest"]: bad.append("Forest Mushrooms is back, Evan took it off (12/1)")
         if "TABLESIDE" not in tm["parm"]: bad.append("Chicken Parm is not marked tableside")
         if "99 Oranges" not in tm["lava"]: bad.append("lava cake missing the 99 Oranges build")
         # the description says "no ice cream on this one" — assert the denial, not the absence

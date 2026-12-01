@@ -850,7 +850,6 @@
  "Black Truffle Butter and Garlic Butter": "Black Truffle Butter y Garlic Butter",
  "Bearnaise and Brandy Peppercorn": "Bearnesa y pimienta con brandy",
  "Crab Oscar and Steak 47 topping": "Crab Oscar y topping Steak 47",
- "Roasted Mushrooms and Forest Mushrooms": "Roasted Mushrooms y Forest Mushrooms",
  "Both butters are $6 and the torch melts them on tableside — a small show that sells itself. Garlic Butter is always available even though it is not printed.": "Las dos mantequillas cuestan $6 y el soplete las derrite en la mesa — un pequeño show que se vende solo. La Garlic Butter siempre está disponible aunque no esté impresa.",
  "A filet guest wants red wine. Why does the house lead with Pinot Noir over Cabernet?": "Un cliente con filete quiere vino tinto. ¿Por qué la casa sugiere primero Pinot Noir en vez de Cabernet?",
  "Lighter than Cabernet, complements the tenderness": "Más ligero que el Cabernet, complementa la suavidad",
@@ -1713,12 +1712,6 @@
  "A sizzling skillet and tongs": "Un sartén chisporroteando y pinzas",
  "A serving spoon to scoop it over": "Una cuchara de servir para ponerla encima",
  "Truffle butter is $6 and a torch is available to melt it on tableside — a little show for a $6 add.": "La mantequilla de trufa cuesta $6 y hay un soplete para derretirla en la mesa — un pequeño show por un extra de $6.",
- "Roasted Mushrooms and Forest Mushrooms — what are the two prices?": "Roasted Mushrooms y Forest Mushrooms — ¿cuáles son los dos precios?",
- "$8 and $14": "$8 y $14",
- "$6 and $14": "$6 y $14",
- "$8 and $25": "$8 y $25",
- "$14 and $14": "$14 y $14",
- "Roasted is the $8 one in the small soup bowl; Forest is $14 and rings as +Forest. Know which one you're ringing.": "Roasted es el de $8 en el tazón chico de sopa; Forest cuesta $14 y se anota como +Forest. Sabe cuál estás ringando.",
  "Bearnaise, brandy peppercorn or hollandaise — how do they come out by default?": "Bearnesa, brandy peppercorn u holandesa — ¿cómo salen por defecto?",
  "In a ramekin on the side": "En un ramekin aparte",
  "Poured over the steak in the kitchen": "Vertidas sobre el steak en la cocina",
@@ -4055,5 +4048,6 @@
  "The back server torches it at the table": "El back server lo flamea en la mesa",
  "The dessert-drink lane is Carajillo or Esso Affo. Carajillo is $20, Esso Affo $18.": "Los tragos de postre son Carajillo o Esso Affo. El Carajillo cuesta $20, el Esso Affo $18.",
  "Yule Mule or Little Saint Spritz": "Yule Mule o Little Saint Spritz",
- "A chile salt rim": "Un borde de sal con chile"
+ "A chile salt rim": "Un borde de sal con chile",
+ "Roasted Mushrooms and Bleu Cheese Crust": "Roasted Mushrooms y Bleu Cheese Crust"
 }

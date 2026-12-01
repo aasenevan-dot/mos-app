@@ -6,7 +6,7 @@
 
    This is the OFFICIAL document. Where it disagreed with the
    app, the manual won (Evan's call 9/7) — timing standards,
-   the baked potato knife, Forest Mushrooms, Chicken Parmesan
+   the baked potato knife, Chicken Parmesan
    tableside, the lava cake build, and the FarBuckle spelling
    were all changed to match this.
 
@@ -125,8 +125,7 @@ const TRAINER = {
   {k:"rows", items:[
     ["Black Truffle Butter","Torch available to melt butter on steak"],
     ["Garlic Butter","Torch available to melt butter on steak"],
-    ["Additional Lobster Tail","Butter tower pre-set before entrée"],
-    ["Forest Mushrooms","Serving spoon; mushrooms distributed tableside onto steak"]]},
+    ["Additional Lobster Tail","Butter tower pre-set before entrée"]]},
   {k:"sign", id:"s-enh"},
 
   {k:"head", t:"9. Exclusive Entrées & Tableside Presentations"},

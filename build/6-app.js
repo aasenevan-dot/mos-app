@@ -354,7 +354,7 @@ function smartPick(src,n){
     for(;j<pool.length-1;j++){r-=pool[j].k;if(r<=0)break;}
     out.push(pool[j].i);pool.splice(j,1);}
   return out;}
-const TOPIC_LABEL={seasonal:"Seasonal cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",vocab:"Vocab",garnish:"Garnish",price:"Price"};
+const TOPIC_LABEL={seasonal:"Seasonal cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",front:"Front server",vocab:"Vocab",garnish:"Garnish",price:"Price"};
 function startQuiz(subset,bank,review,picked){
   clearQTimer(); if(!review&&!picked)QMODE=bank?QMODE:""; if(QMODE==="blitz"&&review)QMODE="game";
   QBANK=bank||MC;
@@ -1536,7 +1536,7 @@ function build(){
     ${tbl(["Front","POS #"],FRONT_POS.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))}`;
 
   /* ---------- STUDY — "Floor IQ" ---------- */
-  const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"]];
+  const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"],["front","Front server"]];
   const qtCount=t=>t==="all"?MC.length:MC.filter(m=>m.t===t).length;
   const lc=keys=>MC.filter(m=>keys.includes(m.t)).length;
   $("#p-study").innerHTML=`<div class="iqwrap">
@@ -1551,6 +1551,7 @@ function build(){
       <button class="iqmode m4" id="gSteak"><div class="t">\u{1F969} Steak School</div><div class="s">${lc(["filet","ribeye","temps"])} on filets, ribeyes, the big cuts and temps</div></button>
       <button class="iqmode m5" id="gAllergyQ"><div class="t">\u{1F6A8} Allergy Alarm</div><div class="s">${lc(["allergen"])} on what is really in it and how you ring it in</div></button>
       <button class="iqmode m6" id="gLightning"><div class="t">⏱️ Lightning</div><div class="s">60 seconds, every topic — streaks multiply your XP</div></button>
+      <button class="iqmode m7" id="gManager"><div class="t">\u{1F6CE}\uFE0F Manager's Call</div><div class="s">${lc(["front"])} on front server standards: the greet, beverages, presentation, pacing and comps</div></button>
     </div>
     <div class="iqlabel">Smart Mix lane</div>
     <div class="filters" id="quizTopics">${QT.map(([k,l])=>`<button data-t="${k}"${k==="all"?' class="on"':''}>${l} (${qtCount(k)})</button>`).join("")}</div>
@@ -1861,6 +1862,7 @@ function build(){
   $("#gSteak").onclick=toArena(()=>laneQuiz(["filet","ribeye","temps"],"steak"));
   $("#gAllergyQ").onclick=toArena(()=>laneQuiz(["allergen"],"allergy"));
   $("#gLightning").onclick=toArena(lightning);
+  $("#gManager").onclick=toArena(()=>laneQuiz(["front"],"front"));
   iqHero();
   $("#ansToggle").onclick=()=>{
     const on=$("#ansList").classList.toggle("show");

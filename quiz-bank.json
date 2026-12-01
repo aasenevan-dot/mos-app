@@ -8767,7 +8767,7 @@
    "Entree",
    "Appetizer"
   ],
-  "why": "Serve from the left, clear from the right — soup and hot beverages are the exception and go in from the right.",
+  "why": "Serve food from the left, clear from the right. Soup and every beverage, hot or cold, go in from the right.",
   "t": "service",
   "kind": "service",
   "use": 5,
@@ -8947,7 +8947,7 @@
    "Serve and clear from the right",
    "Serve and clear from the left"
   ],
-  "why": "Left in, right out — with soups and hot beverages as the exception, served from the right.",
+  "why": "Food goes in from the left and clears from the right. Soups and every beverage, hot or cold, go in from the right.",
   "t": "service",
   "kind": "service",
   "use": 5,
@@ -10528,5 +10528,305 @@
   "use": 2,
   "diff": 1,
   "src": "HANDBOOK[Getting paid]: \"Paychecks come every other week; the pay period runs Wednesday through Tuesday, and checks are ready for pickup on Wednesday.\""
+ },
+ {
+  "q": "A new table has just been sat. When does the front server greet?",
+  "a": "Once the busser has dropped water, or after you drop the waters yourself",
+  "w": [
+   "Only after the back server lays the B&B plates",
+   "The moment the host walks away, with water to follow later",
+   "After the guests have spent a few minutes with the menu"
+  ],
+  "why": "Water first, then the greet. If the waters are not down, you drop them and greet in the same visit. No table ever sits waiting on water or on its server. That is Proactive vs Reactive.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "Where does every cold beverage land at the table?",
+  "a": "On the guest's right, just above the knife",
+  "w": [
+   "On the guest's left, just above the forks",
+   "Wherever there is open space on the table",
+   "Centered above the plate"
+  ],
+  "why": "Most guests reach with their right hand, so the glass is waiting exactly where the hand goes. This placement is not negotiable at Mo's. Every Table, Every Time.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "You reach the table with a loaded beverage tray. How do you serve?",
+  "a": "Tray steady on your left hand, every glass set with your right",
+  "w": [
+   "Rest the tray on the guest table and hand the drinks out",
+   "Pass the drinks to one guest to hand around the table",
+   "Tray on your right hand, every glass set with your left"
+  ],
+  "why": "Carry the tray however you are steadiest through the floor. At the table it rides on your left so your right hand sets each glass, by seat, to the right of the knife.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "What decides whether a full beverage tray makes it across a busy floor?",
+  "a": "How you loaded and balanced it before leaving the service bar",
+  "w": [
+   "How quickly you walk",
+   "Carrying it with both hands at your waist",
+   "Never carrying more than two drinks"
+  ],
+  "why": "Set yourself up before you move. Tallest and heaviest glasses over your palm, the load balanced, then walk at an even pace with your eyes up. Twice As Long To Do It Wrong.",
+  "t": "front",
+  "kind": "service",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "What sets the strongest front servers in this building apart?",
+  "a": "Their guests never wait on a beverage, at the bar or at the table",
+  "w": [
+   "They recite every feature at every table",
+   "They carry the most tables at once",
+   "They spend the longest time at the table on the greet"
+  ],
+  "why": "Beverage service is one of the first things a guest judges us on. The best fronts run drinks the moment they are up, and they run their teammates' drinks too. Every guest is everybody's guest.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "You pass the service bar and a teammate's cocktails are up and waiting. What do you do?",
+  "a": "Check the ticket and seats, and run them to the table",
+  "w": [
+   "Leave them, they belong to another section",
+   "Ask the bartender to hold them until your teammate returns",
+   "Go find your teammate and tell them the drinks are up"
+  ],
+  "why": "Every guest is everybody's guest. A cocktail sitting at the bar loses its chill and the guest's patience. Pick it up, confirm the seats, and run it.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "What is the most common misstep a new front server makes?",
+  "a": "Letting beverages sit at the service bar instead of running them",
+  "w": [
+   "Ringing the entrees in too early",
+   "Forgetting to mention the soup of the day",
+   "Greeting before the back server arrives"
+  ],
+  "why": "A drink should never wait at the bar for minutes. Run your own beverages the moment they are up. Prompt beverage service sets the pace for the entire dinner.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A new front walks every table through the entire menu, item by item. What is the Mo's standard?",
+  "a": "A focused, polished presentation built on one or two highlights",
+  "w": [
+   "Cover every item so the guest has the full picture",
+   "Skip the features and let the guest read the menu",
+   "Hand over the menus and the wine list and step away"
+  ],
+  "why": "Detail is what sets Mo's apart, and the detail lives in what you choose to say. Read the table, lead with one or two highlights, and let your knowledge show in the answers to their questions. Applied Knowledge Is Power.",
+  "t": "front",
+  "kind": "spiel",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "Which items earn a place in your table presentation?",
+  "a": "Off menu features the guest is not already reading, like the 48 oz Porterhouse",
+  "w": [
+   "Every steak on the printed menu, top to bottom",
+   "The sides, since guests tend to skip them",
+   "The lowest priced items, so nobody feels pressured"
+  ],
+  "why": "The guest can read the printed menu. Your voice is for what they cannot see, the off menu cuts and tonight's features. Lead with the Porterhouse, add a second feature when the table has time, then let them settle in.",
+  "t": "front",
+  "kind": "spiel",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A couple tells you they have dined with us several times. How do you adjust?",
+  "a": "Welcome them back, keep it brief, and highlight what is new tonight",
+  "w": [
+   "Give them the full first visit presentation anyway",
+   "Skip the greet and take their order immediately",
+   "Ask a manager to come over before you take their drinks"
+  ],
+  "why": "Returning guests already know how we work, so honor that and move with them. Welcome them back by name when you can and point them to what is new. Building Relationships turns a regular into a friend.",
+  "t": "front",
+  "kind": "service",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A table is taking a while to decide. What is the polished move?",
+  "a": "Touch on one or two points, give them a moment, and keep your section moving",
+  "w": [
+   "Stay at the table until they are ready to order",
+   "Walk them through the full menu a second time",
+   "Leave and wait for them to flag you down"
+  ],
+  "why": "Stay aware of your pace. Answer what they need, give them a moment, and return when they are ready. Hovering slows your whole section, and disappearing leaves the guest waiting. Locked On.",
+  "t": "front",
+  "kind": "service",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "How often are appetizers offered?",
+  "a": "At nearly every table, with two or three confident recommendations",
+  "w": [
+   "Only when the guest asks about them",
+   "Only on tables of four or more",
+   "Only on slow nights"
+  ],
+  "why": "Appetizers elevate the evening, set the pace of the meal and build the check. Recommend two or three by name with confidence. Pennies, Nickels & Dimes.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A manager needs a table turned in about an hour. How do you handle appetizers?",
+  "a": "Give them a lighter mention and let the guest decide, never talking them out of one",
+  "w": [
+   "Leave appetizers out of the conversation entirely",
+   "Tell the guest there is not enough time for appetizers",
+   "Push appetizers harder to raise the check"
+  ],
+  "why": "Turn time matters on a full book, and so does every dish on our menu. A lighter mention keeps the table on pace without discrediting anything. If the guest wants the appetizer, ring it in and course the meal to fit the time.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "When does an appetizer get only a lighter mention?",
+  "a": "When management needs the table turned in about an hour",
+  "w": [
+   "Late in the shift when you are tired",
+   "Whenever the kitchen is busy",
+   "On every two top"
+  ],
+  "why": "Offering appetizers is the standard. The lighter mention is a manager's call for turn time, and it never means skipping the offer or talking the dish down.",
+  "t": "front",
+  "kind": "service",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A first time guest had a wonderful evening and you want to send out a complimentary dessert. Which is the right choice?",
+  "a": "A lower cost dessert, like an extra Brown Butter Cake",
+  "w": [
+   "The Colossal Carrot Cake",
+   "Any dessert the guest chooses",
+   "A round of after dinner cocktails"
+  ],
+  "why": "A thoughtful dessert makes a first visit memorable while respecting the kitchen's cost. The Brown Butter Cake is the gesture. Celebrations still get the Celebration Sundae or a Mo's Cookie.",
+  "t": "front",
+  "kind": "money",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "Why is the Colossal Carrot Cake not a routine comp?",
+  "a": "It is a premium item with a high cost to the kitchen",
+  "w": [
+   "It contains pineapple",
+   "It takes too long to plate",
+   "It is only sold as a whole cake"
+  ],
+  "why": "Treat every complimentary item the way the owner would. Choose the lower cost option, and leave premium items to a manager's call. Pennies, Nickels & Dimes.",
+  "t": "front",
+  "kind": "money",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A guest's evening calls for more than a complimentary dessert. Who makes that call?",
+  "a": "A manager",
+  "w": [
+   "You, as the front server",
+   "The back server",
+   "The bartender"
+  ],
+  "why": "A modest dessert is yours to offer. Anything beyond that runs through a manager, who handles most comps. Bring them in before the check, while there is still time to make the evening right.",
+  "t": "front",
+  "kind": "money",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "A manager corrects you in the middle of a busy shift. What is the right response?",
+  "a": "Make the correction, move on, and save the full conversation for after the shift",
+  "w": [
+   "Stop and talk it through right there on the floor",
+   "Wait until the end of the night to make the fix",
+   "Ask a teammate whether the manager is right"
+  ],
+  "why": "Be Hard On The Standard, Not The Person. Corrections happen in the moment and service keeps moving. Never dwell on a miss mid shift. The full coaching comes after close, and it is always constructive.",
+  "t": "front",
+  "kind": "service",
+  "use": 4,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "When does the full coaching conversation on your shift happen?",
+  "a": "At the end of the shift",
+  "w": [
+   "At the table, in front of the guest",
+   "At pre-shift the next day",
+   "Only at your formal review"
+  ],
+  "why": "During service you get the quick correction and keep moving. The bigger conversation waits until the shift is done, when it can be constructive and complete.",
+  "t": "front",
+  "kind": "service",
+  "use": 3,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "What does a polished front server deliver at every table?",
+  "a": "Attention to detail at a confident, efficient pace",
+  "w": [
+   "Every detail on the menu, however long it takes",
+   "Speed above everything else",
+   "A brief visit so the back server can take over"
+  ],
+  "why": "Detail is what sets Mo's apart, and timing is part of the guest experience too. The best fronts put their detail into the moments that matter and keep the evening moving. Good vs Great.",
+  "t": "front",
+  "kind": "service",
+  "use": 5,
+  "diff": 2,
+  "src": "House front server standards (Nov 30 floor training), manager approved wording"
  }
 ]

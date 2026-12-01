@@ -24,7 +24,7 @@
 */
 const TONIGHT=[
  {date:"2026-12-01",
-  wine:"Robert Craig Affinity 2021"},
+  wine:"Robert Craig Affinity 2021, bottle only"},
  {date:"2026-11-21",
   popnn:"1% less is the new standard",
   soup:"Butternut Squash Soup",

@@ -1221,4 +1221,4 @@ Smoke Ten moved to `WOTW.last`. It leads `EASY_SELLS`, three contrast rows chang
 quiz questions now name it. `TONIGHT[0]` is a partial 12/1 sheet holding ONLY the wine;
 `tnRows()`, the past-sheet titles, search and the "This week at pre-shift" accordion all skip
 missing fields, so do not invent a soup or points for it. The 11/21 Sea Smoke sheet is history.
-OPEN: whether Affinity pours by the glass, and at what price. The app carries no glass price.
+Evan: Affinity is BOTTLE ONLY. The card says so and carries no glass price; do not add one.

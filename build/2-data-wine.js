@@ -220,7 +220,7 @@ const PAIRINGS = [
    card to its server guide; `key` = the words the daily quiz looks for. */
 const WOTW = {
  title:"Wine of the Week",
- now:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125",tag:"THIS WEEK",
+ now:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125 bottle",tag:"THIS WEEK · BOTTLE ONLY",
  what:"Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.",
  flavor:"Black cherry, currant, plum, cedar, dried herbs.",
  structure:"Full body, medium-high tannin, medium acid. Structured, approachable Napa blend.",
@@ -228,7 +228,7 @@ const WOTW = {
  pair:"The ribeye and the New York strip first, and it works with the filet and Steak 47 too.",
  pitch:"If you’re looking for a substantial Napa Valley red to go with your steak, I’d recommend the 2021 Robert Craig Affinity. It’s Cabernet Sauvignon-led, with mountain-grown fruit that gives it extra depth and structure. You’ll find dark cassis, spice, lavender and a touch of tobacco and graphite. It’s especially good with our ribeye or New York strip.",
  short:"Our wine of the week is the Robert Craig Affinity, a mountain Napa Cabernet blend, and it’s great with the ribeye or the strip.",
- qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
+ qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Can I get it by the glass?","No, it’s bottle only, $125."],["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
  last:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"LAST WEEK",
  what:"Sta. Rita Hills Pinot Noir from the Santa Barbara coast. A more powerful, structured style of California Pinot \u2014 named for the ten Pinot Noir clones planted on the estate.",
  flavor:"Dark cherry, blackberry, cola, spice, baking chocolate.",

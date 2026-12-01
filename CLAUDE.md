@@ -1250,3 +1250,18 @@ corner seat. Ask Evan to confirm.
   has no Go to row on purpose). Acts use single quotes only (they sit in a double-quoted onclick).
 - test-sched.py checks each new item is found, that retired drinks and Forest Mushrooms never
   come back as a card, Sea Smoke shows only as last week, and every Go to row lands on its tab.
+
+## 12/1 — December live music, dated Tonight rows
+
+- `LIVE_MUSIC` holds the December poster: 12/4 Tim & Cat, 12/5 Christina & Frank (the poster
+  prints "11.7", Evan confirmed it is 12/5), 12/11 Tim & Cat, 12/12 Christina & Frank, 12/18
+  Nick Lemmonti, 12/19 Steve Honeycutt · 7 pm, 12/26 Tim & Cat. Only Honeycutt has a start time
+  (his own post); leave the others without one.
+- New `EVENTS`: Steve Honeycutt, The Singing Firefighter (12/19, 7 pm), Hands of Hope Gift
+  Drop-Off (Tue 12/8 or Wed 12/9, 10 am to 3 pm, here or Prime 47 Carmel, unwrapped, with the
+  child's tag, questions to Yaris), and Closed Christmas Day (12/25). The flyer's email and phone
+  stay OUT of the app on purpose; test-sched.py checks.
+- Events can carry `pre` (a pre-shift line) and `from` ("M/D" lead-in). `tnDated()` puts today's
+  LIVE_MUSIC act and any such event on the Tonight card, from its `from` date (or its own date)
+  through its date: "Coming up" before, "Heads up" on the day. Events without pre/from stay off
+  the card. The card re-renders at midnight through tonightGate's bdToday key.

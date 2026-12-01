@@ -1019,6 +1019,32 @@ async def main():
         if al!=want: bad.append(f"old tab names no longer route: {al}")
         tn=await pg.evaluate("(()=>{const t=document.querySelector('#p-shift #tonight');return t?[t.innerText,TONIGHT[0].soup||TONIGHT[0].wine]:null;})()")
         if not tn or tn[1] not in tn[0]: bad.append(f"Tonight card missing or wrong soup or wine: {str(tn)[:120]}")
+        # ---- 12/1 December music + dated Tonight rows (Honeycutt, Hands of Hope, Christmas) ----
+        dz=await pg.evaluate("""(()=>{const real=bdToday,o={};
+          for(const d of ['2026-12-03','2026-12-04','2026-12-05','2026-12-08','2026-12-09','2026-12-10','2026-12-19','2026-12-21','2026-12-23','2026-12-26']){
+            bdToday=()=>d;const h=document.createElement('div');h.innerHTML=tonightBlock();o[d]=h.innerText;}
+          bdToday=real;return o;})()""")
+        want={"2026-12-03":[[],["Hands of Hope","Live music"]],
+              "2026-12-04":[["Coming up","Hands of Hope","Tim & Cat","Yaris"],["Heads up"]],
+              "2026-12-05":[["Christina & Frank","Hands of Hope"],[]],
+              "2026-12-08":[["Coming up","Hands of Hope","Unwrapped"],[]],
+              "2026-12-09":[["Heads up","Hands of Hope"],[]],
+              "2026-12-10":[[],["Hands of Hope","Live music"]],
+              "2026-12-19":[["Steve Honeycutt","7 pm","fuller room and longer tables"],["Closed Christmas"]],
+              "2026-12-21":[[],["Closed Christmas","Live music"]],
+              "2026-12-23":[["Closed Christmas Day","Coming up"],[]],
+              "2026-12-26":[["Tim & Cat"],["Closed Christmas"]]}
+        for d,(yes,no) in want.items():
+            t=dz.get(d,"")
+            miss=[x for x in yes if x not in t]; extra=[x for x in no if x in t]
+            if miss or extra: bad.append(f"Tonight card {d}: missing {miss} unexpected {extra}")
+        if "admin@" in str(dz) or "660.0720" in str(dz): bad.append("Hands of Hope flyer email or phone leaked into the app")
+        for q,want_t in [("honeycutt","Steve Honeycutt"),("singing firefighter","Steve Honeycutt"),
+                         ("hands of hope","Hands of Hope"),("gift drop off","Hands of Hope"),("christmas closed","Closed Christmas")]:
+            r=await pg.evaluate("q=>search(q).map(h=>h.t+' '+h.w)", q)
+            if not any(want_t in x for x in r): bad.append(f"search {q!r} did not find {want_t}: {r[:3]}")
+        lm=await pg.evaluate("[LIVE_MUSIC['12/5'],LIVE_MUSIC['12/19'],LIVE_MUSIC['11/7'],Object.keys(LIVE_MUSIC).filter(k=>k.startsWith('12/')).length]")
+        if lm!=["Christina & Frank","Steve Honeycutt · 7 pm","Tim & Cat",7]: bad.append(f"December live music wrong: {lm}")
         es=await pg.evaluate("""(()=>{go('wine');const w=document.querySelector('#p-wine');
           return [!!w.querySelector('#sec-easy'),EASY_SELLS.every(e=>w.querySelector('#sec-easy').nextElementSibling.innerText.includes(e[0])),
                   !!w.querySelector('#wineAZ'),/Good/.test(w.innerHTML)&&/Better/.test(w.innerHTML)&&/Best/.test(w.innerHTML)];})()""")

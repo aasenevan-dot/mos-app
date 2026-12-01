@@ -1407,6 +1407,18 @@ function tnFeatures(){
   const [y,m,d]=bdToday().split("-").map(Number), wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   return SPECIALS_ON.filter(s=>SPECIAL_DAYS[s[0]]===wd);
 }
+/* Dated lines for the Tonight card: today's live music act (LIVE_MUSIC) and any EVENTS
+   entry with a pre-shift line (pre) or a lead-in date (from), shown from that lead-in date
+   (or the event's own date) through the event's date. Returns [label, name, line] rows. */
+function tnDated(){
+  const out=[], [y,m,d]=bdToday().split("-").map(Number), today=Date.UTC(y,m-1,d), md=m+"/"+d;
+  if(typeof LIVE_MUSIC!=="undefined"&&LIVE_MUSIC[md])out.push(["Live music",LIVE_MUSIC[md],""]);
+  const at=s=>{const p=String(s||"").split("/").map(Number);return p.length===2?Date.UTC(y,p[0]-1,p[1]):NaN;};
+  if(typeof EVENTS!=="undefined")EVENTS.filter(e=>e.pre||e.from).map(e=>({e,end:at(e.d),start:at(e.from||e.d)}))
+    .filter(x=>!isNaN(x.end)&&!isNaN(x.start)&&today>=x.start&&today<=x.end).sort((a,b)=>a.end-b.end)
+    .forEach(x=>out.push([x.end===today?"Heads up":"Coming up",x.e.n,x.e.pre||x.e.when]));
+  return out;
+}
 function tonightPast(){
   if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
   return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||t.wine||""),
@@ -1416,12 +1428,12 @@ function tonightPast(){
 }
 function tonightBlock(){
   if(typeof TONIGHT==="undefined"||!TONIGHT.length)return "";
-  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures();
+  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures(), dated=tnDated();
   const past=TONIGHT.length-1;
   return `<div class="card hl tonight" id="tonight">
     <div class="crow"><div><div class="cname">${live?"Tonight":"Latest pre-shift sheet"}</div>
       <div class="csub">${live?esc(tnDay(t.date)):"from "+esc(tnDay(t.date))+" · confirm the soup at lineup"}</div></div></div>
-    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}</div>
+    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}${dated.map(r=>`<div class="tnrow tndated"><span class="tnk">${esc(r[0])}</span><span class="tnv"><b>${esc(r[1])}</b>${r[2]?` <span>${esc(r[2])}</span>`:""}</span></div>`).join("")}</div>
     ${(t.points||[]).length?`<details class="tnmore"><summary>Points of emphasis</summary><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
     <div class="tnbtns">
       <button type="button" class="wglink" onclick="go('menu','#sec-specials')">All specials &rsaquo;</button>

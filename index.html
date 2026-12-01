@@ -4139,7 +4139,7 @@ const VOCAB=[
    push the old one onto the FRONT of SCHEDULE_HISTORY.
    ============================================================ */
 /* ============================================================
-   LIVE MUSIC — off the house posters for OCTOBER and NOVEMBER 2026
+   LIVE MUSIC — off the house posters for OCTOBER, NOVEMBER and DECEMBER 2026
    ("Don't miss our live music in the lounge, every Friday & Saturday").
    October stays so the 10/28 week still shows its acts on the grid.
    Keyed "M/D" so schedGrid drops the act onto the right column
@@ -4165,7 +4165,17 @@ const LIVE_MUSIC={
  "11/20":"Nick Lemmonti",
  "11/21":"Christina & Frank",
  "11/27":"Honeycutt",
- "11/28":"Austin Johnson"
+ "11/28":"Austin Johnson",
+ /* December poster. It prints Christina & Frank as "Saturday 11.7"; that is a typo for
+    12/5 (Evan, 12/1). Only the 12/19 act has a start time (Steve Honeycutt's own post).
+    Christmas Day closed is in EVENTS. */
+ "12/4":"Tim & Cat",
+ "12/5":"Christina & Frank",
+ "12/11":"Tim & Cat",
+ "12/12":"Christina & Frank",
+ "12/18":"Nick Lemmonti",
+ "12/19":"Steve Honeycutt · 7 pm",
+ "12/26":"Tim & Cat"
 };
 
 /* MEALS & MOMENTS — the off-site meals we serve for church families and the community,
@@ -4178,8 +4188,20 @@ const OFFSITE=[
  {d:"8/23", t:"11:30 am – 1:00 pm", where:"Life Church", addr:"9820 E 141st St, Fishers"}
 ];
 /* Dated house events. Same "M/D" storage and same drop-off-when-past behavior as the rest
-   of this file — they live here, not on the food menu. */
+   of this file — they live here, not on the food menu.
+   Optional: pre = a short pre-shift line, from = "M/D" first day it rides on the Tonight
+   card. An event with pre or from shows on the Tonight card from its from date (or its
+   own date) through its date, then drops off with the rest. */
 const EVENTS=[
+ {d:"12/9", from:"12/4", when:"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel", n:"Hands of Hope Gift Drop-Off",
+  w:"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.",
+  pre:"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel."},
+ {d:"12/19", when:"Sat · 7 pm · the Lounge", n:"Steve Honeycutt, The Singing Firefighter",
+  w:"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.",
+  pre:"Live music that night, so expect a fuller room and longer tables."},
+ {d:"12/25", from:"12/22", when:"Fri · Christmas Day", n:"Closed Christmas Day",
+  w:"Mo's is closed on Christmas Day.",
+  pre:"We are closed Christmas Day, Friday 12/25."},
  {d:"9/6", when:"Aug 24 – Sep 6 · both locations", n:"DEVOUR Indy Summerfest",
   w:"Our three-course prix-fixe with Prime 47 Carmel, from $45 per person (tax and gratuity not included). Full menu and how to pitch it are on the Food Menu tab — study it. Steer to the Spinalis and Filet, and always offer an enhancement."},
  {d:"8/13", when:"Thu · 5–10 pm · the Lounge", n:"Sundresses & Sangria",
@@ -8799,6 +8821,25 @@ Object.assign(ES,{"$125 bottle":"$125 la botella","THIS WEEK · BOTTLE ONLY":"ES
 Object.assign(ES,{"Go to": "Ir a", "Easy sell": "Venta fácil", "Tonight card": "Tarjeta de esta noche", "the newest pre-shift sheet": "la hoja de pre-turno más nueva", "every earlier sheet, newest first, in Reference & Archive": "todas las hojas anteriores, la más nueva primero, en Referencia y Archivo", "five bottles to lead with, at the top of the Wine tab": "cinco botellas para empezar, arriba en la pestaña de Vino", "tap every dish the table ordered and see every allergy at once": "toca cada plato que pidió la mesa y ve todas las alergias a la vez", "tap an allergen to flag every dish that has it": "toca un alérgeno para marcar cada plato que lo tiene", "the seven on the winter menu, with builds, garnish and pairings": "los siete del menú de invierno, con receta, decoración y maridajes", "The Trainer Program": "El Programa del Entrenador", "the trainer manual and four-day certification checklist, on the Learn tab": "el manual del entrenador y la lista de certificación de cuatro días, en la pestaña Aprender", "the whole training course, chapter by chapter, on the Learn tab": "todo el curso de entrenamiento, capítulo por capítulo, en la pestaña Aprender", "The Training Slideshow": "La Presentación de Entrenamiento", "the ten days as slides, on the Learn tab": "los diez días en diapositivas, en la pestaña Aprender", "quizzes and games, now on the Learn tab": "exámenes y juegos, ahora en la pestaña Aprender", "the vocabulary sheets, now on the Learn tab": "las hojas de vocabulario, ahora en la pestaña Aprender", "the POS numbers up front, now on the Money tab": "los números del POS del frente, ahora en la pestaña Dinero", "every table and seat 1, on the Money tab": "cada mesa y el asiento 1, en la pestaña Dinero", "Checkout": "Cierre de cuenta", "sales in, your money out, on the Money tab": "entran las ventas, sale tu dinero, en la pestaña Dinero", "steps of service, mise en place, captain's pad, handbook, now on the House tab": "pasos del servicio, mise en place, captain's pad, manual, ahora en la pestaña Casa", "past sheets, past wines, regions, private rooms, now on the House tab": "hojas pasadas, vinos pasados, regiones, salones privados, ahora en la pestaña Casa", "Specials": "Especiales", "everything on the board, on the Food Menu tab": "todo lo que está en la pizarra, en la pestaña del Menú"});
 if(typeof COCKTAILS!=="undefined")COCKTAILS.forEach(function(c){if(c.base&&!ES["Cocktail · "+c.base])ES["Cocktail · "+c.base]="Coctel · "+(ES[c.base]||c.base);});
 
+Object.assign(ES,{
+"Live music": "Música en vivo",
+"Heads up": "Aviso",
+"Coming up": "Próximamente",
+"Hands of Hope Gift Drop-Off": "Entrega de regalos de Hands of Hope",
+"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel": "Mar 12/8 o mié 12/9 · 10 am a 3 pm · Mo's Greenwood o Prime 47 Carmel",
+"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.": "De la Elevated Ladies Night. Los invitados que tomaron la etiqueta de un niño y patrocinaron sus regalos de fin de año traen los regalos a la estación de entrega aquí o en Prime 47 Carmel. Sin envolver, los regalos vienen listos para dar y la etiqueta del niño viene con ellos. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel.": "Los invitados pueden dejar los regalos de Hands of Hope el mar 12/8 o el mié 12/9, de 10 am a 3 pm. Sin envolver, con la etiqueta del niño. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Steve Honeycutt, The Singing Firefighter": "Steve Honeycutt, The Singing Firefighter",
+"Sat · 7 pm · the Lounge": "Sáb · 7 pm · el Lounge",
+"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.": "Música en vivo en el lounge con Steve Honeycutt, The Singing Firefighter, desde las 7.",
+"Live music that night, so expect a fuller room and longer tables.": "Hay música en vivo esa noche, así que espera el salón más lleno y mesas más largas.",
+"Closed Christmas Day": "Cerrado el día de Navidad",
+"Fri · Christmas Day": "Vie · Día de Navidad",
+"Mo's is closed on Christmas Day.": "Mo's cierra el día de Navidad.",
+"We are closed Christmas Day, Friday 12/25.": "Cerramos el día de Navidad, viernes 12/25.",
+"Steve Honeycutt · 7 pm": "Steve Honeycutt · 7 pm"
+});
+
 </script>
 <script>
 
@@ -10685,6 +10726,18 @@ function tnFeatures(){
   const [y,m,d]=bdToday().split("-").map(Number), wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   return SPECIALS_ON.filter(s=>SPECIAL_DAYS[s[0]]===wd);
 }
+/* Dated lines for the Tonight card: today's live music act (LIVE_MUSIC) and any EVENTS
+   entry with a pre-shift line (pre) or a lead-in date (from), shown from that lead-in date
+   (or the event's own date) through the event's date. Returns [label, name, line] rows. */
+function tnDated(){
+  const out=[], [y,m,d]=bdToday().split("-").map(Number), today=Date.UTC(y,m-1,d), md=m+"/"+d;
+  if(typeof LIVE_MUSIC!=="undefined"&&LIVE_MUSIC[md])out.push(["Live music",LIVE_MUSIC[md],""]);
+  const at=s=>{const p=String(s||"").split("/").map(Number);return p.length===2?Date.UTC(y,p[0]-1,p[1]):NaN;};
+  if(typeof EVENTS!=="undefined")EVENTS.filter(e=>e.pre||e.from).map(e=>({e,end:at(e.d),start:at(e.from||e.d)}))
+    .filter(x=>!isNaN(x.end)&&!isNaN(x.start)&&today>=x.start&&today<=x.end).sort((a,b)=>a.end-b.end)
+    .forEach(x=>out.push([x.end===today?"Heads up":"Coming up",x.e.n,x.e.pre||x.e.when]));
+  return out;
+}
 function tonightPast(){
   if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
   return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||t.wine||""),
@@ -10694,12 +10747,12 @@ function tonightPast(){
 }
 function tonightBlock(){
   if(typeof TONIGHT==="undefined"||!TONIGHT.length)return "";
-  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures();
+  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures(), dated=tnDated();
   const past=TONIGHT.length-1;
   return `<div class="card hl tonight" id="tonight">
     <div class="crow"><div><div class="cname">${live?"Tonight":"Latest pre-shift sheet"}</div>
       <div class="csub">${live?esc(tnDay(t.date)):"from "+esc(tnDay(t.date))+" · confirm the soup at lineup"}</div></div></div>
-    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}</div>
+    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}${dated.map(r=>`<div class="tnrow tndated"><span class="tnk">${esc(r[0])}</span><span class="tnv"><b>${esc(r[1])}</b>${r[2]?` <span>${esc(r[2])}</span>`:""}</span></div>`).join("")}</div>
     ${(t.points||[]).length?`<details class="tnmore"><summary>Points of emphasis</summary><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
     <div class="tnbtns">
       <button type="button" class="wglink" onclick="go('menu','#sec-specials')">All specials &rsaquo;</button>

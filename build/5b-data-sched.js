@@ -12,7 +12,7 @@
    push the old one onto the FRONT of SCHEDULE_HISTORY.
    ============================================================ */
 /* ============================================================
-   LIVE MUSIC — off the house posters for OCTOBER and NOVEMBER 2026
+   LIVE MUSIC — off the house posters for OCTOBER, NOVEMBER and DECEMBER 2026
    ("Don't miss our live music in the lounge, every Friday & Saturday").
    October stays so the 10/28 week still shows its acts on the grid.
    Keyed "M/D" so schedGrid drops the act onto the right column
@@ -38,7 +38,17 @@ const LIVE_MUSIC={
  "11/20":"Nick Lemmonti",
  "11/21":"Christina & Frank",
  "11/27":"Honeycutt",
- "11/28":"Austin Johnson"
+ "11/28":"Austin Johnson",
+ /* December poster. It prints Christina & Frank as "Saturday 11.7"; that is a typo for
+    12/5 (Evan, 12/1). Only the 12/19 act has a start time (Steve Honeycutt's own post).
+    Christmas Day closed is in EVENTS. */
+ "12/4":"Tim & Cat",
+ "12/5":"Christina & Frank",
+ "12/11":"Tim & Cat",
+ "12/12":"Christina & Frank",
+ "12/18":"Nick Lemmonti",
+ "12/19":"Steve Honeycutt · 7 pm",
+ "12/26":"Tim & Cat"
 };
 
 /* MEALS & MOMENTS — the off-site meals we serve for church families and the community,
@@ -51,8 +61,20 @@ const OFFSITE=[
  {d:"8/23", t:"11:30 am – 1:00 pm", where:"Life Church", addr:"9820 E 141st St, Fishers"}
 ];
 /* Dated house events. Same "M/D" storage and same drop-off-when-past behavior as the rest
-   of this file — they live here, not on the food menu. */
+   of this file — they live here, not on the food menu.
+   Optional: pre = a short pre-shift line, from = "M/D" first day it rides on the Tonight
+   card. An event with pre or from shows on the Tonight card from its from date (or its
+   own date) through its date, then drops off with the rest. */
 const EVENTS=[
+ {d:"12/9", from:"12/4", when:"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel", n:"Hands of Hope Gift Drop-Off",
+  w:"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.",
+  pre:"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel."},
+ {d:"12/19", when:"Sat · 7 pm · the Lounge", n:"Steve Honeycutt, The Singing Firefighter",
+  w:"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.",
+  pre:"Live music that night, so expect a fuller room and longer tables."},
+ {d:"12/25", from:"12/22", when:"Fri · Christmas Day", n:"Closed Christmas Day",
+  w:"Mo's is closed on Christmas Day.",
+  pre:"We are closed Christmas Day, Friday 12/25."},
  {d:"9/6", when:"Aug 24 – Sep 6 · both locations", n:"DEVOUR Indy Summerfest",
   w:"Our three-course prix-fixe with Prime 47 Carmel, from $45 per person (tax and gratuity not included). Full menu and how to pitch it are on the Food Menu tab — study it. Steer to the Spinalis and Filet, and always offer an enhancement."},
  {d:"8/13", when:"Thu · 5–10 pm · the Lounge", n:"Sundresses & Sangria",

@@ -1155,3 +1155,27 @@ the wine pairings and quiz call it "NY Strip". The binder strip photo now sits o
 The **Denver Cut** stays in SPECIALS_ON at $58, flagged "Off menu", because it still runs some
 nights. The old "we are OUT of the strip, offer the Denver" spiel is gone from the data, quiz,
 book, slideshow and Spanish. This supersedes the 8/10 notes above about the Denver replacing the strip.
+
+## 12/1 — the new look (dark default, accents, light glass)
+
+Evan asked for a rich, premium dark mode as the DEFAULT for everyone, a few accent colors,
+subtle glass and small tap animations, without clutter or anything harder to read. This
+supersedes two older rules on purpose: (1) "no localStorage" — the theme and accent now save
+per device under `mos-theme` and `mos-accent`, every read and write wrapped in try/catch, so a
+viewer that blocks storage just falls back to dark + House; (2) "no new hues in dark mode" —
+the accents are new hues by request.
+- Boot script right after the theme-color meta in 1-head.html applies the saved look before
+  first paint (no flash). `html.dark` = dark, `html[data-accent=gold|ruby|forest|midnight]`;
+  House has no attribute.
+- All CSS lives in the "THE LOOK (12/1, Evan)" block at the end of the style sheet. Every old
+  hard-coded maroon/terracotta rgba now reads `rgba(var(--acc-rgb),a)`, so an accent follows
+  everywhere. New vars: --acc-rgb, --on-acc, --glass-rgb, --glass-line, --hdr1/--hdr2,
+  --hairline, --shadow, --shadow-up, --sheen.
+- Picker: `LOOKS` in 6-app.js, rendered as the "Look" row in the More sheet (Dark/Light
+  segmented control + five swatches). `setMode()`, `setAccent()`, `lookSwap()` are top level.
+  `#darkT`/`#shDark` stay for the old proxy and test; #shDark is hidden.
+- Motion only inside `prefers-reduced-motion:no-preference`; the reduce block kills it all.
+- Contrast was audited in all ten combos (2 modes × 5 accents) on every tab with every
+  accordion open: all text passes WCAG AA. The only flag is the disabled A–Z letters on the
+  Wine tab, which WCAG exempts. Re-run that audit if you add a color.
+- The Study tab keeps its own --iq palette; it was left alone.

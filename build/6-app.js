@@ -10,6 +10,8 @@ const $d=n=>"$"+Math.round(n).toLocaleString();
    nonsense like "−$-21" on the checkout. Read every one of them through this. */
 const $n=s=>Math.max(0,+$(s).value||0);
 
+/* the house colors in the More sheet: [key, label, swatch color 1, swatch color 2] */
+const LOOKS = [["house","House","#59201C","#D8B56F"],["gold","Gold","#4F3A0E","#E8CD97"],["ruby","Ruby","#7A1726","#EE9C97"],["forest","Forest","#003622","#8BCDA7"],["midnight","Midnight","#1B2E4A","#9DBDE8"]];
 const TABS = [
   ["shift","Home"],["sched","Schedule"],["wine","Wine"],["cocktails","Drinks & Garnish"],["menu","Food Menu & Specials"],
   ["allergens","Allergens"],["study","Study & Quiz"],["ops","Money"],["pos","Front POS"],
@@ -95,11 +97,17 @@ function openSheet(){
   $("#sheetin").innerHTML=`
     <h3>All sections</h3>
     <div class="row">${TABS.map(([k,l])=>`<button class="item${k===TAB?" on":""}" data-t="${k}">${l}</button>`).join("")}</div>
+    <h3>Look</h3>
+    <div class="lookrow">
+      <button class="seg${document.documentElement.classList.contains("dark")?" on":""}" data-mode="dark">Dark</button>
+      <button class="seg${document.documentElement.classList.contains("dark")?"":" on"}" data-mode="light">Light</button>
+    </div>
+    <div class="swatches">${LOOKS.map(([k,l,c1,c2])=>`<button class="swatch${lookAccent()===k?" on":""}" data-acc="${k}" aria-label="${l} color"><i style="background:linear-gradient(135deg,${c1} 0 50%,${c2} 50% 100%)"></i>${l}</button>`).join("")}</div>
     <h3>Tools</h3>
     <div class="row">
       <button class="item" id="shSzDn">A− Smaller text</button>
       <button class="item" id="shSzUp">A+ Bigger text</button>
-      <button class="item" id="shDark">${document.documentElement.classList.contains("dark")?"Light mode":"Dark mode"}</button>
+      <button class="item" id="shDark" hidden>${document.documentElement.classList.contains("dark")?"Light mode":"Dark mode"}</button>
       <button class="item" id="shLang">${LANG==="es"?"English":"Espa\u00f1ol"}</button>
       <button class="item" id="shPrint">Print this tab</button>
     </div>`;
@@ -108,6 +116,8 @@ function openSheet(){
   $("#shSzDn").onclick=()=>$("#szDn").click();
   $("#shSzUp").onclick=()=>$("#szUp").click();
   $("#shDark").onclick=()=>{$("#darkT").click();closeSheet();};
+  $("#sheetin").querySelectorAll(".seg[data-mode]").forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);openSheet();});
+  $("#sheetin").querySelectorAll(".swatch[data-acc]").forEach(b=>b.onclick=()=>{setAccent(b.dataset.acc);openSheet();});
   $("#shLang").onclick=()=>{closeSheet();setLang(LANG==="es"?"en":"es");};
   $("#shPrint").onclick=()=>{closeSheet();setTimeout(()=>window.print(),150);};
 }
@@ -2730,11 +2740,27 @@ let SZI=2; const SZSTEPS=[0.85,0.925,1,1.075,1.15];
 const szApply=()=>{document.body.style.zoom=SZSTEPS[SZI];};
 $("#szUp").onclick=()=>{SZI=Math.min(SZSTEPS.length-1,SZI+1);szApply();};
 $("#szDn").onclick=()=>{SZI=Math.max(0,SZI-1);szApply();};
-/* light / dark — same colors, lights off. Resets each open (no storage allowed here). */
-$("#darkT").onclick=()=>{
-  const on=document.documentElement.classList.toggle("dark");
-  $("#darkT").textContent=on?"Light":"Dark";
-};
+/* light / dark + house color (12/1). Dark is the default; the head script applies the saved
+   choice before first paint. Storage is wrapped, so a viewer that blocks it just opens dark. */
+function lookSave(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lookAccent(){return document.documentElement.getAttribute("data-accent")||"house";}
+function lookSwap(fn){
+  const h=document.documentElement; h.classList.add("themeswap"); fn();
+  clearTimeout(window.LOOKT); window.LOOKT=setTimeout(()=>h.classList.remove("themeswap"),450);
+  const dark=h.classList.contains("dark");
+  $("#darkT").textContent=dark?"Light":"Dark";
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content",getComputedStyle(h).getPropertyValue("--hdr2").trim()||"#59201C");
+}
+function setMode(mode){lookSwap(()=>document.documentElement.classList.toggle("dark",mode==="dark")); lookSave("mos-theme",mode);}
+function setAccent(a){
+  if(!LOOKS.some(l=>l[0]===a)) a="house";
+  lookSwap(()=>{ if(a==="house") document.documentElement.removeAttribute("data-accent");
+                 else document.documentElement.setAttribute("data-accent",a); });
+  lookSave("mos-accent",a);
+}
+$("#darkT").onclick=()=>setMode(document.documentElement.classList.contains("dark")?"light":"dark");
+lookSwap(()=>{});
 /* ---------- SPANISH MODE ----------
    A post-render pass over text nodes, not a rewrite of every template: the app keeps
    rendering in English exactly as it always has and the words get swapped afterwards.

@@ -6,7 +6,14 @@ const ES={"Pickup Tue 11/24 or Wed 11/25 · preorder now": "Recoger mar 11/24 o 
 /* Spanish for strings added after the last translation pass (11/30 round: Sea Smoke and Robert Craig
    guides, fall cocktails, the order pad, trainer card, newer menu and allergen lines). Plain
    Object.assign so it survives a regen of the main map. Keys are the exact English text. */
-Object.assign(ES,{"Tonight only — five courses, five pours":"Solo esta noche — cinco tiempos, cinco tragos",
+Object.assign(ES,{
+"Look":"Aspecto",
+"House":"Casa",
+"Gold":"Oro",
+"Ruby":"Rubí",
+"Forest":"Bosque",
+"Midnight":"Medianoche",
+"Tonight only — five courses, five pours":"Solo esta noche — cinco tiempos, cinco tragos",
 "Tonight only.":"Solo esta noche.",
 "Five courses, each one paired with its own pour. Every bourbon on the list comes out of the Buffalo Trace Distillery in Frankfort, Kentucky, so it reads like a tour of one house from easy to bold.":"Cinco tiempos, cada uno con su propio trago. Cada bourbon de la lista sale de la destilería Buffalo Trace en Frankfort, Kentucky, así que se siente como un recorrido por una sola casa, de lo suave a lo fuerte.",
 "Buffalo Trace bourbon stirred with sugar and bitters. Smooth, vanilla and caramel. The easy opener.":"Bourbon Buffalo Trace mezclado con azúcar y bitters. Suave, con vainilla y caramelo. El arranque fácil.",

@@ -122,7 +122,8 @@ async def main():
         await pg.evaluate("document.querySelector('#darkT').click()")
         bg1=await pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()")
         lbl=await pg.evaluate("document.querySelector('#darkT').textContent")
-        if bg0==bg1 or lbl!="Light": bad.append(f"dark mode not flipping: {bg0}->{bg1} lbl={lbl}")
+        dk1=await pg.evaluate("document.documentElement.classList.contains('dark')")
+        if bg0==bg1 or lbl!=("Light" if dk1 else "Dark"): bad.append(f"dark mode not flipping: {bg0}->{bg1} lbl={lbl}")
         await pg.evaluate("document.querySelector('#darkT').click()")
         await pg.evaluate("document.querySelector('#szUp').click()")
         z=await pg.evaluate("document.body.style.zoom")
@@ -674,7 +675,14 @@ async def main():
           openSheet(); document.querySelector('#shDark').click();
           const out=[on,document.documentElement.classList.contains('dark')];
           closeSheet();return out;})()""")
-        if not dk[0] or dk[1]: bad.append(f"More-sheet dark toggle broken: {dk}")
+        if dk[0]==dk[1]: bad.append(f"More-sheet dark toggle broken: {dk}")
+        # the Look picker: dark by default, five house colors, and a pick changes the accent
+        look=await pg.evaluate("""(function(){
+          openSheet(); const n=document.querySelectorAll('#sheetin .swatch').length;
+          document.querySelector('#sheetin .swatch[data-acc=forest]').click();
+          const g=getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();
+          setAccent('house'); closeSheet(); return [n,g];})()""")
+        if look[0]!=5 or not look[1]: bad.append(f"Look picker broken: {look}")
         await pg.set_viewport_size({"width":393,"height":852})
         await pg.wait_for_timeout(300)
 

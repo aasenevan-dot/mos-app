@@ -23,6 +23,8 @@
    {date:"2026-12-05", popnn:"", soup:"", wine:"", item:"", offmenu:[], points:[]},
 */
 const TONIGHT=[
+ {date:"2026-12-01",
+  wine:"Robert Craig Affinity 2021"},
  {date:"2026-11-21",
   popnn:"1% less is the new standard",
   soup:"Butternut Squash Soup",

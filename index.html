@@ -1382,8 +1382,10 @@ const WINE_MOVE = {
 /* EASY SELLS (12/1, Evan): the short row at the top of the Wine tab. Wine is where we
    struggle most on sales, so these are the approachable bottles to lead with. Name must be
    the EXACT WINES name (qc.py checks it); the tier and price come from the list itself.
-   First three lines are the step-up bottles from WINE_MOVE, in the same words. */
+   The wine of the week leads the row; the next three are the step-up bottles from WINE_MOVE,
+   in the same words. */
 const EASY_SELLS = [
+ ["Robert Craig \"Affinity\" 2021","wine of the week, mountain Napa Cabernet blend for the ribeye or strip"],
  ["Caymus Napa Valley 2023","the Cabernet everyone recognizes"],
  ["Gary Farrell Russian River Valley 2022","silky Pinot, works with fish or filet"],
  ["Auntsfield Single Vineyard Sauvignon Blanc","the step up from Kim Crawford, crisp, for a seafood table"],
@@ -1462,7 +1464,16 @@ const PAIRINGS = [
    card to its server guide; `key` = the words the daily quiz looks for. */
 const WOTW = {
  title:"Wine of the Week",
- now:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"THIS WEEK",
+ now:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125",tag:"THIS WEEK",
+ what:"Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.",
+ flavor:"Black cherry, currant, plum, cedar, dried herbs.",
+ structure:"Full body, medium-high tannin, medium acid. Structured, approachable Napa blend.",
+ why:"Better-tier bottle on our list. It’s the bridge between value Napa and serious Napa.",
+ pair:"The ribeye and the New York strip first, and it works with the filet and Steak 47 too.",
+ pitch:"If you’re looking for a substantial Napa Valley red to go with your steak, I’d recommend the 2021 Robert Craig Affinity. It’s Cabernet Sauvignon-led, with mountain-grown fruit that gives it extra depth and structure. You’ll find dark cassis, spice, lavender and a touch of tobacco and graphite. It’s especially good with our ribeye or New York strip.",
+ short:"Our wine of the week is the Robert Craig Affinity, a mountain Napa Cabernet blend, and it’s great with the ribeye or the strip.",
+ qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
+ last:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"LAST WEEK",
  what:"Sta. Rita Hills Pinot Noir from the Santa Barbara coast. A more powerful, structured style of California Pinot \u2014 named for the ten Pinot Noir clones planted on the estate.",
  flavor:"Dark cherry, blackberry, cola, spice, baking chocolate.",
  structure:"Full for a Pinot, medium tannin, medium acid. Long, plush, velvety finish.",
@@ -1471,11 +1482,10 @@ const WOTW = {
  pitch:"If you like Pinot Noir, our wine of the week is a special one. It’s the Sea Smoke Ten from the Sta. Rita Hills, just north of Santa Barbara. Every evening a marine fog the winery calls sea smoke rolls in from the Pacific and cools the vines. Ten is for the ten different Pinot Noir clones planted on the estate, all in one bottle. It’s their deepest, most structured Pinot, with dark berries, a little spice and a long, velvety finish. It’s beautiful with our 22 ounce bone-in ribeye.",
  short:"Our wine of the week is the Sea Smoke Ten, a deeper, bolder Pinot Noir from the Sta. Rita Hills, and it’s great with the bone-in ribeye.",
  qa:[["What makes it special?","It’s named for the ten Pinot Noir clones on the estate, and it’s the winery’s deepest, most structured Pinot. Cool fog off the Pacific keeps it fresh while the fruit gets ripe."],["Isn’t Pinot usually light?","A lot of Pinot is. This one is fuller on purpose. You still get Pinot’s smoothness, with more depth and grip."],["What should I eat with it?","The 22 ounce bone-in ribeye. The marbling softens the tannins. It also works with the filet or the strip."],["How much is it?","$250 a bottle. A manager opens and pours it, in Bordeaux glasses."]]},
- last:null,
  contrast:[
- ["Pinot drinker who wants more weight","Sea Smoke Ten","Dark cherry, blackberry, cola, spice \u2014 full for a Pinot."],
- ["The same style by the glass","Belle Glos","Fuller, richer, darker-fruited Pinot."],
- ["The lightest Pinot bottle","Landmark Overlook or Domaine Michel Magnien","Soft and light, or high-acid earthy Burgundy."]
+ ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Mountain Napa blend, black cherry, currant, cedar."],
+ ["Wants the Cabernet everyone recognizes","Caymus Napa Valley","Plush, rich, dark cherry and chocolate."],
+ ["Pinot drinker who wants more weight","Sea Smoke Ten","Last week\u2019s feature, full for a Pinot."]
  ],
  past:[{title:"Justin Isosceles and Groth Oakville Estate",
  a:{n:"Justin \u201cIsosceles\u201d 2021",p:"$180",tag:"EARLIER",
@@ -2688,6 +2698,8 @@ const OFFMENU=[
    {date:"2026-12-05", popnn:"", soup:"", wine:"", item:"", offmenu:[], points:[]},
 */
 const TONIGHT=[
+ {date:"2026-12-01",
+  wine:"Robert Craig Affinity 2021"},
  {date:"2026-11-21",
   popnn:"1% less is the new standard",
   soup:"Butternut Squash Soup",
@@ -2798,7 +2810,7 @@ const MC = [
  {"q": "What does the Spinalis ring at on a Saturday?", "o": ["$14 an ounce, 6 oz minimum", "$10 an ounce, 6 oz minimum", "$25 an ounce, 6 oz minimum", "$80 flat for 16 oz"], "t": "ribeye", "why": "Fourteen an ounce with a 6 oz floor every day but Sunday.", "use": 5, "kind": "price"},
  {"q": "How does Spinalis Sunday change the price?", "o": ["$10/oz — four dollars an ounce cheaper", "$10/oz — half the usual price", "$12/oz — two dollars an ounce cheaper", "Still $14/oz, but no 6 oz minimum"], "t": "ribeye", "why": "Same ribeye cap, $4 an ounce off, one day a week. The 6 oz minimum still applies.", "use": 5, "kind": "money"},
  {"q": "The one-line pairing rule for the Delmonico?", "o": ["Cabernet cuts through the marbling and fat.", "Pinot Noir is lighter and complements the tenderness.", "Champagne for celebration, or polished power.", "Big shared cut wants a big shared bottle."], "t": "ribeye", "why": "Tannin against fat — that is why the whole Delmonico chart is Cabernet.", "use": 5, "kind": "pairing"},
- {"q": "Which bottle is this week's wine of the week?", "o": ["Sea Smoke Ten — $250", "Justin Isosceles — $180", "Groth Oakville Estate — $150", "Caymus Napa Valley — $155"], "t": "ribeye", "why": "Sea Smoke Ten is the wine of the week, a fuller, structured Pinot from the Sta. Rita Hills. Its server guide pairs it with the strip and the ribeye.", "use": 5, "kind": "pairing"},
+ {"q": "Which bottle is this week's wine of the week?", "o": ["Robert Craig Affinity — $125", "Sea Smoke Ten — $250", "Justin Isosceles — $180", "Caymus Napa Valley — $155"], "t": "ribeye", "why": "Robert Craig Affinity is the wine of the week, a mountain Napa Cabernet blend. Its server guide pairs it with the ribeye and the New York strip.", "use": 5, "kind": "pairing"},
  {"q": "Delmonico for a guest with a dairy allergy — what do you tell them?", "o": ["The kitchen can cook it fully butter-free — just ask.", "It's finished in beef tallow, so it's already dairy-free.", "Only the filet can be cooked without butter.", "It has to be ordered FarBuckle-style to skip the butter."], "t": "ribeye", "why": "Every steak is buttered by default, and every steak can go butter-free. Flag it on the ticket.", "use": 5, "kind": "allergen"},
  {"q": "What does the 45-Day Dry-Aged Bone-In Ribeye run?", "o": ["$110", "$115", "$140", "$80"], "t": "ribeye", "why": "$110 for 22 oz on the bone. The 16 oz Delmonico is the $80 one.", "use": 5, "kind": "price"},
  {"q": "What does the 32 oz Mo's Tomahawk manager cut cost?", "o": ["$150", "$170", "$110", "$180"], "t": "ribeye", "why": "$150 on its own any night. On Tuesdays the same $150 makes it Tomahawk Tuesday — dinner for two with soups or salads, a side, and Brown Butter Cake.", "use": 5, "kind": "price"},
@@ -3005,7 +3017,7 @@ const MC = [
  {"q": "Who garnishes the Smoked Draft Old Fashioned, and how?", "o": ["You do. Orange slice and a Luxardo cherry dropped in the glass, never muddled", "The bar muddles a cherry and orange into it before it pours", "The bar adds an orange twist on the rim and that's it", "You do. Two Luxardo cherries on a pick across the rim"], "t": "cocktail", "why": "It pours off the tap, so the garnish is on you. Drop in the orange slice and the Luxardo cherry and leave them whole. Muddled cherry and orange is Mo's Signature OF.", "use": 4, "kind": "spec"},
  {"q": "After dinner a guest asks for a cappuccino. What's the honest answer?", "o": ["We pour straight espresso, but no cappuccino", "Yes — the bar makes cappuccino", "We only have drip coffee, no espresso", "Only inside the Esso Affo"], "t": "cocktail", "why": "Offer a straight espresso or Hubbard & Cravens coffee instead — and bring the cream and sugar caddy with coffee.", "use": 3, "kind": "service"},
  {"q": "Which is NOT in the HMFIC?", "o": ["Angostura bitters", "Peychaud's bitters", "Absinthe rinse", "Simple"], "t": "cocktail", "why": "HMFIC uses Peychaud's, not Angostura. Angostura is in the Signature OF and the Manhattan.", "use": 2, "kind": "build"},
- {"q": "Which bottle is THIS week's Wine of the Week?", "o": ["Sea Smoke Estate \"TEN\" 2023", "Justin \"Isosceles\" 2021", "Groth Oakville Estate 2022", "Gary Farrell Russian River Valley Pinot Noir 2022"], "t": "wine", "why": "Sea Smoke Ten is the current feature. Justin Isosceles and Groth were earlier features, and Gary Farrell is the lighter Pinot from the old Power vs Precision pair.", "use": 5, "kind": "spec"},
+ {"q": "Which bottle is THIS week's Wine of the Week?", "o": ["Robert Craig \"Affinity\" 2021", "Sea Smoke Estate \"TEN\" 2023", "Justin \"Isosceles\" 2021", "Groth Oakville Estate 2022"], "t": "wine", "why": "Robert Craig Affinity is the current feature. Sea Smoke Ten was last week's, and Justin Isosceles and Groth were earlier features.", "use": 5, "kind": "spec"},
  {"q": "A guest asks where Justin Isosceles is from. What do you say?", "o": ["Paso Robles", "Oakville, Napa", "Russian River Valley", "Howell Mountain, Napa"], "t": "wine", "why": "Say: Paso Robles — warm, bold, and ripe. That is the whole point of it: bold red, but not another Napa Cab.", "use": 5, "kind": "spiel"},
  {"q": "Bottle price on Justin Isosceles?", "o": ["$180", "$150", "$120", "$225"], "t": "wine", "why": "Justin Isosceles is $180. Groth is $150, Gary Farrell is $120, Far Niente Napa is $225 — know the number before you pitch it.", "use": 5, "kind": "price"},
  {"q": "Guest wants something bold that isn't another Napa Cab. Which bottle do you steer to?", "o": ["Justin Isosceles — Paso Robles Bordeaux-style blend", "Groth Oakville Estate — Oakville Cabernet", "Caymus Napa Valley 2023 — plush Wagner style", "Cade Estate Howell Mountain — mountain Cabernet"], "t": "wine", "why": "Say: If you want something bold that isn't another Napa Cab, Justin Isosceles is the one — structured and dark without being standard Napa.", "use": 5, "kind": "pairing"},
@@ -3024,10 +3036,10 @@ const MC = [
  {"q": "Guest asks for the sweetest white on the list. Pour?", "o": ["Ruffino Moscato d'Asti", "Dr. L Riesling", "La Marca Prosecco", "Mionetto Rose"], "t": "wine", "why": "Ruffino Moscato d'Asti is the sweetest, softest white on the list — floral and lightly bubbly. $13 glass.", "use": 5, "kind": "pairing"},
  {"q": "Which glass pour is pitched 'softer than Cabernet, still red-wine enough for steak'?", "o": ["Advice From John Merlot", "The Critic Cabernet Sauvignon", "Ghost Pines Cabernet Sauvignon", "Pessimist Red Blend"], "t": "wine", "why": "Advice From John, $16 glass — the pour for the guest who says Cab is too dry. Table story: the label is real bathroom-wall graffiti.", "use": 5, "kind": "spiel"},
  {"q": "Guest likes Kim Crawford but asks for the nicer version. Pour?", "o": ["Auntsfield Single Vineyard Sauvignon Blanc", "Beviamo Pinot Grigio", "Dr. L Riesling", "Buehler Chardonnay"], "t": "wine", "why": "Auntsfield is the single-vineyard step up from Kim Crawford — $14 glass, $53 bottle, one dollar more a glass.", "use": 5, "kind": "pairing"},
- {"q": "Which bottle is this week's Wine of the Week?", "o": ["Sea Smoke Ten Pinot Noir — $250", "Justin \"Isosceles\" 2021 — $180", "Gary Farrell Pinot Noir 2022 — $120", "Caymus Special Select 2019 — $525"], "t": "wine", "why": "Sea Smoke Ten is the Sta. Rita Hills Pinot: dark cherry, blackberry, cola and spice. It is the special Pinot for a guest who wants more depth.", "use": 5, "kind": "spec"},
+ {"q": "Which bottle is this week's Wine of the Week?", "o": ["Robert Craig Affinity 2021 — $125", "Sea Smoke Ten Pinot Noir — $250", "Justin \"Isosceles\" 2021 — $180", "Caymus Special Select 2019 — $525"], "t": "wine", "why": "Robert Craig Affinity is the Napa Cabernet blend: black cherry, currant, plum, cedar and dried herbs. It's the bridge between value Napa and serious Napa.", "use": 5, "kind": "spec"},
  {"q": "Which flavor line belongs to Justin Isosceles?", "o": ["Black cherry, cassis, plum, dried herbs, vanilla spice", "Blackberry, cassis, dark plum, cocoa, cedar, baking spice", "Luxardo cherry, rose petal, fennel, wild raspberry, blood orange", "Black fruit, cassis, mocha, sweet oak, dark chocolate"], "t": "wine", "why": "Dried herbs and vanilla spice are the Justin tell. Cocoa/cedar is Groth, rose petal/blood orange is Gary Farrell, mocha/sweet oak is Caymus Special Selection.", "use": 4, "kind": "spiel"},
  {"q": "Which dish is NOT one of the list's pairings for Justin Isosceles?", "o": ["Stuffed Chicken", "NY Strip", "Short Rib Pasta", "Delmonico Ribeye"], "t": "wine", "why": "Justin is built for the bigger steaks and the short rib — NY Strip, Short Rib Pasta, Delmonico. Stuffed Chicken wants a lighter red like Gary Farrell.", "use": 4, "kind": "pairing"},
- {"q": "Bottle price on Sea Smoke Ten, the wine of the week?", "o": ["$250", "$180", "$150", "$120"], "t": "wine", "why": "Sea Smoke Ten is $250. Justin Isosceles is $180, Groth is $150 and Gary Farrell is $120.", "use": 4, "kind": "price"},
+ {"q": "Bottle price on Robert Craig Affinity, the wine of the week?", "o": ["$125", "$250", "$155", "$180"], "t": "wine", "why": "Robert Craig Affinity is $125. Sea Smoke Ten is $250, Caymus Napa Valley is $155 and Justin Isosceles is $180.", "use": 4, "kind": "price"},
  {"q": "Bottle price on Groth Oakville Estate 2022?", "o": ["$150", "$180", "$155", "$186"], "t": "wine", "why": "Groth is $150. Justin Isosceles is $180, Caymus Napa is $155, Silver Oak Alexander Valley is $186.", "use": 4, "kind": "price"},
  {"q": "Which is the wine-of-the-week pitch line for Groth Oakville Estate?", "o": ["Power with polish — Oakville depth that stays smooth and approachable", "High elevation means smaller, more concentrated grapes — bolder structure than valley-floor Cabs", "Bottle-age and harmony, not just raw Napa power", "Elegance and refinement, not just being a huge Napa Cab"], "t": "wine", "why": "Say: Classic Oakville Cabernet — dark fruit, cocoa, cedar, and tannin for marbling. Power with polish. The other lines are Cade, Cain 5, and Opus Overture.", "use": 4, "kind": "spiel"},
  {"q": "Filet table wants a Good-tier bottle. Which one is on the finder's Filet list?", "o": ["Landmark \"Overlook\" Pinot Noir — $55", "Buehler Estate Cabernet — $105", "Bodegas Penafiel Ribera del Duero — $75", "Groth Oakville Estate — $150"], "t": "wine", "why": "Good-tier Filet picks are Landmark Overlook, Belle Glos Dairyman, Duckhorn Merlot and Emmolo — all soft reds, no big Cabs.", "use": 4, "kind": "pairing"},
@@ -8771,7 +8783,8 @@ Object.assign(ES,{
 "None of these dishes lists an allergen. Still ask, and still tell the kitchen.": "Ninguno de estos platillos marca un alérgeno. Aun así pregunta y avisa a la cocina."
 });
 /* 12/1 quality pass: the two rotating salmons got allergen rows */
-Object.assign(ES,{"Roasted Mushrooms and Bleu Cheese Crust":"Roasted Mushrooms y Bleu Cheese Crust",
+Object.assign(ES,{"LAST WEEK":"LA SEMANA PASADA","Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.":"Mezcla estilo Burdeos a base de Cabernet Sauvignon de Napa Valley. La mayor parte de la uva viene de los viñedos de montaña de la bodega en Howell Mountain y Mount Veeder.","Black cherry, currant, plum, cedar, dried herbs.":"Cereza negra, grosella, ciruela, cedro, hierbas secas.","Full body, medium-high tannin, medium acid. Structured, approachable Napa blend.":"Cuerpo completo, tanino medio alto, acidez media. Mezcla de Napa estructurada y accesible.","Better-tier bottle on our list. It’s the bridge between value Napa and serious Napa.":"Botella del nivel Better en nuestra lista. Es el puente entre el Napa de buen precio y el Napa serio.","The ribeye and the New York strip first, and it works with the filet and Steak 47 too.":"Primero el ribeye y el New York strip, y también va bien con el filet y el Steak 47.","Our wine of the week is the Robert Craig Affinity, a mountain Napa Cabernet blend, and it’s great with the ribeye or the strip.":"Nuestro vino de la semana es el Robert Craig Affinity, una mezcla de Cabernet de montaña de Napa, y va muy bien con el ribeye o el strip.","Where does the fruit come from?":"¿De dónde viene la uva?","Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners.":"Sobre todo de los viñedos de montaña de la bodega en Howell Mountain y Mount Veeder, más productores de Napa Valley con los que trabajan desde hace años.","Should it be decanted?":"¿Hay que decantarlo?","It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens.":"Es estructurado y se abre con aire. Decántalo unos 45 a 60 minutos antes del servicio cuando puedas, y pruébalo mientras se abre.","Napa Cabernet drinker, mid budget":"Toma Cabernet de Napa, presupuesto medio","Mountain Napa blend, black cherry, currant, cedar.":"Mezcla de montaña de Napa, cereza negra, grosella, cedro.","Wants the Cabernet everyone recognizes":"Quiere el Cabernet que todos reconocen","Plush, rich, dark cherry and chocolate.":"Suave, rico, cereza oscura y chocolate.","Last week’s feature, full for a Pinot.":"El de la semana pasada, con cuerpo para un Pinot.","wine of the week, mountain Napa Cabernet blend for the ribeye or strip":"vino de la semana, mezcla de Cabernet de montaña de Napa para el ribeye o el strip","Robert Craig Affinity is the wine of the week, a mountain Napa Cabernet blend. Its server guide pairs it with the ribeye and the New York strip.":"Robert Craig Affinity es el vino de la semana, una mezcla de Cabernet de montaña de Napa. Su guía para meseros lo marida con el ribeye y el New York strip.","Robert Craig Affinity is the current feature. Sea Smoke Ten was last week's, and Justin Isosceles and Groth were earlier features.":"Robert Craig Affinity es el vino actual. Sea Smoke Ten fue el de la semana pasada, y Justin Isosceles y Groth fueron anteriores.","Robert Craig Affinity is the Napa Cabernet blend: black cherry, currant, plum, cedar and dried herbs. It's the bridge between value Napa and serious Napa.":"Robert Craig Affinity es la mezcla de Cabernet de Napa: cereza negra, grosella, ciruela, cedro y hierbas secas. Es el puente entre el Napa de buen precio y el Napa serio.","Bottle price on Robert Craig Affinity, the wine of the week?":"¿Precio de la botella del Robert Craig Affinity, el vino de la semana?","Robert Craig Affinity is $125. Sea Smoke Ten is $250, Caymus Napa Valley is $155 and Justin Isosceles is $180.":"Robert Craig Affinity cuesta $125. Sea Smoke Ten cuesta $250, Caymus Napa Valley $155 y Justin Isosceles $180.",
+"Roasted Mushrooms and Bleu Cheese Crust":"Roasted Mushrooms y Bleu Cheese Crust",
 
 "Rotating special. Buffalo Trace bourbon glaze (alcohol), served with truffle cauliflower (Alfredo, Parmesan, shallots). Confirm the rest of the plate with the chef.":"Especial rotativo. Glaseado de bourbon Buffalo Trace (alcohol), servido con coliflor trufada (Alfredo, Parmesano, chalotas). Confirma el resto del plato con el chef.",
 "Rotating special. Cajun butter (butter, plus the cayenne and paprika in cajun seasoning) over squash, zucchini and shallots. Confirm the seasoning with the chef.":"Especial rotativo. Mantequilla cajún (mantequilla, más la cayena y el pimentón del sazonador cajún) sobre calabaza, calabacín y chalotas. Confirma el sazonador con el chef.",
@@ -10413,9 +10426,9 @@ function search(q){
      repeat names that have a proper home ("Wine of the week" ties the Wine of the Week card),
      so the home should win the tie and the sheet line shows right under it. */
   if(HOUSE.emphasis){const e=HOUSE.emphasis;
-    [["Point of Passion",e.popnn]].concat(e.points.map(t=>["Point of emphasis",t]),
+    [["Point of Passion",e.popnn]].concat((e.points||[]).map(t=>["Point of emphasis",t]),
       [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
-      e.offmenu.map(t=>["Off menu",t])).forEach(([k,t])=>{
+      (e.offmenu||[]).map(t=>["Off menu",t])).filter(x=>x[1]).forEach(([k,t])=>{
       if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
   /* On a tie the dish's own card comes before its allergen row (12/1): after the tomahawk
      rename both rows carried the same name and the allergen row won on order alone. */
@@ -10635,7 +10648,7 @@ function tnFeatures(){
 }
 function tonightPast(){
   if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
-  return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||""),
+  return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||t.wine||""),
     `${t.motto?`<p class="sub" style="margin:2px 0 8px"><i>${esc(t.motto)}</i></p>`:""}
      <div class="tnrows">${tnRows(t)}</div>
      ${(t.points||[]).length?`<p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`)).join("");
@@ -10989,18 +11002,17 @@ function build(){
     <div class="sechead"><h2>How we work</h2><span>Points of Passion, steps of service, and the house playbook</span></div>
     <div class="note gold"><b>Mission:</b> ${esc(HOUSE.mission)}</div>
     ${(()=>{const e=HOUSE.emphasis; if(!e)return "";
-      const pp=(HOUSE.points||[]).find(x=>x[0].toLowerCase()===e.popnn.toLowerCase());
+      /* a sheet may carry only some fields (12/1: the new wine of the week came in alone) */
+      const pp=e.popnn?(HOUSE.points||[]).find(x=>x[0].toLowerCase()===e.popnn.toLowerCase()):null;
+      const li=[["Wine of the week",e.wine?esc(e.wine):""],["Menu item of the week",e.item?esc(e.item):""],
+        ["Off menu",(e.offmenu||[]).map(esc).join(" · ")],
+        ["Soup on the latest sheet",e.soup?esc(e.soup)+". The soup changes every day, so confirm it at lineup.":""]].filter(x=>x[1]);
       return acc("This week at pre-shift","off the latest pre-shift sheet",`
-      <p class="sub" style="margin:2px 0 4px">Point of Passion: <b>${esc(e.popnn)}</b></p>
+      ${e.popnn?`<p class="sub" style="margin:2px 0 4px">Point of Passion: <b>${esc(e.popnn)}</b></p>`:""}
       ${pp?`<p class="sub" style="margin:0 0 10px;color:var(--dim)">${esc(pp[1])}</p>`:""}
-      <p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p>
-      <ol class="steps">${e.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
-      <ul class="steps" style="margin-top:10px">
-        <li><b class="inl">Wine of the week:</b> ${esc(e.wine)}</li>
-        <li><b class="inl">Menu item of the week:</b> ${esc(e.item)}</li>
-        <li><b class="inl">Off menu:</b> ${e.offmenu.map(esc).join(" · ")}</li>
-        <li><b class="inl">Soup on the latest sheet:</b> ${esc(e.soup)}. The soup changes every day, so confirm it at lineup.</li>
-      </ul>`);})()}
+      ${(e.points||[]).length?`<p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p>
+      <ol class="steps">${e.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+      ${li.length?`<ul class="steps" style="margin-top:10px">${li.map(x=>`<li><b class="inl">${x[0]}:</b> ${x[1]}</li>`).join("")}</ul>`:""}`);})()}
     ${(typeof HOUSE_INFO==="undefined")?"":`
       <div class="sechead" id="sec-wifi"><h2>At the table</h2><span>what guests ask for that is on no menu</span></div>
       ${tbl(["What","It is"],HOUSE_INFO.map(h=>[`<b>${esc(h[0])}</b><br><span style="color:var(--dim);font-size:12.5px">${esc(h[2])}</span>`,

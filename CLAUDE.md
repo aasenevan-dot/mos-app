@@ -1212,3 +1212,13 @@ add-ons (+Forest), the allergen rows, the trainer checklist (section 8), and the
 question deleted, its torch-question distractor swapped). This supersedes the 9/7 note that put it
 back as a live enhancement. test-sched.py now fails if it comes back. mkquestions.py and
 mkshotlist.py keep it in their off-menu lists on purpose.
+
+## 12/1 — Robert Craig Affinity is the wine of the week (Evan)
+
+`WOTW.now` is Robert Craig "Affinity" 2021 ($125 bottle, the list's price), built from the
+Robert Craig server guide (page 3: the pitch, the Cabernet or blend answer, decanting). Sea
+Smoke Ten moved to `WOTW.last`. It leads `EASY_SELLS`, three contrast rows changed, and four
+quiz questions now name it. `TONIGHT[0]` is a partial 12/1 sheet holding ONLY the wine;
+`tnRows()`, the past-sheet titles, search and the "This week at pre-shift" accordion all skip
+missing fields, so do not invent a soup or points for it. The 11/21 Sea Smoke sheet is history.
+OPEN: whether Affinity pours by the glass, and at what price. The app carries no glass price.

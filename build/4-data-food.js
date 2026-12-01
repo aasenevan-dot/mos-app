@@ -13,6 +13,7 @@ const ENHANCE = [
   ["Brandy Peppercorn Sauce","$6","Demi-glace and brandy peppercorns.","GF"],
   ["Black Truffle Butter","$6","Truffle butter steak finish. A torch is available to melt it onto the steak at the table.","GF"],
   ["Garlic Butter","$6","Always available even though it is not on the printed enhancements list. A torch is available to melt it onto the steak at the table.",""],
+  ["Steak Butter","VERIFY","A piped rosette of our steak butter set beside the steak. Ask the kitchen what goes into it before you describe it to a guest.","VERIFY recipe and price"],
   ["Roasted Mushrooms","$8","Comes in a small soup bowl with a big spoon — confirm with the guest, then scoop it over their steak.",""],
   ["Forest Mushrooms","$14","Serving spoon; the mushrooms are distributed tableside onto the steak. The trainer manual lists this as a live enhancement — confirm whether it and the $8 Roasted Mushrooms are two things or one.","VERIFY vs Roasted Mushrooms"]
 ];
@@ -98,6 +99,7 @@ const MISE = [
  ["Colossal Carrot Cake",["Spatula"],""],
  ["Bananas Foster",["Spatula","Big spoon"],"a bowl and a spoon per person"],
  ["Prime Beef Burger",["Ketchup"],"anything with fries gets ketchup"],
+ ["Chicken Parm Sandwich",["Ketchup"],"comes with fries"],
  ["Chicken Tenders with Fries",["Ketchup"],""]
 ];
 
@@ -115,6 +117,7 @@ const MENU = {
   ["Wagyu Tacos","$25","A5 wagyu filet sliced thin and flash-seared, set in a crispy wonton shell over caramelized onions with chimichurri, microgreens, and balsamic pearls — little pearls that pop like caviar. A light balsamic vinegar glaze goes over the top; that glaze is the sauce.",""],
   ["A5 Nigiri","$35","Torched sushi rice, balsamic pearls, Asian pear wine reduction, crispy leeks. Two metal Japanese chopsticks per person.",""],
   ["King Crab Legs","MP","Served with melted butter and cocktail sauce. Setup: cocktail forks, tongs, butter warmer with clarified butter. Recently around $125 a pound — but ALWAYS quote Toast, never memory.",""],
+  ["Caprese","Banquets","Sliced tomato and fresh mozzarella with basil and a balsamic glaze drizzle. It mostly goes out with banquets and is rarely sold on its own.","Banquet item"],
   ["Iced Seafood Tower","Semi-Pro $98 / Baller $190","SEMI-PRO: 6 oysters, 3 shrimp, about a half pound of king crab legs, plus the blackened ahi tuna salad and the lobster salad on brioche. BALLER: everything doubled — 12 oysters, 6 shrimp, about a pound of crab. The tuna salad and lobster salad come with both and stay the same size. SERVICE: cocktail forks preset, butter warmer with a tealight, and clear the top tier away once it is finished to open up the table. Set a black shell bowl on the table for the shells and tower remains. On the printed menu these are the Little Tower (half platter, $98) and the Big Tower ($190) — same sizes, guest-facing names.",""],
   ["Roasted Seafood Tower","Semi-Pro $98 / Baller $190","King crab legs, scallops, lobster meat, shrimp, and mussels tossed in diavolo. Same two sizes: the Semi-Pro has half the seafood the Baller does. The seafood-butter sauce pooling at the bottom — garlic butter, lobster stock, parsley, a touch of house marinara — is the good stuff. SERVICE: stacking rack in the base, stack at the table over a black linen, cocktail forks preset, butter warmer with a tealight. HALFWAY through, clear shells and stir the pasta setup into that remaining sauce — the tableside pasta is the value moment, do NOT skip it. Set a black shell bowl on the table for the shells and tower remains. On the printed menu these are the Little Tower (half platter, $98) and the Big Tower ($190) — same sizes, guest-facing names.","Bechamel is the base sauce (Mornay-style once cheese is in). We stir our bechamel cheese-sauce pasta into the tower sauce and the house calls the result CAPAVETTI PASTA — that is exactly how we say it."]
  ],
@@ -130,7 +133,7 @@ const MENU = {
  ],
  "Entrees":[
   ["FarBuckle Filet","6 oz $63 / 10 oz $87","THE SHOW: ring at the guest's temp, bring a sizzling skillet + tongs + gloves + tray + rosemary salt + beef tallow + warm butter. Steaks in, butter while they cook, beef tallow before pulling, finish with rosemary salt, serve. You can FarBuckle ANY cut for roughly a $9 upcharge (the $63 minus $54 difference).","Help run this one"],
-  ["Filet Mignon","6 oz $54 / 10 oz $79","Center cut with almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Finished with rosemary Maldon salt. Guest wants it well done? Offer to butterfly it — cooks faster, stays juicier. Butter by default; the kitchen CAN cook any steak butter-free for a dairy allergy.",""],
+  ["Filet Mignon","6 oz $54 / 10 oz $79","Center cut with almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Finished with rosemary Maldon salt. Guest wants it well done? Offer to butterfly it — cooks faster, stays juicier. Butter by default; the kitchen CAN cook any steak butter-free for a dairy allergy. Plated with our balsamic glaze \"M\".",""],
   ["The PD — 15 oz Hand-Cut Filet","$115","On the printed menu — house calls it the PD.",""],
   ["Delmonico Ribeye","16 oz $80","Named for Delmonico's, the old New York steakhouse that made this style famous. Our most marbled prime cut — rich, buttery, beefy fat renders between the cap and the eye with every bite. If a guest wants an old-school steakhouse ribeye, this is it.",""],
   ["Australian Wagyu Filet","6 oz $95 / 10 oz $135","Australian cattle crossbred with Japanese wagyu — even one generation of crossbreeding lifts the marbling way up. Wagyu fat melts at a lower temperature, so it runs juicy even at rare. Just as tender as the prime filet with more richness — the easy level-up for a filet person. Serve rare to med-rare — nudge, don't argue.",""],
@@ -176,7 +179,7 @@ const MENU = {
   ["Carne Asada Nachos","$25","Marinated steak, cheese, pico de gallo, avocado, cilantro sour cream."],
   ["Prime Beef Burger","$23","Bacon, cheddar, lettuce, tomato, onions, aioli, French fries. Comes with ketchup — so does anything that comes with fries, chicken tenders included. Offer house ranch for the fries too; it is the move.",""],
   ["French Dip Egg Rolls","$15","Au jus marinated shaved steak, three-cheese blend, caramelized onions, creamy horseradish."],
-  ["Chicken Parm Sandwich","$24","Fried chicken breast, provolone, tomato diavolo sauce, garlic toasted bun."],
+  ["Chicken Parm Sandwich","$24","Fried chicken breast, provolone, tomato diavolo sauce, grilled garlic toasted bun. Comes with fries and a ramekin of ketchup."],
   ["Tuna Poke","$29","Sushi rice, avocado, mango, seaweed, calamari salad, spicy citrus sauce, wontons."]
  ],
  "Kids Menu":[
@@ -385,7 +388,7 @@ const LEADS = {
  "Spinalis Sunday":"The ribeye cap at $10/oz, one day a week.",
  "Spinalis / Ribeye Cap":"The cap of the ribeye — tenderness that rivals a filet, with ribeye richness. Manager cut.",
  "48 oz USDA Choice Porterhouse":"48 oz for two, cut tableside by a manager.",
- "Australian Wagyu":"32 oz bone-in wagyu tomahawk, $150, cut tableside by a manager.",
+ "Mo's Tomahawk":"32 oz bone-in wagyu tomahawk, $150, cut tableside by a manager.",
  "Japanese A5 Wagyu":"From Kagoshima. A manager slices it tableside — the best cut in the city."
 };
 
@@ -435,12 +438,14 @@ const ALLERGENS = [
  ["The PD — 15 oz Hand-Cut Filet","$115",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["4 oz Filet Mignon","$30",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Spinalis / Ribeye Cap","$14/oz",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
- ["Australian Wagyu","$150",["beef","dairy"],"32 oz bone-in manager-cut special (the tomahawk). Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
+ ["Mo's Tomahawk","$150",["beef","dairy"],"32 oz bone-in manager-cut special (the tomahawk). Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["45-Day 22 oz Dry-Aged Bone-In Ribeye","$110",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Filet Sliders (2)","$18",["beef","gluten","dairy","egg","allium","cross-contact"],"Slider buns (gluten), provolone (dairy), smoked garlic aioli (egg, allium), crispy onion strings. Same slider as the lounge listing."],
  ["Add 2 Scallops","$14",["shellfish"],"Scallops are shellfish."],
  ["Garlic Butter","$6",["dairy","allium"],"Butter (dairy) and garlic (allium)."],
  ["Roasted Mushrooms","$8",["dairy"],"Finished in butter (dairy)."],
+ ["Steak Butter","VERIFY",["dairy"],"Butter based (dairy). The rest of the recipe is not confirmed, so ask the kitchen for any other allergy."],
+ ["Caprese","Banquets",["dairy"],"Fresh mozzarella (dairy). Balsamic glaze on top."],
  ["Crab Oscar","$14",["crab","shellfish","dairy","egg","allium"],"GF."],
  ["Horseradish-Bleu Cheese Crust","$4",["dairy","allium"],""],
  ["Add 5 oz Lobster Tail","$50",["shellfish","dairy"],"GF. Dairy if served with butter."],
@@ -609,14 +614,14 @@ const DEVOUR = {
 };
 
 const SPECIALS_ON=[
- ["Australian Wagyu","$150","32 oz wagyu tomahawk — ribeye on the whole rib bone — cut tableside by a manager. $150 any night on its own; on Tuesdays it is Tomahawk Tuesday (dinner for two, same $150). The bone lets marrow render during cooking, and the heavy marbling makes it the richest cut after Japanese A5. Wagyu rule: serve rare to med-rare — nudge, don't argue.","Manager cut"],
+ ["Mo's Tomahawk","$150","32 oz wagyu tomahawk — ribeye on the whole rib bone — cut tableside by a manager. $150 any night on its own; on Tuesdays it is Tomahawk Tuesday (dinner for two, same $150). The bone lets marrow render during cooking, and the heavy marbling makes it the richest cut after Japanese A5. Wagyu rule: serve rare to med-rare — nudge, don't argue.","Manager cut"],
  ["Denver Cut","$58","Running in place of the Dry Aged New York Strip, at the same price. A chuck cut — prime, fattier and heartier through the belly, with less marbling than the strip. Serve it rare, medium-rare or medium; past that it turns gamey.",""],
  ["48 oz USDA Choice Porterhouse","$180 when it runs","NOT wagyu — USDA Choice. 48 oz total: roughly a 22 oz NY strip, a 12 oz filet, and about a 10 oz bone — it varies a little with the cut. A manager slices it tableside off the board. The pitch: two people split it for a high-class manager-cut steak experience at a serious value — and there's no split-plate charge.","Manager cut"],
  ["MS10 Diamonte Ribeye","$167","Off the printed menu. Ask a manager for the ounces, the grade and the plate before you pitch it.","Off menu"],
  ["Spinalis / Ribeye Cap","$14/oz","Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. A manager cuts it tableside.","Manager cut"],
  ["Spinalis Sunday","$10/oz every Sunday","The same ribeye cap, four dollars an ounce cheaper, one day a week. Minimum 6 oz. It is on the restaurant's own weekly-features page — the easiest upsell we have on a Sunday.","weekly feature"],
  ["45-Day 22 oz Dry-Aged Bone-In Ribeye","$110","Menu item of the week. Forty-five days of cold, moving air pulls the moisture out and concentrates the beef, while the meat's own enzymes break proteins down into amino acids and soften the connective tissue. That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy, with the bone adding even more depth.",""],
- ["Tomahawk Tuesday","$150 dinner for two","Every Tuesday: the 32 oz Australian Wagyu tomahawk for two with two soups or salads, one side to share, and our signature Brown Butter Cake — $150. Any other night the same 32 oz tomahawk is $150 on its own, with no sides or cake. Mo's is seed-oil free — cooked with 100% beef tallow and grass-fed butter.","weekly feature"],
+ ["Tomahawk Tuesday","$150 dinner for two","Every Tuesday: the 32 oz Mo's Tomahawk for two with two soups or salads, one side to share, and our signature Brown Butter Cake — $150. Any other night the same 32 oz tomahawk is $150 on its own, with no sides or cake. Mo's is seed-oil free — cooked with 100% beef tallow and grass-fed butter.","weekly feature"],
  ["Ladies Night — every Thursday","$10 martinis + \u00bd-off apps","Ladies get $10 martinis and half-price appetizers in the lounge, every Thursday night.","weekly feature"],
  ["DEVOUR Indy — 3-course prix-fixe","Aug 24 – Sep 6 · from $45/pp","Menu picture, the deal in plain terms, and the upsell blueprint are in the Devour section at the top of this tab — and you can open the picture from Events too. Per-person price is the entrée — steer to Spinalis $65 / Filet $55, and always add an enhancement.","Limited time"],
 ];

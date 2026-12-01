@@ -17,7 +17,7 @@ def js(part, names):
 
 food = js("4-data-food.js", ["MENU","ALLERGENS","LEADS","RECIPES","SPECIALS_ON",
                              "SPECIALS_ROTATION","SPECIALS_PAST","SOTD","SOUPS_STANDING",
-                             "OFFMENU","PROTOCOL","DRESSINGS","TEMPS","ALLERGEN_LIST"])
+                             "OFFMENU","PROTOCOL","DRESSINGS","TEMPS","ALLERGEN_LIST","ENHANCE"])
 wine = js("2-data-wine.js", ["WINES","WINE_MOVE","PAIRINGS","WINE_TYPES"])
 drink = js("3-data-drinks.js", ["COCKTAILS","BEER"])
 photos = json.loads((ROOT/"build/5d-data-photos.js").read_text(encoding="utf-8")
@@ -44,9 +44,10 @@ for sec, items in MENU.items():
 # 3. every photo and lead must point at a real dish
 special_names = {s[0] for s in food["SPECIALS_ON"]} | {s[0] for s in food["SPECIALS_ROTATION"]} \
                 | {s[0] for s in food["SPECIALS_PAST"]}
+enhance_names = {e[0] for e in food["ENHANCE"]}   # the Enhancements table shows thumbs too
 for k in photos:
-    if k not in names and k not in special_names:
-        problems.append(f"PHOTOS key '{k}' matches no menu item or special")
+    if k not in names and k not in special_names and k not in enhance_names:
+        problems.append(f"PHOTOS key '{k}' matches no menu item, special or enhancement")
 for k in food["LEADS"]:
     if k not in names and k not in special_names:
         problems.append(f"LEADS key '{k}' matches no menu item or special")
@@ -168,7 +169,7 @@ _AGREE = [
     # food.js is exempt on both: it is the file that carries the history -- the retired
     # "Australian Wagyu Tuesday" $180 package, and the old "Australian Wagyu Porterhouse at $180"
     # name. Those are deliberate archive entries, not stale copies.
-    ("Australian Wagyu price", r"Australian Wagyu(?! Filet).{0,160}?\$(1\d\d)", "150",   # 10/29 Evan: tomahawk $150
+    ("Mo's Tomahawk price", r"Mo's Tomahawk(?! Filet).{0,160}?\$(1\d\d)", "150",   # 10/29 Evan: tomahawk $150
      {"4-data-food.js"}),
 ]
 for label, rx, want, skip in _AGREE:

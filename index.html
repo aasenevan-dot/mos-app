@@ -194,6 +194,7 @@ html.dark .azbar{background:rgba(28,20,18,.86);border-color:var(--line2)}
 #p-study .iqmode.m4{background:linear-gradient(135deg,#FF6A3D,#C2185B);color:#fff}
 #p-study .iqmode.m5{background:linear-gradient(135deg,var(--iq-pink),#FF8A3D)}
 #p-study .iqmode.m6{background:linear-gradient(135deg,var(--iq-cyan),var(--iq-violet));color:#fff}
+#p-study .iqmode.m7{background:linear-gradient(135deg,#59201C,#8a3a2c);color:#F7EFE4;grid-column:1/-1}
 #p-study .iqlabel{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--iq-dim);margin:4px 2px 6px}
 #p-study .filters button{background:var(--iq-card);border-color:var(--iq-line);color:var(--iq-dim)}
 #p-study .filters button.on{background:linear-gradient(135deg,var(--iq-violet),var(--iq-pink));border-color:transparent;color:#fff}
@@ -851,7 +852,7 @@ body{overflow-wrap:break-word}
   .flip .back{display:block}
   details.acc{display:block}
   details.acc>.accbody{display:block}
-  .panel.on::after{content:"Mo's — updated 11/30/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
+  .panel.on::after{content:"Mo's — updated 12/1/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
 }
 .qprog{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:2px 0 12px}
 .qprog i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s ease}
@@ -3005,7 +3006,7 @@ const MC = [
  {"q": "Which item does NOT belong on the seasonal oyster setup?", "o": ["Tongs", "Zesta crackers", "Tabasco", "Hot water kettle"], "t": "service", "why": "Oysters get oyster fork, Tabasco, Zesta crackers, cocktail forks and hot water for the dry-ice smoke — NO tongs.", "use": 5, "kind": "spec"},
  {"q": "Which side goes out with tongs instead of a serving spoon?", "o": ["Grilled Asparagus", "Creamed Corn", "Brussels Sprouts", "Truffle Cauliflower"], "t": "service", "why": "Tongs ride with asparagus (hollandaise on the side) and truffle fries. Nearly every other side is a serving spoon.", "use": 5, "kind": "spec"},
  {"q": "When do the B&B plates go down?", "o": ["After the front server greets", "With the waters, before the greet", "With the soup or salad drop", "After the apps are cleared"], "t": "service", "why": "B&Bs go down after the front greets — it is the back server's first touch on the table.", "use": 5, "kind": "service"},
- {"q": "Which course is served from the guest's RIGHT?", "o": ["Soup", "Salad", "Entree", "Appetizer"], "t": "service", "why": "Serve from the left, clear from the right — soup and hot beverages are the exception and go in from the right.", "use": 5, "kind": "service"},
+ {"q": "Which course is served from the guest's RIGHT?", "o": ["Soup", "Salad", "Entree", "Appetizer"], "t": "service", "why": "Serve food from the left, clear from the right. Soup and every beverage, hot or cold, go in from the right.", "use": 5, "kind": "service"},
  {"q": "Desserts are ordered. How do you mark the table?", "o": ["B&B plates and dessert spoons", "Steak knives and cocktail forks", "Soup spoons and ramekins", "Chopsticks and B&B plates"], "t": "service", "why": "Mark with B&Bs and dessert spoons the moment desserts are ordered — teaspoon on the right, B&Bs if the table is sharing.", "use": 5, "kind": "service"},
  {"q": "Clearing salads — what is the one-trip move?", "o": ["Everything on the tray, knives and correct silverware down, crumb", "Clear, then come back with the pepper mill", "Clear the salads, leave knives until entrees land", "Stack the plates tableside, then crumb"], "t": "service", "why": "Clear and mark in one trip: everything onto the tray, correct silverware down, crumb again. Never stack plates at the table.", "use": 5, "kind": "service"},
  {"q": "Captain's Pad: what fills the header before you take a word of the order?", "o": ["Table number top-left, guest count top-right", "Guest count top-left, table number top-right", "Your name top-left, seat count top-right", "Table number top-left, seat 1's drink top-right"], "t": "service", "why": "Header first, every ticket. Anyone who picks up that pad knows the table and the count before reading a seat.", "use": 5, "kind": "build"},
@@ -3017,7 +3018,7 @@ const MC = [
  {"q": "A guest orders a filet well done. Which mark should ride next to the WD on the pad?", "o": ["bf", "FB", "OS", "NC"], "t": "service", "why": "Offer to butterfly every well-done filet — it cooks faster and comes out juicier. The guest hears you protecting their dinner.", "use": 5, "kind": "build"},
  {"q": "Seat 4 tells you they have a nut allergy. What happens on the pad and beyond it?", "o": ["Write it on seat 4's row, ring it in, tell back server, expo, chef, and a manager", "Circle seat 4 and tell the chef when the entrees fire", "Write it in the SIDES lines so the whole table's order carries it", "Write it on seat 4's row and hand the white copy to your back server"], "t": "service", "why": "Never let an allergy live only on the pad. It gets rung in and said out loud to four people, every time.", "use": 5, "kind": "allergen"},
  {"q": "A guest at another team's table has an empty plate and no fork. Isaac's rule?", "o": ["Handle it — every guest is everybody's guest, that beats sections", "Flag their front server and keep moving", "Tell the busser for that section and keep moving", "Note it for your back server and finish your own table first"], "t": "service", "why": "Hospitality is a lifestyle you do not turn off. Empty plates, missing silverware, running food — ours, no matter whose section.", "use": 5, "kind": "service"},
- {"q": "Which pair is the house standard for direction of service?", "o": ["Serve from the left, clear from the right", "Serve from the right, clear from the left", "Serve and clear from the right", "Serve and clear from the left"], "t": "service", "why": "Left in, right out — with soups and hot beverages as the exception, served from the right.", "use": 5, "kind": "service"},
+ {"q": "Which pair is the house standard for direction of service?", "o": ["Serve from the left, clear from the right", "Serve from the right, clear from the left", "Serve and clear from the right", "Serve and clear from the left"], "t": "service", "why": "Food goes in from the left and clears from the right. Soups and every beverage, hot or cold, go in from the right.", "use": 5, "kind": "service"},
  {"q": "Two women at the table ordered salads; the man ordered French onion. Who gets served first?", "o": ["The man — hot soups go first regardless of gender", "The women — ladies first, always", "Seat 1, whoever that is", "Nobody first — all three land together"], "t": "service", "why": "Hot soup is the one thing that outranks ladies-first. It cools and skins while a salad waits.", "use": 5, "kind": "service"},
  {"q": "A guest says \"thank you\" at the table. Which reply is the Mo's way?", "o": ["\"My pleasure\"", "\"No problem\"", "\"Great question\"", "\"Pardon my reach\""], "t": "service", "why": "Never \"no problem.\" \"My pleasure\" or \"absolutely\" — the words are the uniform of the sentence.", "use": 5, "kind": "spiel"},
  {"q": "After introducing you and your back server, what do you ASK at the greet?", "o": ["First time, celebration, allergies, wine list", "Oysters, cut specials, 86'd items, soup", "Sides and enhancements: Oscar, Steak 47, lobster tail", "Dessert, after-dinner drinks, port, espresso martinis"], "t": "service", "why": "Those four questions set up the whole table — the specials and soup get TOLD in the menu wrap, not asked.", "use": 5, "kind": "spiel"},
@@ -3109,7 +3110,7 @@ const MC = [
  {"q": "Walking behind someone with a full tray, you say…", "o": ["\"Behind you\" — every single time", "\"Pardon my reach\" — every time", "\"Hot\" — whether or not it's hot", "\"Excuse me\" — only in the kitchen"], "t": "house", "why": "Communicate every time you're moving with full trays or glassware — 'pardon my reach' is for the guest's space, not the aisle.", "use": 4, "kind": "service"},
  {"q": "You are carrying a full tray of drinks and a guest is walking toward you in the aisle. What do you do?", "o": ["Stop and let the guest pass", "Say \"Behind you\" and keep moving", "Turn sideways and squeeze past", "Hold the tray up high and keep walking"], "t": "service", "why": "Guest right of way. Yield every aisle, tray or no tray. If a guest has to move out of your way, you failed.", "use": 4, "kind": "service"},
  {"q": "Why do you ALWAYS carry a tray when you go out to a table?", "o": ["There is almost always something extra to grab on the way back", "It is only required for drinks", "So the front can load the next course on it", "It is only required on tables of 6 or more"], "t": "service", "why": "Always carry a tray out. There is almost always something extra to grab, and clearing on the way back saves a trip.", "use": 4, "kind": "service"},
- {"q": "Under the house direction rule, which of these goes in from the guest's RIGHT?", "o": ["A hot coffee", "A salad", "An appetizer", "An entree"], "t": "service", "why": "Serve from the left, clear from the right. Soups and hot beverages are the exception and go in from the right.", "use": 4, "kind": "service"},
+ {"q": "Under the house direction rule, which of these goes in from the guest's RIGHT?", "o": ["A hot coffee", "A salad", "An appetizer", "An entree"], "t": "service", "why": "Serve food from the left, clear from the right. Soups and every beverage, hot or cold, go in from the right.", "use": 4, "kind": "service"},
  {"q": "A guest wants a cocktail-style reception for about 110 people. Which rooms could handle it?", "o": ["The Smockton or the Curry", "The Lounge or the Vault", "The Curry only", "The Smockton only"], "t": "house", "why": "Both big rooms do 125 cocktail-style — Smockton 70 seated/125, Curry 72 seated/125. The Lounge is 25 seated, the Vault 15.", "use": 3, "kind": "spec"},
  {"q": "A regular asks about a private dinner for 12. Which room is the smallest fit, and how many does it seat?", "o": ["The Vault — 15 seated", "The Lounge — 25 seated", "The Curry — 72 seated", "The Smockton — 70 seated"], "t": "house", "why": "The Vault is the smallest fully private room at 15. Point them to Lillian to book it.", "use": 3, "kind": "spec"},
  {"q": "Wait staff uniform: which piece do YOU buy rather than the house providing it?", "o": ["Black non-slip shoes", "The white oxford", "The black vest", "The black tie"], "t": "house", "why": "The house provides the oxford, vest and tie; you bring black pants, socks and black non-slip shoes — no tennis shoes. Checked before every shift with your crumber.", "use": 3, "kind": "spec"},
@@ -3129,7 +3130,27 @@ const MC = [
  {"q": "Wednesday night, a guest orders the 32 oz Australian Wagyu tomahawk. What do they get for $150?", "o": ["The tomahawk on its own — no sides or Brown Butter Cake", "The tomahawk plus two soups or salads", "The tomahawk, a side to share, and dessert", "The tomahawk plus two glasses of wine"], "t": "ribeye", "why": "The soups or salads, shared side, and Brown Butter Cake only come with it on Tomahawk Tuesday.", "use": 5, "kind": "spec"},
  {"q": "What do we cook in at Mo's?", "o": ["100% beef tallow and grass-fed butter — seed-oil free", "Canola oil and butter", "Olive oil and margarine", "Vegetable oil blend"], "t": "food", "why": "Mo's is seed-oil free — a real selling point for health-minded guests.", "use": 4, "kind": "spiel"},
  {"q": "Spinalis Sunday price?", "o": ["$10 per ounce", "$14 per ounce", "$12 per ounce", "$8 per ounce"], "t": "ribeye", "why": "The ribeye cap is $14/oz any other night — Sunday saves the guest $4 an ounce. Minimum 6 oz.", "use": 5, "kind": "price"},
- {"q": "Ladies Night Thursdays in the lounge means…", "o": ["$10 martinis and wine, plus appetizer specials", "$5 martinis and free appetizers", "Half-price bottles of wine", "$10 cocktails, no food specials"], "t": "house", "why": "Every Thursday in the lounge — Ghouls Night (10/29) was the spooky version.", "use": 4, "kind": "spec"}
+ {"q": "Ladies Night Thursdays in the lounge means…", "o": ["$10 martinis and wine, plus appetizer specials", "$5 martinis and free appetizers", "Half-price bottles of wine", "$10 cocktails, no food specials"], "t": "house", "why": "Every Thursday in the lounge — Ghouls Night (10/29) was the spooky version.", "use": 4, "kind": "spec"},
+{"q": "A new table has just been sat. When does the front server greet?", "o": ["Once the busser has dropped water, or after you drop the waters yourself", "Only after the back server lays the B&B plates", "The moment the host walks away, with water to follow later", "After the guests have spent a few minutes with the menu"], "t": "front", "why": "Water first, then the greet. If the waters are not down, you drop them and greet in the same visit. No table ever sits waiting on water or on its server. That is Proactive vs Reactive.", "use": 5, "kind": "service"},
+{"q": "Where does every cold beverage land at the table?", "o": ["On the guest's right, just above the knife", "On the guest's left, just above the forks", "Wherever there is open space on the table", "Centered above the plate"], "t": "front", "why": "Most guests reach with their right hand, so the glass is waiting exactly where the hand goes. This placement is not negotiable at Mo's. Every Table, Every Time.", "use": 5, "kind": "service"},
+{"q": "You reach the table with a loaded beverage tray. How do you serve?", "o": ["Tray steady on your left hand, every glass set with your right", "Rest the tray on the guest table and hand the drinks out", "Pass the drinks to one guest to hand around the table", "Tray on your right hand, every glass set with your left"], "t": "front", "why": "Carry the tray however you are steadiest through the floor. At the table it rides on your left so your right hand sets each glass, by seat, to the right of the knife.", "use": 5, "kind": "service"},
+{"q": "What decides whether a full beverage tray makes it across a busy floor?", "o": ["How you loaded and balanced it before leaving the service bar", "How quickly you walk", "Carrying it with both hands at your waist", "Never carrying more than two drinks"], "t": "front", "why": "Set yourself up before you move. Tallest and heaviest glasses over your palm, the load balanced, then walk at an even pace with your eyes up. Twice As Long To Do It Wrong.", "use": 4, "kind": "service"},
+{"q": "What sets the strongest front servers in this building apart?", "o": ["Their guests never wait on a beverage, at the bar or at the table", "They recite every feature at every table", "They carry the most tables at once", "They spend the longest time at the table on the greet"], "t": "front", "why": "Beverage service is one of the first things a guest judges us on. The best fronts run drinks the moment they are up, and they run their teammates' drinks too. Every guest is everybody's guest.", "use": 5, "kind": "service"},
+{"q": "You pass the service bar and a teammate's cocktails are up and waiting. What do you do?", "o": ["Check the ticket and seats, and run them to the table", "Leave them, they belong to another section", "Ask the bartender to hold them until your teammate returns", "Go find your teammate and tell them the drinks are up"], "t": "front", "why": "Every guest is everybody's guest. A cocktail sitting at the bar loses its chill and the guest's patience. Pick it up, confirm the seats, and run it.", "use": 5, "kind": "service"},
+{"q": "What is the most common misstep a new front server makes?", "o": ["Letting beverages sit at the service bar instead of running them", "Ringing the entrees in too early", "Forgetting to mention the soup of the day", "Greeting before the back server arrives"], "t": "front", "why": "A drink should never wait at the bar for minutes. Run your own beverages the moment they are up. Prompt beverage service sets the pace for the entire dinner.", "use": 5, "kind": "service"},
+{"q": "A new front walks every table through the entire menu, item by item. What is the Mo's standard?", "o": ["A focused, polished presentation built on one or two highlights", "Cover every item so the guest has the full picture", "Skip the features and let the guest read the menu", "Hand over the menus and the wine list and step away"], "t": "front", "why": "Detail is what sets Mo's apart, and the detail lives in what you choose to say. Read the table, lead with one or two highlights, and let your knowledge show in the answers to their questions. Applied Knowledge Is Power.", "use": 5, "kind": "spiel"},
+{"q": "Which items earn a place in your table presentation?", "o": ["Off menu features the guest is not already reading, like the 48 oz Porterhouse", "Every steak on the printed menu, top to bottom", "The sides, since guests tend to skip them", "The lowest priced items, so nobody feels pressured"], "t": "front", "why": "The guest can read the printed menu. Your voice is for what they cannot see, the off menu cuts and tonight's features. Lead with the Porterhouse, add a second feature when the table has time, then let them settle in.", "use": 5, "kind": "spiel"},
+{"q": "A couple tells you they have dined with us several times. How do you adjust?", "o": ["Welcome them back, keep it brief, and highlight what is new tonight", "Give them the full first visit presentation anyway", "Skip the greet and take their order immediately", "Ask a manager to come over before you take their drinks"], "t": "front", "why": "Returning guests already know how we work, so honor that and move with them. Welcome them back by name when you can and point them to what is new. Building Relationships turns a regular into a friend.", "use": 4, "kind": "service"},
+{"q": "A table is taking a while to decide. What is the polished move?", "o": ["Touch on one or two points, give them a moment, and keep your section moving", "Stay at the table until they are ready to order", "Walk them through the full menu a second time", "Leave and wait for them to flag you down"], "t": "front", "why": "Stay aware of your pace. Answer what they need, give them a moment, and return when they are ready. Hovering slows your whole section, and disappearing leaves the guest waiting. Locked On.", "use": 4, "kind": "service"},
+{"q": "How often are appetizers offered?", "o": ["At nearly every table, with two or three confident recommendations", "Only when the guest asks about them", "Only on tables of four or more", "Only on slow nights"], "t": "front", "why": "Appetizers elevate the evening, set the pace of the meal and build the check. Recommend two or three by name with confidence. Pennies, Nickels & Dimes.", "use": 5, "kind": "service"},
+{"q": "A manager needs a table turned in about an hour. How do you handle appetizers?", "o": ["Give them a lighter mention and let the guest decide, never talking them out of one", "Leave appetizers out of the conversation entirely", "Tell the guest there is not enough time for appetizers", "Push appetizers harder to raise the check"], "t": "front", "why": "Turn time matters on a full book, and so does every dish on our menu. A lighter mention keeps the table on pace without discrediting anything. If the guest wants the appetizer, ring it in and course the meal to fit the time.", "use": 5, "kind": "service"},
+{"q": "When does an appetizer get only a lighter mention?", "o": ["When management needs the table turned in about an hour", "Late in the shift when you are tired", "Whenever the kitchen is busy", "On every two top"], "t": "front", "why": "Offering appetizers is the standard. The lighter mention is a manager's call for turn time, and it never means skipping the offer or talking the dish down.", "use": 4, "kind": "service"},
+{"q": "A first time guest had a wonderful evening and you want to send out a complimentary dessert. Which is the right choice?", "o": ["A lower cost dessert, like an extra Brown Butter Cake", "The Colossal Carrot Cake", "Any dessert the guest chooses", "A round of after dinner cocktails"], "t": "front", "why": "A thoughtful dessert makes a first visit memorable while respecting the kitchen's cost. The Brown Butter Cake is the gesture. Celebrations still get the Celebration Sundae or a Mo's Cookie.", "use": 4, "kind": "money"},
+{"q": "Why is the Colossal Carrot Cake not a routine comp?", "o": ["It is a premium item with a high cost to the kitchen", "It contains pineapple", "It takes too long to plate", "It is only sold as a whole cake"], "t": "front", "why": "Treat every complimentary item the way the owner would. Choose the lower cost option, and leave premium items to a manager's call. Pennies, Nickels & Dimes.", "use": 4, "kind": "money"},
+{"q": "A guest's evening calls for more than a complimentary dessert. Who makes that call?", "o": ["A manager", "You, as the front server", "The back server", "The bartender"], "t": "front", "why": "A modest dessert is yours to offer. Anything beyond that runs through a manager, who handles most comps. Bring them in before the check, while there is still time to make the evening right.", "use": 5, "kind": "money"},
+{"q": "A manager corrects you in the middle of a busy shift. What is the right response?", "o": ["Make the correction, move on, and save the full conversation for after the shift", "Stop and talk it through right there on the floor", "Wait until the end of the night to make the fix", "Ask a teammate whether the manager is right"], "t": "front", "why": "Be Hard On The Standard, Not The Person. Corrections happen in the moment and service keeps moving. Never dwell on a miss mid shift. The full coaching comes after close, and it is always constructive.", "use": 4, "kind": "service"},
+{"q": "When does the full coaching conversation on your shift happen?", "o": ["At the end of the shift", "At the table, in front of the guest", "At pre-shift the next day", "Only at your formal review"], "t": "front", "why": "During service you get the quick correction and keep moving. The bigger conversation waits until the shift is done, when it can be constructive and complete.", "use": 3, "kind": "service"},
+{"q": "What does a polished front server deliver at every table?", "o": ["Attention to detail at a confident, efficient pace", "Every detail on the menu, however long it takes", "Speed above everything else", "A brief visit so the back server can take over"], "t": "front", "why": "Detail is what sets Mo's apart, and timing is part of the guest experience too. The best fronts put their detail into the moments that matter and keep the evening moving. Good vs Great.", "use": 5, "kind": "service"}
 ];
 /* a question that still names a drink that came off the menu never reaches the floor */
 for(let i=MC.length-1;i>=0;i--){const t=JSON.stringify(MC[i]);if(RETIRED_COCKTAILS.some(n=>t.includes(n)))MC.splice(i,1);}
@@ -3352,11 +3373,15 @@ back:[
 "Talk with your front at the start of every shift: who handles what, and get on the same page about seat numbers. You keep everyone moving so the front can drive check averages — that is how everyone makes more."],
 front:[
 "You are the team leader. The back, kitchen, and bar rely on you to not make mistakes, not overwhelm them, and deliver a superior experience.",
+"Greet once the busser has dropped water. If the waters are not down, drop them yourself and greet in the same visit.",
 "Greet: your name + your back's name. First time? Celebrating? Wine list? Point out cocktails, beer, wine, whiskey. Then cater the experience.",
+"Beverages never wait. Run your drinks the moment they are up, and run a teammate's when you pass them. A drink left sitting at the service bar is the most common miss a new front makes.",
 "Bottle ordered → tell a manager, set glasses. $250+ gets the big Bordeaux glasses.",
 "Upsell on drinks: 'Woodford on the rocks is great — have you tried the Double Oaked?'",
 "Apps buy you time and lower your mental load. Recommend 2-3 confidently.",
+"Offer appetizers at nearly every table. Only when a manager needs the table turned in about an hour do they get a lighter mention, and you never talk a guest out of one.",
 "Offer to take the full order and course it out — guests may assume everything comes at once. Features go over before the full order.",
+"Keep the table presentation focused and polished. Lead with one or two features the guest is not already reading, like the 48 oz Porterhouse, then move with the table. Returning guests know the flow, so welcome them back and highlight what is new.",
 "Checkback every course. Problems caught at checkback mean fewer comps and happier exits.",
 "Write the dinner ticket NEATLY and hand the white copy to your back.",
 "Salad course cleared = the moment to ask about a bottle or another round.",
@@ -3365,7 +3390,9 @@ front:[
 "Back gets the dessert order if possible; otherwise you do. Ask about after-dinner drinks.",
 "Busy nights: check printed and in the presenter, dropped with desserts — 'This is going down here for your convenience; anything else at all, we will update it.'",
 "Desserts are the last impression. If the night went sideways anywhere, fix it BEFORE the check.",
-"Build relationships: names, upcoming events, a business card when warranted. Regulars are the business."],
+"Complimentary desserts favor lower cost items. An extra Brown Butter Cake for a first visit is a fine gesture. The Colossal Carrot Cake is a premium item and not a routine comp. Anything beyond a modest dessert goes through a manager.",
+"Build relationships: names, upcoming events, a business card when warranted. Regulars are the business.",
+"Corrections happen in the moment, then service moves on. Never dwell on a miss mid shift. The full coaching conversation comes after the shift."],
 expo:{
 open:["Check the book for covers","Make bread for the day (3-5 trays minimum, baking so it is ready by 4:30)","Polish metal ramekins and expo silver from last night","Chop parsley if needed","Stock + label to-go butter and sour cream in the expo fridge","Stock all entree garnishes","Check to-go boxes and deli containers","Melt drawn butter into containers","Stock take-out boxes under the cold line","Get the night's team list from the MOD"],
 mid:["Keep the expo line clear of trash, old food, dirty silverware","Clear trash, loose tickets, and debris off the floor","Keep clean expo silverware stocked and organized","Collect extra legs and trays from the cocktail area"],
@@ -3469,7 +3496,10 @@ barsteps:[
 drinkservice:{
 mos:[
 "Always carry a tray to the table. There is almost always something extra to grab on the way back.",
-"Serve from the left, clear from the right. Soups and hot beverages are the exception and go in from the right.",
+"Serve food from the left, clear from the right. Soups and every beverage, hot or cold, go in from the right.",
+"Cold beverages land on the guest's right, just above the knife. Most guests reach with their right hand, and this placement is not negotiable.",
+"Balance the tray before you leave the service bar. Carry it however you are steadiest, then hold it on your left at the table so your right hand sets every glass.",
+"Beverages never wait. Run drinks the moment they are up, yours or a teammate's.",
 "Ladies first under normal service. The circled seats on the Captain's Pad are the women, so whoever runs the drinks knows who goes first.",
 "Clear and mark in one trip. Everything goes onto the tray, then the right silverware for the next course goes down.",
 "Guest right of way. Yield every aisle, tray or no tray. If a guest has to move out of your way, you failed.",
@@ -3488,8 +3518,7 @@ general:[
  "Cocktail napkin first, then the drink on top of it.",
  "The drink lands just above the knife, to the right of the plate.",
  "Hold every glass by the stem or the base. Your fingers never touch the rim.",
- "Set by seat number and name the drink quietly as it lands, so nobody has to ask whose is whose.",
- "Most fine dining rooms set every drink from the guest's right. Our sheets only name hot beverages for the right, so ask a manager which side cold drinks go in from here."]],
+ "Set by seat number and name the drink quietly as it lands, so nobody has to ask whose is whose."]],
 ["Clearing glasses",[
  "Clear from the right, by the stem or the base. Never put fingers inside a glass.",
  "Ask before you pull a glass that still has anything in it.",
@@ -8049,7 +8078,143 @@ Object.assign(ES,{"Tonight only — five courses, five pours":"Solo esta noche �
 "◊ on filets, ribeyes, the big cuts and temps":"◊ sobre filetes, ribeyes, los cortes grandes y términos",
 "◊ on what is really in it and how you ring it in":"◊ sobre lo que realmente lleva y cómo lo marcas",
 "◊ seconds, every topic — streaks multiply your XP":"◊ segundos, todos los temas — las rachas multiplican tus XP",
-"The House (◊)":"La Casa (◊)"});
+"The House (◊)":"La Casa (◊)",
+"Front server":"FRONT server",
+"Front server (◊)":"FRONT server (◊)",
+"Manager's Call":"La Decisión del Gerente",
+"◊ on front server standards: the greet, beverages, presentation, pacing and comps":"◊ sobre los estándares del FRONT server: saludo, bebidas, presentación, ritmo y comps",
+"A new table has just been sat. When does the front server greet?":"Acaban de sentar una mesa nueva. ¿Cuándo saluda el FRONT server?",
+"Water first, then the greet. If the waters are not down, you drop them and greet in the same visit. No table ever sits waiting on water or on its server. That is Proactive vs Reactive.":"Primero el agua, luego el saludo. Si el agua no está, la pones tú y saludas en la misma visita. Ninguna mesa se queda esperando el agua ni a su mesero. Eso es Proactive vs Reactive.",
+"Once the busser has dropped water, or after you drop the waters yourself":"Cuando el busser ya puso el agua, o después de que tú mismo pongas el agua",
+"Only after the back server lays the B&B plates":"Solo después de que el back server ponga los platos B&B",
+"The moment the host walks away, with water to follow later":"En cuanto se va el host, y el agua llega después",
+"After the guests have spent a few minutes with the menu":"Después de que los clientes pasen unos minutos con el menú",
+"Where does every cold beverage land at the table?":"¿Dónde va cada bebida fría en la mesa?",
+"Most guests reach with their right hand, so the glass is waiting exactly where the hand goes. This placement is not negotiable at Mo's. Every Table, Every Time.":"La mayoría de los clientes toman el vaso con la mano derecha, así que la bebida espera justo donde va la mano. En Mo's esta colocación no se negocia. Every Table, Every Time.",
+"On the guest's right, just above the knife":"A la derecha del cliente, justo arriba del cuchillo",
+"On the guest's left, just above the forks":"A la izquierda del cliente, justo arriba de los tenedores",
+"Wherever there is open space on the table":"Donde haya espacio libre en la mesa",
+"Centered above the plate":"Centrada arriba del plato",
+"You reach the table with a loaded beverage tray. How do you serve?":"Llegas a la mesa con una charola llena de bebidas. ¿Cómo sirves?",
+"Carry the tray however you are steadiest through the floor. At the table it rides on your left so your right hand sets each glass, by seat, to the right of the knife.":"Lleva la charola como vayas más firme por el piso. En la mesa va en tu mano izquierda para que tu mano derecha ponga cada vaso, por asiento, a la derecha del cuchillo.",
+"Tray steady on your left hand, every glass set with your right":"La charola firme en tu mano izquierda, cada vaso lo pones con la derecha",
+"Rest the tray on the guest table and hand the drinks out":"Apoyas la charola en la mesa del cliente y repartes las bebidas",
+"Pass the drinks to one guest to hand around the table":"Le pasas las bebidas a un cliente para que las reparta",
+"Tray on your right hand, every glass set with your left":"La charola en tu mano derecha, cada vaso lo pones con la izquierda",
+"What decides whether a full beverage tray makes it across a busy floor?":"¿Qué decide si una charola llena de bebidas cruza un piso lleno sin problema?",
+"Set yourself up before you move. Tallest and heaviest glasses over your palm, the load balanced, then walk at an even pace with your eyes up. Twice As Long To Do It Wrong.":"Prepárate antes de moverte. Los vasos más altos y pesados sobre tu palma, la carga balanceada, y luego camina a paso parejo con la vista al frente. Twice As Long To Do It Wrong.",
+"How you loaded and balanced it before leaving the service bar":"Cómo la cargaste y la balanceaste antes de salir de la barra de servicio",
+"How quickly you walk":"Qué tan rápido caminas",
+"Carrying it with both hands at your waist":"Llevarla con las dos manos a la altura de la cintura",
+"Never carrying more than two drinks":"Nunca llevar más de dos bebidas",
+"What sets the strongest front servers in this building apart?":"¿Qué distingue a los mejores FRONT servers de este restaurante?",
+"Beverage service is one of the first things a guest judges us on. The best fronts run drinks the moment they are up, and they run their teammates' drinks too. Every guest is everybody's guest.":"El servicio de bebidas es de lo primero en lo que el cliente nos juzga. Los mejores fronts llevan las bebidas en cuanto salen, y también llevan las de sus compañeros. Cada cliente es cliente de todos.",
+"Their guests never wait on a beverage, at the bar or at the table":"Sus clientes nunca esperan una bebida, ni en la barra ni en la mesa",
+"They recite every feature at every table":"Recitan todos los especiales en cada mesa",
+"They carry the most tables at once":"Llevan más mesas al mismo tiempo",
+"They spend the longest time at the table on the greet":"Son los que más tiempo pasan en la mesa al saludar",
+"You pass the service bar and a teammate's cocktails are up and waiting. What do you do?":"Pasas por la barra de servicio y los cocteles de un compañero ya están listos y esperando. ¿Qué haces?",
+"Every guest is everybody's guest. A cocktail sitting at the bar loses its chill and the guest's patience. Pick it up, confirm the seats, and run it.":"Cada cliente es cliente de todos. Un coctel que se queda en la barra pierde lo frío y la paciencia del cliente. Tómalo, confirma los asientos y llévalo.",
+"Check the ticket and seats, and run them to the table":"Revisas el ticket y los asientos, y los llevas a la mesa",
+"Leave them, they belong to another section":"Los dejas, son de otra sección",
+"Ask the bartender to hold them until your teammate returns":"Le pides al bartender que los guarde hasta que regrese tu compañero",
+"Go find your teammate and tell them the drinks are up":"Vas a buscar a tu compañero para decirle que ya salieron",
+"What is the most common misstep a new front server makes?":"¿Cuál es el error más común de un FRONT server nuevo?",
+"A drink should never wait at the bar for minutes. Run your own beverages the moment they are up. Prompt beverage service sets the pace for the entire dinner.":"Una bebida nunca debe esperar minutos en la barra. Lleva tus bebidas en cuanto salgan. Un servicio de bebidas rápido marca el ritmo de toda la cena.",
+"Letting beverages sit at the service bar instead of running them":"Dejar las bebidas en la barra de servicio en vez de llevarlas",
+"Ringing the entrees in too early":"Marcar los entrees demasiado pronto",
+"Forgetting to mention the soup of the day":"Olvidar mencionar la sopa del día",
+"Greeting before the back server arrives":"Saludar antes de que llegue el back server",
+"A new front walks every table through the entire menu, item by item. What is the Mo's standard?":"Un front nuevo le explica a cada mesa todo el menú, platillo por platillo. ¿Cuál es el estándar de Mo's?",
+"Detail is what sets Mo's apart, and the detail lives in what you choose to say. Read the table, lead with one or two highlights, and let your knowledge show in the answers to their questions. Applied Knowledge Is Power.":"El detalle es lo que distingue a Mo's, y el detalle está en lo que eliges decir. Lee la mesa, empieza con uno o dos platillos destacados y deja que tu conocimiento se note en las respuestas a sus preguntas. Applied Knowledge Is Power.",
+"A focused, polished presentation built on one or two highlights":"Una presentación enfocada y pulida, con uno o dos platillos destacados",
+"Cover every item so the guest has the full picture":"Cubrir cada platillo para que el cliente tenga el panorama completo",
+"Skip the features and let the guest read the menu":"Saltarse los especiales y dejar que el cliente lea el menú",
+"Hand over the menus and the wine list and step away":"Entregar los menús y la carta de vinos y retirarse",
+"Which items earn a place in your table presentation?":"¿Qué platillos merecen un lugar en tu presentación en la mesa?",
+"The guest can read the printed menu. Your voice is for what they cannot see, the off menu cuts and tonight's features. Lead with the Porterhouse, add a second feature when the table has time, then let them settle in.":"El cliente puede leer el menú impreso. Tu voz es para lo que no puede ver, los cortes fuera del menú y los especiales de la noche. Empieza con el Porterhouse, agrega otro especial si la mesa tiene tiempo, y deja que se acomoden.",
+"Off menu features the guest is not already reading, like the 48 oz Porterhouse":"Los especiales fuera del menú que el cliente no está leyendo, como el Porterhouse de 48 oz",
+"Every steak on the printed menu, top to bottom":"Cada corte del menú impreso, de arriba a abajo",
+"The sides, since guests tend to skip them":"Las guarniciones, porque los clientes suelen saltarlas",
+"The lowest priced items, so nobody feels pressured":"Los platillos más baratos, para que nadie se sienta presionado",
+"A couple tells you they have dined with us several times. How do you adjust?":"Una pareja te dice que ya han cenado con nosotros varias veces. ¿Cómo te ajustas?",
+"Returning guests already know how we work, so honor that and move with them. Welcome them back by name when you can and point them to what is new. Building Relationships turns a regular into a friend.":"Los clientes que regresan ya saben cómo trabajamos, así que respétalo y muévete a su ritmo. Dales la bienvenida por su nombre cuando puedas y muéstrales lo nuevo. Building Relationships convierte a un cliente frecuente en un amigo.",
+"Welcome them back, keep it brief, and highlight what is new tonight":"Les das la bienvenida de nuevo, lo haces breve y destacas lo nuevo de esta noche",
+"Give them the full first visit presentation anyway":"Les das la presentación completa de primera visita de todos modos",
+"Skip the greet and take their order immediately":"Te saltas el saludo y tomas su orden de inmediato",
+"Ask a manager to come over before you take their drinks":"Le pides a un gerente que venga antes de tomar sus bebidas",
+"A table is taking a while to decide. What is the polished move?":"Una mesa está tardando en decidir. ¿Cuál es la jugada correcta?",
+"Stay aware of your pace. Answer what they need, give them a moment, and return when they are ready. Hovering slows your whole section, and disappearing leaves the guest waiting. Locked On.":"Mantente consciente de tu ritmo. Responde lo que necesitan, dales un momento y regresa cuando estén listos. Quedarte encima frena toda tu sección, y desaparecer deja al cliente esperando. Locked On.",
+"Touch on one or two points, give them a moment, and keep your section moving":"Tocas uno o dos puntos, les das un momento y mantienes tu sección en movimiento",
+"Stay at the table until they are ready to order":"Te quedas en la mesa hasta que estén listos para ordenar",
+"Walk them through the full menu a second time":"Les explicas todo el menú por segunda vez",
+"Leave and wait for them to flag you down":"Te vas y esperas a que te llamen",
+"How often are appetizers offered?":"¿Qué tan seguido se ofrecen las entradas?",
+"Appetizers elevate the evening, set the pace of the meal and build the check. Recommend two or three by name with confidence. Pennies, Nickels & Dimes.":"Las entradas elevan la noche, marcan el ritmo de la cena y suben la cuenta. Recomienda dos o tres por nombre con seguridad. Pennies, Nickels & Dimes.",
+"At nearly every table, with two or three confident recommendations":"En casi todas las mesas, con dos o tres recomendaciones seguras",
+"Only when the guest asks about them":"Solo cuando el cliente pregunta",
+"Only on tables of four or more":"Solo en mesas de cuatro o más",
+"Only on slow nights":"Solo en noches tranquilas",
+"A manager needs a table turned in about an hour. How do you handle appetizers?":"Un gerente necesita la mesa libre en más o menos una hora. ¿Cómo manejas las entradas?",
+"Turn time matters on a full book, and so does every dish on our menu. A lighter mention keeps the table on pace without discrediting anything. If the guest wants the appetizer, ring it in and course the meal to fit the time.":"El tiempo de la mesa importa cuando el libro está lleno, y también cada platillo de nuestro menú. Una mención más ligera mantiene el ritmo sin desacreditar nada. Si el cliente quiere la entrada, márcala y organiza los tiempos para que alcance.",
+"Give them a lighter mention and let the guest decide, never talking them out of one":"Las mencionas de forma más ligera y dejas que el cliente decida, sin desanimarlo nunca",
+"Leave appetizers out of the conversation entirely":"No mencionas las entradas para nada",
+"Tell the guest there is not enough time for appetizers":"Le dices al cliente que no hay tiempo para entradas",
+"Push appetizers harder to raise the check":"Empujas más las entradas para subir la cuenta",
+"When does an appetizer get only a lighter mention?":"¿Cuándo se mencionan las entradas solo de forma ligera?",
+"Offering appetizers is the standard. The lighter mention is a manager's call for turn time, and it never means skipping the offer or talking the dish down.":"Ofrecer entradas es el estándar. La mención ligera es decisión de un gerente por el tiempo de la mesa, y nunca significa saltarse la oferta ni hablar mal del platillo.",
+"When management needs the table turned in about an hour":"Cuando la gerencia necesita la mesa libre en más o menos una hora",
+"Late in the shift when you are tired":"Tarde en el turno cuando estás cansado",
+"Whenever the kitchen is busy":"Siempre que la cocina está ocupada",
+"On every two top":"En todas las mesas de dos",
+"A first time guest had a wonderful evening and you want to send out a complimentary dessert. Which is the right choice?":"Un cliente de primera vez tuvo una noche excelente y quieres mandarle un postre de cortesía. ¿Cuál es la opción correcta?",
+"A thoughtful dessert makes a first visit memorable while respecting the kitchen's cost. The Brown Butter Cake is the gesture. Celebrations still get the Celebration Sundae or a Mo's Cookie.":"Un postre bien pensado hace memorable la primera visita y respeta el costo de la cocina. El Brown Butter Cake es el detalle. Las celebraciones siguen recibiendo el Celebration Sundae o una Mo's Cookie.",
+"A lower cost dessert, like an extra Brown Butter Cake":"Un postre de menor costo, como un Brown Butter Cake extra",
+"The Colossal Carrot Cake":"El Colossal Carrot Cake",
+"Any dessert the guest chooses":"El postre que el cliente quiera",
+"A round of after dinner cocktails":"Una ronda de cocteles de sobremesa",
+"Why is the Colossal Carrot Cake not a routine comp?":"¿Por qué el Colossal Carrot Cake no es un comp de rutina?",
+"Treat every complimentary item the way the owner would. Choose the lower cost option, and leave premium items to a manager's call. Pennies, Nickels & Dimes.":"Trata cada cortesía como lo haría el dueño. Elige la opción de menor costo y deja los postres premium a decisión de un gerente. Pennies, Nickels & Dimes.",
+"It is a premium item with a high cost to the kitchen":"Es un postre premium con un costo alto para la cocina",
+"It contains pineapple":"Lleva piña",
+"It takes too long to plate":"Tarda mucho en emplatarse",
+"It is only sold as a whole cake":"Solo se vende el pastel entero",
+"A guest's evening calls for more than a complimentary dessert. Who makes that call?":"La noche de un cliente amerita más que un postre de cortesía. ¿Quién toma esa decisión?",
+"A modest dessert is yours to offer. Anything beyond that runs through a manager, who handles most comps. Bring them in before the check, while there is still time to make the evening right.":"Un postre sencillo lo puedes ofrecer tú. Cualquier cosa más allá pasa por un gerente, que maneja la mayoría de los comps. Llámalo antes de la cuenta, mientras todavía hay tiempo de arreglar la noche.",
+"A manager":"Un gerente",
+"You, as the front server":"Tú, como FRONT server",
+"The back server":"El back server",
+"The bartender":"El bartender",
+"A manager corrects you in the middle of a busy shift. What is the right response?":"Un gerente te corrige a mitad de un turno lleno. ¿Cuál es la respuesta correcta?",
+"Be Hard On The Standard, Not The Person. Corrections happen in the moment and service keeps moving. Never dwell on a miss mid shift. The full coaching comes after close, and it is always constructive.":"Be Hard On The Standard, Not The Person. Las correcciones se hacen en el momento y el servicio sigue. Nunca te quedes pensando en un error a mitad del turno. La retroalimentación completa viene después del cierre, y siempre es constructiva.",
+"Make the correction, move on, and save the full conversation for after the shift":"Haces la corrección, sigues adelante y dejas la plática completa para después del turno",
+"Stop and talk it through right there on the floor":"Te detienes a platicarlo ahí mismo en el piso",
+"Wait until the end of the night to make the fix":"Esperas al final de la noche para corregirlo",
+"Ask a teammate whether the manager is right":"Le preguntas a un compañero si el gerente tiene razón",
+"When does the full coaching conversation on your shift happen?":"¿Cuándo es la plática completa de retroalimentación sobre tu turno?",
+"During service you get the quick correction and keep moving. The bigger conversation waits until the shift is done, when it can be constructive and complete.":"Durante el servicio recibes la corrección rápida y sigues. La plática más grande espera a que termine el turno, cuando puede ser constructiva y completa.",
+"At the end of the shift":"Al final del turno",
+"At the table, in front of the guest":"En la mesa, frente al cliente",
+"At pre-shift the next day":"En el pre-shift del día siguiente",
+"Only at your formal review":"Solo en tu evaluación formal",
+"What does a polished front server deliver at every table?":"¿Qué entrega un FRONT server pulido en cada mesa?",
+"Detail is what sets Mo's apart, and timing is part of the guest experience too. The best fronts put their detail into the moments that matter and keep the evening moving. Good vs Great.":"El detalle es lo que distingue a Mo's, y el ritmo también es parte de la experiencia del cliente. Los mejores fronts ponen su detalle en los momentos que importan y mantienen la noche en movimiento. Good vs Great.",
+"Attention to detail at a confident, efficient pace":"Atención al detalle con un ritmo seguro y eficiente",
+"Every detail on the menu, however long it takes":"Cada detalle del menú, sin importar cuánto tarde",
+"Speed above everything else":"Velocidad por encima de todo",
+"A brief visit so the back server can take over":"Una visita breve para que el back server se encargue",
+"Greet once the busser has dropped water. If the waters are not down, drop them yourself and greet in the same visit.":"Saluda cuando el busser ya puso el agua. Si el agua no está, ponla tú y saluda en la misma visita.",
+"Beverages never wait. Run your drinks the moment they are up, and run a teammate's when you pass them. A drink left sitting at the service bar is the most common miss a new front makes.":"Las bebidas nunca esperan. Lleva tus bebidas en cuanto salgan, y lleva las de un compañero cuando pases. Una bebida olvidada en la barra de servicio es el error más común de un front nuevo.",
+"Offer appetizers at nearly every table. Only when a manager needs the table turned in about an hour do they get a lighter mention, and you never talk a guest out of one.":"Ofrece entradas en casi todas las mesas. Solo cuando un gerente necesita la mesa libre en más o menos una hora se mencionan de forma más ligera, y nunca desanimas a un cliente de pedir una.",
+"Keep the table presentation focused and polished. Lead with one or two features the guest is not already reading, like the 48 oz Porterhouse, then move with the table. Returning guests know the flow, so welcome them back and highlight what is new.":"Mantén la presentación en la mesa enfocada y pulida. Empieza con uno o dos especiales que el cliente no está leyendo, como el Porterhouse de 48 oz, y luego muévete al ritmo de la mesa. Los clientes que regresan ya conocen el flujo, así que dales la bienvenida y destaca lo nuevo.",
+"Complimentary desserts favor lower cost items. An extra Brown Butter Cake for a first visit is a fine gesture. The Colossal Carrot Cake is a premium item and not a routine comp. Anything beyond a modest dessert goes through a manager.":"Los postres de cortesía son de menor costo. Un Brown Butter Cake extra para una primera visita es un buen detalle. El Colossal Carrot Cake es un postre premium y no es un comp de rutina. Cualquier cosa más allá de un postre sencillo pasa por un gerente.",
+"Corrections happen in the moment, then service moves on. Never dwell on a miss mid shift. The full coaching conversation comes after the shift.":"Las correcciones se hacen en el momento y el servicio sigue. Nunca te quedes pensando en un error a mitad del turno. La plática completa de retroalimentación viene después del turno.",
+"Serve food from the left, clear from the right. Soups and every beverage, hot or cold, go in from the right.":"Sirve la comida por la izquierda y retira por la derecha. Las sopas y todas las bebidas, calientes o frías, entran por la derecha.",
+"Serve food from the left, clear from the right. Soup and every beverage, hot or cold, go in from the right.":"La comida se sirve por la izquierda y se retira por la derecha. La sopa y todas las bebidas, calientes o frías, entran por la derecha.",
+"Food goes in from the left and clears from the right. Soups and every beverage, hot or cold, go in from the right.":"La comida entra por la izquierda y se retira por la derecha. Las sopas y todas las bebidas, calientes o frías, entran por la derecha.",
+"Cold beverages land on the guest's right, just above the knife. Most guests reach with their right hand, and this placement is not negotiable.":"Las bebidas frías van a la derecha del cliente, justo arriba del cuchillo. La mayoría toma el vaso con la mano derecha, y esta colocación no se negocia.",
+"Balance the tray before you leave the service bar. Carry it however you are steadiest, then hold it on your left at the table so your right hand sets every glass.":"Balancea la charola antes de salir de la barra de servicio. Llévala como vayas más firme, y en la mesa sostenla con la izquierda para que tu mano derecha ponga cada vaso.",
+"Beverages never wait. Run drinks the moment they are up, yours or a teammate's.":"Las bebidas nunca esperan. Lleva las bebidas en cuanto salgan, tuyas o de un compañero."});
 
 /* ============================================================
    THE TRAINER PROGRAM — Mo's Trainer Manual & New Server
@@ -8882,7 +9047,7 @@ function smartPick(src,n){
     for(;j<pool.length-1;j++){r-=pool[j].k;if(r<=0)break;}
     out.push(pool[j].i);pool.splice(j,1);}
   return out;}
-const TOPIC_LABEL={seasonal:"Seasonal cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",vocab:"Vocab",garnish:"Garnish",price:"Price"};
+const TOPIC_LABEL={seasonal:"Seasonal cocktails",filet:"Filet",ribeye:"Ribeye & big cuts",temps:"Temps & toppings",allergen:"Allergens",cocktail:"Signatures",wine:"Wine",food:"Food",sides:"Sides",dessert:"Desserts",spirits:"Spirits & beer",service:"Service",money:"Money",house:"The House",front:"Front server",vocab:"Vocab",garnish:"Garnish",price:"Price"};
 function startQuiz(subset,bank,review,picked){
   clearQTimer(); if(!review&&!picked)QMODE=bank?QMODE:""; if(QMODE==="blitz"&&review)QMODE="game";
   QBANK=bank||MC;
@@ -10064,7 +10229,7 @@ function build(){
     ${tbl(["Front","POS #"],FRONT_POS.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))}`;
 
   /* ---------- STUDY — "Floor IQ" ---------- */
-  const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"]];
+  const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"],["front","Front server"]];
   const qtCount=t=>t==="all"?MC.length:MC.filter(m=>m.t===t).length;
   const lc=keys=>MC.filter(m=>keys.includes(m.t)).length;
   $("#p-study").innerHTML=`<div class="iqwrap">
@@ -10079,6 +10244,7 @@ function build(){
       <button class="iqmode m4" id="gSteak"><div class="t">\u{1F969} Steak School</div><div class="s">${lc(["filet","ribeye","temps"])} on filets, ribeyes, the big cuts and temps</div></button>
       <button class="iqmode m5" id="gAllergyQ"><div class="t">\u{1F6A8} Allergy Alarm</div><div class="s">${lc(["allergen"])} on what is really in it and how you ring it in</div></button>
       <button class="iqmode m6" id="gLightning"><div class="t">⏱️ Lightning</div><div class="s">60 seconds, every topic — streaks multiply your XP</div></button>
+      <button class="iqmode m7" id="gManager"><div class="t">\u{1F6CE}\uFE0F Manager's Call</div><div class="s">${lc(["front"])} on front server standards: the greet, beverages, presentation, pacing and comps</div></button>
     </div>
     <div class="iqlabel">Smart Mix lane</div>
     <div class="filters" id="quizTopics">${QT.map(([k,l])=>`<button data-t="${k}"${k==="all"?' class="on"':''}>${l} (${qtCount(k)})</button>`).join("")}</div>
@@ -10243,7 +10409,7 @@ function build(){
       <li>The old Kristen Sundae was named for a former owner's wife.</li></ul>`)}
 
     <div class="sechead"><h2>About this app</h2><span>read once</span></div>
-    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>11/30/2026</b>.</div>
+    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>12/1/2026</b>.</div>
     </div>`;
 
   /* ---------- VOCABULARY ---------- */
@@ -10389,6 +10555,7 @@ function build(){
   $("#gSteak").onclick=toArena(()=>laneQuiz(["filet","ribeye","temps"],"steak"));
   $("#gAllergyQ").onclick=toArena(()=>laneQuiz(["allergen"],"allergy"));
   $("#gLightning").onclick=toArena(lightning);
+  $("#gManager").onclick=toArena(()=>laneQuiz(["front"],"front"));
   iqHero();
   $("#ansToggle").onclick=()=>{
     const on=$("#ansList").classList.toggle("show");

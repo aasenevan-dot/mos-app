@@ -1072,3 +1072,24 @@ text only in both lists, because the Spanish map matches whole text nodes.
   Wine of the Week card first (that test had been failing on main).
 - Python Playwright installs fine in the cloud now (`pip install playwright==<node version>`),
   and both suites ran green here.
+
+## 12/1 — front server standards (quiz lane + section notes)
+
+Evan asked for the front server training answers to go into the quiz "in a manager way", with
+correct service terms and nothing that discredits detail. Never write "speed beats detail" or
+anything that sets pace against detail; frame efficiency as part of great service.
+- 20 MC questions with `t:"front"` (new "Front server" chip, 16 chips now) and a full width
+  **Manager's Call** card (`#gManager`, class m7, brand maroon) that runs `laneQuiz(["front"])`.
+  Topics: greet after water, cold beverages right of the knife, tray on the left with the right
+  hand setting, beverages never wait and run teammates' drinks, focused presentation of one or
+  two off menu features, returning guests, apps at nearly every table (lighter mention only
+  when a manager needs a turn in about an hour), comps favor lower cost desserts (Carrot Cake is
+  premium, more than a dessert goes to a manager), corrections in the moment and coaching after.
+- No source names, no trainer names, no "per" anything in the questions or notes.
+- HOUSE.front gained six lines; HOUSE.drinkservice.mos now says every beverage, hot or cold,
+  goes in from the right, adds the cold placement, tray balance and never-wait lines, and the
+  "ask a manager which side cold drinks go" general line is gone. Three older service whys that
+  said "hot beverages are the exception" were reworded to match. The trainer manual's verbatim
+  "Soup and hot beverages are served from the right" line stays as transcribed.
+- Spanish for all of it is in the 5g Object.assign block and quiz-es.json.
+- The $2,000 busy / $1,200 slow sales goal was NOT added: it is a personal figure and the repo is public.

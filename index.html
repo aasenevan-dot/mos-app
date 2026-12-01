@@ -556,6 +556,7 @@ html.dark .fpstage{background:var(--card2)}
 .fptable.d.sel{transform:translate(-50%,-50%) rotate(45deg) scale(1.06)}
 .fptable.b{width:13%;height:8%;border-radius:4px}
 .fptable.r{width:9%;aspect-ratio:1;border-radius:50%}
+.fptable.sq{width:9%;aspect-ratio:1;border-radius:4px}
 .fptable.bv{width:8%;height:13%;border-radius:4px}
 /* The Vault is a whole room sitting on the Main plan, so it reads as a room: bigger, and
    ringed rather than filled, so it never gets mistaken for a four-top. */
@@ -1172,6 +1173,7 @@ details.wrow[open]>summary:after{transform:rotate(225deg);margin-top:11px}
 .fpstage{height:0;padding-bottom:92%}
 .fptable.d{height:0;padding-bottom:9.5%}
 .fptable.r{height:0;padding-bottom:9%}
+.fptable.sq{height:0;padding-bottom:9%}
 .fptable.bar{height:0;padding-bottom:5.4%}
 .fpseat1{height:0;padding-bottom:5.2%}
 }
@@ -4137,7 +4139,7 @@ const VOCAB=[
    push the old one onto the FRONT of SCHEDULE_HISTORY.
    ============================================================ */
 /* ============================================================
-   LIVE MUSIC — off the house posters for OCTOBER and NOVEMBER 2026
+   LIVE MUSIC — off the house posters for OCTOBER, NOVEMBER and DECEMBER 2026
    ("Don't miss our live music in the lounge, every Friday & Saturday").
    October stays so the 10/28 week still shows its acts on the grid.
    Keyed "M/D" so schedGrid drops the act onto the right column
@@ -4163,7 +4165,17 @@ const LIVE_MUSIC={
  "11/20":"Nick Lemmonti",
  "11/21":"Christina & Frank",
  "11/27":"Honeycutt",
- "11/28":"Austin Johnson"
+ "11/28":"Austin Johnson",
+ /* December poster. It prints Christina & Frank as "Saturday 11.7"; that is a typo for
+    12/5 (Evan, 12/1). Only the 12/19 act has a start time (Steve Honeycutt's own post).
+    Christmas Day closed is in EVENTS. */
+ "12/4":"Tim & Cat",
+ "12/5":"Christina & Frank",
+ "12/11":"Tim & Cat",
+ "12/12":"Christina & Frank",
+ "12/18":"Nick Lemmonti",
+ "12/19":"Steve Honeycutt · 7 pm",
+ "12/26":"Tim & Cat"
 };
 
 /* MEALS & MOMENTS — the off-site meals we serve for church families and the community,
@@ -4176,8 +4188,20 @@ const OFFSITE=[
  {d:"8/23", t:"11:30 am – 1:00 pm", where:"Life Church", addr:"9820 E 141st St, Fishers"}
 ];
 /* Dated house events. Same "M/D" storage and same drop-off-when-past behavior as the rest
-   of this file — they live here, not on the food menu. */
+   of this file — they live here, not on the food menu.
+   Optional: pre = a short pre-shift line, from = "M/D" first day it rides on the Tonight
+   card. An event with pre or from shows on the Tonight card from its from date (or its
+   own date) through its date, then drops off with the rest. */
 const EVENTS=[
+ {d:"12/9", from:"12/4", when:"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel", n:"Hands of Hope Gift Drop-Off",
+  w:"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.",
+  pre:"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel."},
+ {d:"12/19", when:"Sat · 7 pm · the Lounge", n:"Steve Honeycutt, The Singing Firefighter",
+  w:"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.",
+  pre:"Live music that night, so expect a fuller room and longer tables."},
+ {d:"12/25", from:"12/22", when:"Fri · Christmas Day", n:"Closed Christmas Day",
+  w:"Mo's is closed on Christmas Day.",
+  pre:"We are closed Christmas Day, Friday 12/25."},
  {d:"9/6", when:"Aug 24 – Sep 6 · both locations", n:"DEVOUR Indy Summerfest",
   w:"Our three-course prix-fixe with Prime 47 Carmel, from $45 per person (tax and gratuity not included). Full menu and how to pitch it are on the Food Menu tab — study it. Steer to the Spinalis and Filet, and always offer an enhancement."},
  {d:"8/13", when:"Thu · 5–10 pm · the Lounge", n:"Sundresses & Sangria",
@@ -7973,10 +7997,11 @@ const FLOOR=[
    relative layout is right, the inches are not.
 
    shape: "d" diamond (four-top, rotated square) · "b" booth (wide rectangle)
-          "bv" booth stood vertically (tall rectangle)
+          "bv" booth stood vertically (tall rectangle) · "sq" square table
           "r" round · "bar" bar stool · "banq" banquette
    seats: how many it sits. seat1: where seat 1 sits, as a compass point.
           Seat 1 usually faces the front door; number clockwise from there.
+          Tables 11 to 14 are horizontal booths: seat 1 is against the wall, left end (SW).
    ============ */
 const FLOORMAP = [
  {room:"Main", sub:"the room you are in most nights", tables:[
@@ -7991,10 +8016,10 @@ const FLOORMAP = [
    {t:"23", x:47, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"22", x:66, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"21", x:85, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"14", x:28, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"13", x:47, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"12", x:66, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"11", x:85, y:82, shape:"bv", seats:4, seat1:"NE"}
+   {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"11", x:85, y:82, shape:"b", seats:4, seat1:"SW"}
  ]},
  {room:"Bar / Lounge", sub:"25 seated, plus the bar top", tables:[
    {t:"404", x:24, y:11, shape:"d", seats:4, seat1:"NE"},
@@ -8021,20 +8046,20 @@ const FLOORMAP = [
  {room:"The Curry", sub:"semi-private — 72 seated, 125 cocktail", tables:[
    {t:"65", x:44, y:10, shape:"b", seats:4, seat1:"W"},
    {t:"84", x:62, y:10, shape:"b", seats:4, seat1:"NW"},
-   {t:"53", x:14, y:34, shape:"b", seats:4, seat1:"W"},
-   {t:"52", x:14, y:52, shape:"b", seats:4, seat1:"W"},
-   {t:"51", x:14, y:70, shape:"b", seats:4, seat1:"W"},
+   {t:"53", x:14, y:34, shape:"bv", seats:4, seat1:"W"},
+   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"W"},
+   {t:"51", x:14, y:70, shape:"bv", seats:4, seat1:"W"},
    {t:"64", x:40, y:34, shape:"d", seats:4, seat1:"NE"},
    {t:"63", x:40, y:52, shape:"d", seats:4, seat1:"NE"},
    {t:"62", x:40, y:70, shape:"d", seats:4, seat1:"NE"},
    {t:"74", x:63, y:31, shape:"d", seats:4, seat1:"NE"},
    {t:"73", x:63, y:50, shape:"d", seats:4, seat1:"NE"},
    {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
-   {t:"83", x:84, y:32, shape:"b", seats:2, seat1:"N"},
-   {t:"82", x:84, y:68, shape:"b", seats:2, seat1:"N"},
-   {t:"61", x:34, y:88, shape:"b", seats:4, seat1:"NE"},
-   {t:"71", x:53, y:88, shape:"b", seats:4, seat1:"NE"},
-   {t:"81", x:72, y:88, shape:"b", seats:4, seat1:"NE"}
+   {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
+   {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
+   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"NE"},
+   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"NE"},
+   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"NE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
    {t:"91", x:84, y:46, shape:"banq", seats:6, seat1:"N"},
@@ -8046,7 +8071,7 @@ const FLOORMAP = [
    {t:"94", x:35, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"93", x:52, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"92", x:69, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"91B", x:18, y:85, shape:"d", seats:4, seat1:"NE"}
+   {t:"91B", x:18, y:85, shape:"sq", seats:4, seat1:"N"}
  ]},
 ];
 
@@ -8790,6 +8815,29 @@ Object.assign(ES,{"$125 bottle":"$125 la botella","THIS WEEK · BOTTLE ONLY":"ES
 "Rotating special. Buffalo Trace bourbon glaze (alcohol), served with truffle cauliflower (Alfredo, Parmesan, shallots). Confirm the rest of the plate with the chef.":"Especial rotativo. Glaseado de bourbon Buffalo Trace (alcohol), servido con coliflor trufada (Alfredo, Parmesano, chalotas). Confirma el resto del plato con el chef.",
 "Rotating special. Cajun butter (butter, plus the cayenne and paprika in cajun seasoning) over squash, zucchini and shallots. Confirm the seasoning with the chef.":"Especial rotativo. Mantequilla cajún (mantequilla, más la cayena y el pimentón del sazonador cajún) sobre calabaza, calabacín y chalotas. Confirma el sazonador con el chef.",
 "A chile salt rim":"Un borde de sal con chile"
+});
+
+/* 12/1 search: the Go to rows, and the cocktail category with its base spirit */
+Object.assign(ES,{"Go to": "Ir a", "Easy sell": "Venta fácil", "Tonight card": "Tarjeta de esta noche", "the newest pre-shift sheet": "la hoja de pre-turno más nueva", "every earlier sheet, newest first, in Reference & Archive": "todas las hojas anteriores, la más nueva primero, en Referencia y Archivo", "five bottles to lead with, at the top of the Wine tab": "cinco botellas para empezar, arriba en la pestaña de Vino", "tap every dish the table ordered and see every allergy at once": "toca cada plato que pidió la mesa y ve todas las alergias a la vez", "tap an allergen to flag every dish that has it": "toca un alérgeno para marcar cada plato que lo tiene", "the seven on the winter menu, with builds, garnish and pairings": "los siete del menú de invierno, con receta, decoración y maridajes", "The Trainer Program": "El Programa del Entrenador", "the trainer manual and four-day certification checklist, on the Learn tab": "el manual del entrenador y la lista de certificación de cuatro días, en la pestaña Aprender", "the whole training course, chapter by chapter, on the Learn tab": "todo el curso de entrenamiento, capítulo por capítulo, en la pestaña Aprender", "The Training Slideshow": "La Presentación de Entrenamiento", "the ten days as slides, on the Learn tab": "los diez días en diapositivas, en la pestaña Aprender", "quizzes and games, now on the Learn tab": "exámenes y juegos, ahora en la pestaña Aprender", "the vocabulary sheets, now on the Learn tab": "las hojas de vocabulario, ahora en la pestaña Aprender", "the POS numbers up front, now on the Money tab": "los números del POS del frente, ahora en la pestaña Dinero", "every table and seat 1, on the Money tab": "cada mesa y el asiento 1, en la pestaña Dinero", "Checkout": "Cierre de cuenta", "sales in, your money out, on the Money tab": "entran las ventas, sale tu dinero, en la pestaña Dinero", "steps of service, mise en place, captain's pad, handbook, now on the House tab": "pasos del servicio, mise en place, captain's pad, manual, ahora en la pestaña Casa", "past sheets, past wines, regions, private rooms, now on the House tab": "hojas pasadas, vinos pasados, regiones, salones privados, ahora en la pestaña Casa", "Specials": "Especiales", "everything on the board, on the Food Menu tab": "todo lo que está en la pizarra, en la pestaña del Menú"});
+if(typeof COCKTAILS!=="undefined")COCKTAILS.forEach(function(c){if(c.base&&!ES["Cocktail · "+c.base])ES["Cocktail · "+c.base]="Coctel · "+(ES[c.base]||c.base);});
+
+Object.assign(ES,{
+"Live music": "Música en vivo",
+"Heads up": "Aviso",
+"Coming up": "Próximamente",
+"Hands of Hope Gift Drop-Off": "Entrega de regalos de Hands of Hope",
+"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel": "Mar 12/8 o mié 12/9 · 10 am a 3 pm · Mo's Greenwood o Prime 47 Carmel",
+"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.": "De la Elevated Ladies Night. Los invitados que tomaron la etiqueta de un niño y patrocinaron sus regalos de fin de año traen los regalos a la estación de entrega aquí o en Prime 47 Carmel. Sin envolver, los regalos vienen listos para dar y la etiqueta del niño viene con ellos. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel.": "Los invitados pueden dejar los regalos de Hands of Hope el mar 12/8 o el mié 12/9, de 10 am a 3 pm. Sin envolver, con la etiqueta del niño. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Steve Honeycutt, The Singing Firefighter": "Steve Honeycutt, The Singing Firefighter",
+"Sat · 7 pm · the Lounge": "Sáb · 7 pm · el Lounge",
+"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.": "Música en vivo en el lounge con Steve Honeycutt, The Singing Firefighter, desde las 7.",
+"Live music that night, so expect a fuller room and longer tables.": "Hay música en vivo esa noche, así que espera el salón más lleno y mesas más largas.",
+"Closed Christmas Day": "Cerrado el día de Navidad",
+"Fri · Christmas Day": "Vie · Día de Navidad",
+"Mo's is closed on Christmas Day.": "Mo's cierra el día de Navidad.",
+"We are closed Christmas Day, Friday 12/25.": "Cerramos el día de Navidad, viernes 12/25.",
+"Steve Honeycutt · 7 pm": "Steve Honeycutt · 7 pm"
 });
 
 </script>
@@ -10215,7 +10263,10 @@ function search(q){
     hits.push({w,t,d,tab,score,act,dh});
   };
   WINES.forEach(x=>{if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p]))add("Wine",x.n+" — "+x.p,x.pitch,"wine");});
-  COCKTAILS.forEach(x=>{if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail",x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
+  COCKTAILS.forEach(x=>{const gl=(COCKTAIL_GRPS.find(g=>g[0]===x.grp)||[])[1]||"";if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,gl,x.grp==="specialty"?"seasonal holiday christmas new":"",x.base||"",x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail"+(x.base?" · "+x.base:""),x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
+  /* drink notes (the Secret Santa verbal sells live only here) and the wine tab's easy sells */
+  DRINK_NOTES.forEach(n=>{if(matches([n[0],n[1],"drink cocktail"]))add("Drinks",n[0],n[1],"cocktails","go('cocktails','#sec-drinkmenu')");});
+  if(typeof EASY_SELLS!=="undefined")EASY_SELLS.forEach(e=>{if(matches(["easy sells sell wine",e[0],e[1]]))add("Easy sell",e[0],e[1],"wine","go('wine','#sec-easy')");});
   Object.entries(MENU).forEach(([sec,items])=>items.forEach(i=>{if(matches([sec,i[0],i[1],i[2],i[3]]))add(sec,i[0]+" — "+i[1],i[2],"menu");}));
   ENHANCE.forEach(e=>{if(matches([e[0],e[1],e[2],e[3]]))add("Enhancement",e[0]+" — "+e[1],e[2],"menu");});
   ALLERGENS.forEach(r=>{
@@ -10431,6 +10482,34 @@ function search(q){
       [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
       (e.offmenu||[]).map(t=>["Off menu",t])).filter(x=>x[1]).forEach(([k,t])=>{
       if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
+  /* WHERE THINGS LIVE (12/1). The 12 tabs became 9, so the old tab names and the new
+     tools (Tonight card, table check, trainer program) get a row of their own that jumps
+     straight there. Indexed after everything else so a real card wins any tie. Acts use
+     single quotes only: they are dropped into a double-quoted onclick. */
+  const tn=(typeof TONIGHT!=="undefined"&&TONIGHT[0])?TONIGHT[0]:null;
+  [["Tonight card",tn?[tn.soup&&"Soup: "+tn.soup,tn.wine&&"Wine of the week: "+tn.wine,tn.item&&"Item of the week: "+tn.item].filter(Boolean).join(" · ")||"the newest pre-shift sheet":"the newest pre-shift sheet",
+     "tonight today pre-shift preshift lineup sheet board soup of the day home","go('shift','#tonight')"],
+   ["Past pre-shift sheets","every earlier sheet, newest first, in Reference & Archive",
+     "past sheets old previous history pre-shift preshift lineup","go('extra','#sec-tnpast')"],
+   ["Easy Sells","five bottles to lead with, at the top of the Wine tab","easy sells wine lead quick","go('wine','#sec-easy')"],
+   ["Table check","tap every dish the table ordered and see every allergy at once",
+     "table check allergy allergies allergen whole table ordered at once","go('allergens','#sec-tablecheck')"],
+   ["Allergen finder","tap an allergen to flag every dish that has it","allergen finder allergy allergies","go('allergens','#sec-allergy')"],
+   ["Winter Cocktails","the seven on the winter menu, with builds, garnish and pairings",
+     "winter cocktails seasonal holiday christmas new cocktail menu drinks","go('cocktails','#sec-drinkmenu');var b=document.querySelector('#drinkGrps [data-g=cocktail]');if(b)b.click()"],
+   ["The Trainer Program","the trainer manual and four-day certification checklist, on the Learn tab",
+     "trainer training program manual certification checklist sign off new server","go('study');openTrainer()"],
+   ["The Mo's Book","the whole training course, chapter by chapter, on the Learn tab","book mos training itinerary chapters read","go('study');openBook()"],
+   ["The Training Slideshow","the ten days as slides, on the Learn tab","slideshow slides deck powerpoint training","go('study');openDeck()"],
+   ["Study & Quiz","quizzes and games, now on the Learn tab","study quiz test games learn","go('study','#sec-quiz')"],
+   ["Vocabulary","the vocabulary sheets, now on the Learn tab","vocab vocabulary words terms definitions learn","go('vocab')"],
+   ["Front POS numbers","the POS numbers up front, now on the Money tab","front pos numbers toast login money","go('pos')"],
+   ["Floor plan","every table and seat 1, on the Money tab","floor plan map tables seats seat 1 sections money","go('ops','#sec-floor')"],
+   ["Checkout","sales in, your money out, on the Money tab","checkout money tips tip out","go('ops','#sec-checkout')"],
+   ["How We Work","steps of service, mise en place, captain's pad, handbook, now on the House tab","how we work house steps of service handbook","go('house')"],
+   ["Reference & Archive","past sheets, past wines, regions, private rooms, now on the House tab","reference archive old past house","go('extra')"],
+   ["Specials","everything on the board, on the Food Menu tab","specials board food menu","go('menu','#sec-specials')"]
+  ].forEach(([t,d,keys,act])=>{if(matches([t,keys])){add("Go to",t,d,"shift",act);hits[hits.length-1].score+=1;}});
   /* On a tie the dish's own card comes before its allergen row (12/1): after the tomahawk
      rename both rows carried the same name and the allergen row won on order alone. */
   return hits.sort((a,b)=>(b.score-a.score)||((a.w==="Allergens")-(b.w==="Allergens"))).slice(0,40);
@@ -10647,6 +10726,18 @@ function tnFeatures(){
   const [y,m,d]=bdToday().split("-").map(Number), wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   return SPECIALS_ON.filter(s=>SPECIAL_DAYS[s[0]]===wd);
 }
+/* Dated lines for the Tonight card: today's live music act (LIVE_MUSIC) and any EVENTS
+   entry with a pre-shift line (pre) or a lead-in date (from), shown from that lead-in date
+   (or the event's own date) through the event's date. Returns [label, name, line] rows. */
+function tnDated(){
+  const out=[], [y,m,d]=bdToday().split("-").map(Number), today=Date.UTC(y,m-1,d), md=m+"/"+d;
+  if(typeof LIVE_MUSIC!=="undefined"&&LIVE_MUSIC[md])out.push(["Live music",LIVE_MUSIC[md],""]);
+  const at=s=>{const p=String(s||"").split("/").map(Number);return p.length===2?Date.UTC(y,p[0]-1,p[1]):NaN;};
+  if(typeof EVENTS!=="undefined")EVENTS.filter(e=>e.pre||e.from).map(e=>({e,end:at(e.d),start:at(e.from||e.d)}))
+    .filter(x=>!isNaN(x.end)&&!isNaN(x.start)&&today>=x.start&&today<=x.end).sort((a,b)=>a.end-b.end)
+    .forEach(x=>out.push([x.end===today?"Heads up":"Coming up",x.e.n,x.e.pre||x.e.when]));
+  return out;
+}
 function tonightPast(){
   if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
   return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||t.wine||""),
@@ -10656,12 +10747,12 @@ function tonightPast(){
 }
 function tonightBlock(){
   if(typeof TONIGHT==="undefined"||!TONIGHT.length)return "";
-  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures();
+  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures(), dated=tnDated();
   const past=TONIGHT.length-1;
   return `<div class="card hl tonight" id="tonight">
     <div class="crow"><div><div class="cname">${live?"Tonight":"Latest pre-shift sheet"}</div>
       <div class="csub">${live?esc(tnDay(t.date)):"from "+esc(tnDay(t.date))+" · confirm the soup at lineup"}</div></div></div>
-    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}</div>
+    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}${dated.map(r=>`<div class="tnrow tndated"><span class="tnk">${esc(r[0])}</span><span class="tnv"><b>${esc(r[1])}</b>${r[2]?` <span>${esc(r[2])}</span>`:""}</span></div>`).join("")}</div>
     ${(t.points||[]).length?`<details class="tnmore"><summary>Points of emphasis</summary><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
     <div class="tnbtns">
       <button type="button" class="wglink" onclick="go('menu','#sec-specials')">All specials &rsaquo;</button>
@@ -11442,9 +11533,9 @@ function hbLock(){ HBOPEN=false; hbRender(); }
    SZ is each shape's footprint as a % of the stage. A diamond is a square rotated 45deg,
    so its BOUNDING box is the diagonal, not the side — using the side would draw a merged
    pair narrower than the tables it replaces. */
-var FPSZ={d:[13.4,13.4],b:[13,8],bv:[8,13],r:[9,9],bar:[5.4,5.4],banq:[8,22],vault:[12,17]};
+var FPSZ={d:[13.4,13.4],sq:[9,9.8],b:[13,8],bv:[8,13],r:[9,9],bar:[5.4,5.4],banq:[8,22],vault:[12,17]};
 var FPDIRV={N:[0,-1],NE:[.72,-.72],E:[1,0],SE:[.72,.72],S:[0,1],SW:[-.72,.72],W:[-1,0],NW:[-.72,-.72]};
-var FPRAD={d:[6.4,6.9],b:[8,5.6],bv:[6,9],r:[5.6,6.1],banq:[5,13],bar:[0,0],vault:[7.2,10.2]};
+var FPRAD={d:[6.4,6.9],sq:[5.6,6.1],b:[8,5.6],bv:[6,9],r:[5.6,6.1],banq:[5,13],bar:[0,0],vault:[7.2,10.2]};
 
 function fpMergedBoxes(room){
   return fpActiveMerges().map(m=>{

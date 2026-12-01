@@ -701,3 +701,26 @@ Object.assign(ES,{"$125 bottle":"$125 la botella","THIS WEEK · BOTTLE ONLY":"ES
 "Rotating special. Cajun butter (butter, plus the cayenne and paprika in cajun seasoning) over squash, zucchini and shallots. Confirm the seasoning with the chef.":"Especial rotativo. Mantequilla cajún (mantequilla, más la cayena y el pimentón del sazonador cajún) sobre calabaza, calabacín y chalotas. Confirma el sazonador con el chef.",
 "A chile salt rim":"Un borde de sal con chile"
 });
+
+/* 12/1 search: the Go to rows, and the cocktail category with its base spirit */
+Object.assign(ES,{"Go to": "Ir a", "Easy sell": "Venta fácil", "Tonight card": "Tarjeta de esta noche", "the newest pre-shift sheet": "la hoja de pre-turno más nueva", "every earlier sheet, newest first, in Reference & Archive": "todas las hojas anteriores, la más nueva primero, en Referencia y Archivo", "five bottles to lead with, at the top of the Wine tab": "cinco botellas para empezar, arriba en la pestaña de Vino", "tap every dish the table ordered and see every allergy at once": "toca cada plato que pidió la mesa y ve todas las alergias a la vez", "tap an allergen to flag every dish that has it": "toca un alérgeno para marcar cada plato que lo tiene", "the seven on the winter menu, with builds, garnish and pairings": "los siete del menú de invierno, con receta, decoración y maridajes", "The Trainer Program": "El Programa del Entrenador", "the trainer manual and four-day certification checklist, on the Learn tab": "el manual del entrenador y la lista de certificación de cuatro días, en la pestaña Aprender", "the whole training course, chapter by chapter, on the Learn tab": "todo el curso de entrenamiento, capítulo por capítulo, en la pestaña Aprender", "The Training Slideshow": "La Presentación de Entrenamiento", "the ten days as slides, on the Learn tab": "los diez días en diapositivas, en la pestaña Aprender", "quizzes and games, now on the Learn tab": "exámenes y juegos, ahora en la pestaña Aprender", "the vocabulary sheets, now on the Learn tab": "las hojas de vocabulario, ahora en la pestaña Aprender", "the POS numbers up front, now on the Money tab": "los números del POS del frente, ahora en la pestaña Dinero", "every table and seat 1, on the Money tab": "cada mesa y el asiento 1, en la pestaña Dinero", "Checkout": "Cierre de cuenta", "sales in, your money out, on the Money tab": "entran las ventas, sale tu dinero, en la pestaña Dinero", "steps of service, mise en place, captain's pad, handbook, now on the House tab": "pasos del servicio, mise en place, captain's pad, manual, ahora en la pestaña Casa", "past sheets, past wines, regions, private rooms, now on the House tab": "hojas pasadas, vinos pasados, regiones, salones privados, ahora en la pestaña Casa", "Specials": "Especiales", "everything on the board, on the Food Menu tab": "todo lo que está en la pizarra, en la pestaña del Menú"});
+if(typeof COCKTAILS!=="undefined")COCKTAILS.forEach(function(c){if(c.base&&!ES["Cocktail · "+c.base])ES["Cocktail · "+c.base]="Coctel · "+(ES[c.base]||c.base);});
+
+Object.assign(ES,{
+"Live music": "Música en vivo",
+"Heads up": "Aviso",
+"Coming up": "Próximamente",
+"Hands of Hope Gift Drop-Off": "Entrega de regalos de Hands of Hope",
+"Tue 12/8 or Wed 12/9 · 10 am – 3 pm · Mo's Greenwood or Prime 47 Carmel": "Mar 12/8 o mié 12/9 · 10 am a 3 pm · Mo's Greenwood o Prime 47 Carmel",
+"From the Elevated Ladies Night. Guests who took a child's tag and sponsored their holiday gifts bring the gifts back to the drop-off station here or at Prime 47 Carmel. No wrapping, gifts come ready to give, and the child's tag comes with them. Questions go to Yaris at Prime 47 Carmel.": "De la Elevated Ladies Night. Los invitados que tomaron la etiqueta de un niño y patrocinaron sus regalos de fin de año traen los regalos a la estación de entrega aquí o en Prime 47 Carmel. Sin envolver, los regalos vienen listos para dar y la etiqueta del niño viene con ellos. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Guests may drop off Hands of Hope gifts Tue 12/8 or Wed 12/9, 10 am to 3 pm. Unwrapped, with the child's tag. Questions go to Yaris at Prime 47 Carmel.": "Los invitados pueden dejar los regalos de Hands of Hope el mar 12/8 o el mié 12/9, de 10 am a 3 pm. Sin envolver, con la etiqueta del niño. Las preguntas van con Yaris en Prime 47 Carmel.",
+"Steve Honeycutt, The Singing Firefighter": "Steve Honeycutt, The Singing Firefighter",
+"Sat · 7 pm · the Lounge": "Sáb · 7 pm · el Lounge",
+"Live music in the lounge with Steve Honeycutt, The Singing Firefighter, starting at 7.": "Música en vivo en el lounge con Steve Honeycutt, The Singing Firefighter, desde las 7.",
+"Live music that night, so expect a fuller room and longer tables.": "Hay música en vivo esa noche, así que espera el salón más lleno y mesas más largas.",
+"Closed Christmas Day": "Cerrado el día de Navidad",
+"Fri · Christmas Day": "Vie · Día de Navidad",
+"Mo's is closed on Christmas Day.": "Mo's cierra el día de Navidad.",
+"We are closed Christmas Day, Friday 12/25.": "Cerramos el día de Navidad, viernes 12/25.",
+"Steve Honeycutt · 7 pm": "Steve Honeycutt · 7 pm"
+});

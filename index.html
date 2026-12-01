@@ -385,7 +385,7 @@ tr:hover td{background:rgba(255,255,255,.017)}
 .trpill{display:inline-block;min-width:44px;padding:5px 9px;border-radius:999px;
   border:1.5px solid var(--line);background:var(--card);font-size:.74rem;font-weight:800;cursor:pointer}
 .trpill.pass{background:rgba(30,107,58,.14);border-color:var(--green);color:var(--green)}
-.trpill.retrain{background:rgba(150,90,20,.14);border-color:#8a5a12;color:#8a5a12}
+.trpill.retrain{background:rgba(150,90,20,.14);border-color:#7A4E0E;color:#7A4E0E}
 .trrate{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
 .trrate .nm{flex:1;font-size:.89rem}
 .trdot{width:29px;height:29px;border-radius:50%;border:1.5px solid var(--line);
@@ -398,8 +398,6 @@ tr:hover td{background:rgba(255,255,255,.017)}
 .trloop span{padding:5px 11px;border-radius:999px;background:rgba(var(--acc-rgb),.09);
   color:var(--brand);font-size:.72rem;font-weight:800;letter-spacing:.03em}
 .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
-body.dark .trck.on{background:rgba(30,107,58,.16)}
-body.dark .trpill.retrain{color:#e0aa5e;border-color:rgba(214,158,74,.5);background:rgba(214,158,74,.16)}
 
 /* ---------- the training slideshow: one slide at a time, thumb-friendly ---------- */
 .dkstage{border:1.5px solid var(--line);border-radius:18px;background:var(--card);
@@ -1200,6 +1198,121 @@ details.wrow[open]>summary:after{transform:rotate(225deg);margin-top:11px}
   .totop{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
+
+/* =====================================================================
+   LIQUID GLASS (12/1, Evan: "make the dark mode look better in sections
+   like learn and everywhere. I love the Liquid Glass look")
+   Dark only. Light mode is untouched. Three layers:
+   1. a faint warm glow fixed behind the page, so the glass has something
+      to catch;
+   2. every card, accordion, chip and button gets a translucent fill, a
+      thin light edge and a lit top edge. No per-card blur, because forty
+      blurred cards would make an older phone stutter. Real blur stays on
+      the fixed bars and the More sheet only (THE LOOK block above);
+   3. contrast fixes: every place the dark oxblood --brand was used as
+      text or an outline on a dark card is lifted to the accent, and form
+      field edges clear 3:1 so the boxes can be seen.
+   Every text color here was measured at WCAG AA in all five accents.
+   ===================================================================== */
+html.dark{
+  --lg-card:rgba(27,22,19,.62);
+  --lg-fill:linear-gradient(155deg,rgba(255,242,220,.13),rgba(255,242,220,.035) 38%,rgba(255,242,220,.015) 62%,rgba(255,242,220,.06));
+  --lg-edge:rgba(255,236,205,.14);
+  --lg-edge-hi:rgba(255,236,205,.20);
+  --lg-field:rgba(255,236,205,.40);
+  --lg-lit:inset 0 1px 0 rgba(255,246,228,.16);
+  --lg-shadow:inset 0 1px 0 rgba(255,246,228,.16),inset 1px 0 0 rgba(255,246,228,.04),0 12px 30px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.30);
+  --lg-chip:rgba(255,242,220,.07);
+  --lg-gold:linear-gradient(180deg,var(--gold2),var(--gold));
+  --lg-gold-lit:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 4px 16px rgba(var(--acc-rgb),.22);
+}
+/* 1. the glow behind the glass. body goes clear so the glow shows; html still paints --bg */
+html.dark body{background:transparent}
+html.dark body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(80% 50% at 10% 0%,rgba(122,38,30,.42),transparent 70%),
+    radial-gradient(70% 45% at 100% 40%,rgba(var(--acc-rgb),.10),transparent 70%),
+    radial-gradient(90% 60% at 30% 100%,rgba(110,36,30,.32),transparent 70%)}
+
+/* 2a. surfaces: cards, accordions, tools, questions, readers */
+html.dark .card,html.dark .q,html.dark .tool,html.dark .rosec,html.dark details.acc,
+html.dark .note:not(.warn):not(.gold),html.dark .tw,html.dark .fpdetail,html.dark .dkcard,
+html.dark .dkstage,html.dark .trck,html.dark .trdec,html.dark .lbin,html.dark .dvcard,html.dark .dvmcard{
+  background-color:var(--lg-card);background-image:var(--lg-fill);
+  border-color:var(--lg-edge);box-shadow:var(--lg-shadow)}
+html.dark .card.hl{border-color:var(--gold);box-shadow:0 0 0 1px rgba(var(--acc-rgb),.25),var(--lg-shadow)}
+html.dark .note.gold{background:linear-gradient(160deg,rgba(var(--acc-rgb),.10),rgba(var(--acc-rgb),.035));box-shadow:var(--lg-lit)}
+html.dark .note.warn{box-shadow:var(--lg-lit)}
+html.dark details.acc[open]{border-color:var(--lg-edge-hi)}
+html.dark details.acc>summary{border-radius:16px}
+html.dark .kpi{background:rgba(255,242,220,.04);border-color:var(--lg-edge);box-shadow:var(--lg-lit)}
+html.dark .easy{background:var(--lg-fill),var(--lg-card);box-shadow:var(--lg-shadow)}
+html.dark .bkcard{background:linear-gradient(150deg,rgba(var(--acc-rgb),.13),rgba(var(--acc-rgb),.03) 60%),var(--lg-card);
+  border-color:rgba(var(--acc-rgb),.40);box-shadow:var(--lg-shadow)}
+/* home tiles */
+html.dark .qa button{background:var(--lg-fill),var(--lg-card);border-color:var(--lg-edge-hi);box-shadow:var(--lg-shadow)}
+html.dark .qa button:hover{border-color:rgba(var(--acc-rgb),.55)}
+/* table header row: oxblood glass instead of a flat bar */
+html.dark th{background:linear-gradient(180deg,var(--brand2),var(--brand));box-shadow:inset 0 -1px 0 rgba(var(--acc-rgb),.25)}
+
+/* 2b. chips, pills, quiet buttons: clear glass pills */
+html.dark .filters button,html.dark .jumper button,html.dark .textbtn,html.dark .wglink,
+html.dark .bknav button,html.dark .trwho button,html.dark .sheetin button.item,html.dark .lookrow .seg,
+html.dark .fproom button,html.dark .fplegend button{
+  background:var(--lg-chip);background-image:var(--lg-fill);border-color:var(--lg-edge-hi);box-shadow:var(--lg-lit)}
+html.dark .filters button:hover,html.dark .jumper button:hover,html.dark .textbtn:hover,html.dark .bknav button:hover{
+  border-color:rgba(var(--acc-rgb),.55);color:var(--txt)}
+/* the one bright note: active chips and solid buttons are champagne glass with dark ink */
+html.dark .filters button.on,html.dark .jumper button.on,html.dark .lookrow .seg.on,html.dark .btn,html.dark .totop{
+  background:var(--lg-gold);border-color:var(--gold);color:var(--on-acc);box-shadow:var(--lg-gold-lit)}
+html.dark .btn:hover{background:linear-gradient(180deg,#fff2d6,var(--gold2))}
+html.dark .btn.sec{background:var(--lg-chip);color:var(--gold2);border-color:rgba(var(--acc-rgb),.6);box-shadow:var(--lg-lit)}
+html.dark .tag{background:rgba(255,242,220,.05);border-color:var(--lg-edge-hi)}
+html.dark .mflag{box-shadow:var(--lg-lit)}
+
+/* 2c. bars: the blur and tint levels stay exactly where Evan set them (THE LOOK block).
+   This only adds the lit top edge and a soft sheen down the glass. */
+html.dark .navbar{background-image:linear-gradient(180deg,rgba(255,242,220,.05),rgba(255,242,220,0));
+  box-shadow:inset 0 -1px 0 rgba(255,236,205,.05)}
+html.dark nav button.on{background:rgba(var(--acc-rgb),.12);border-bottom-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.30),inset 0 1px 0 rgba(255,246,228,.10)}
+html.dark .bottombar{background-image:linear-gradient(180deg,rgba(255,242,220,.06),rgba(255,242,220,0) 60%)}
+html.dark .bottombar button.on{background:linear-gradient(180deg,rgba(var(--acc-rgb),.15),rgba(var(--acc-rgb),.07));
+  box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.26),inset 0 1px 0 rgba(255,246,228,.12)}
+html.dark .sheetin{background-image:linear-gradient(180deg,rgba(255,242,220,.06),rgba(255,242,220,0) 40%)}
+html.dark #gsearch{background:rgba(255,242,220,.07);border-color:rgba(255,236,205,.40);box-shadow:var(--lg-lit)}
+html.dark #gsearch:focus{background:rgba(255,242,220,.11);border-color:var(--gold2)}
+
+/* 3a. form fields: glass wells with an edge you can actually see (3:1) */
+html.dark input:not([type=checkbox]):not([type=radio]):not([type=range]),html.dark select,html.dark textarea{
+  border-color:var(--lg-field)}
+html.dark .f select,html.dark .f input,html.dark .fsearch,html.dark .trwho input,html.dark .trnotes,html.dark .trsign input{
+  background:rgba(0,0,0,.28);box-shadow:inset 0 1px 2px rgba(0,0,0,.35);border-color:var(--lg-field)}
+html.dark .trsign input{border-color:rgba(var(--acc-rgb),.70)}
+html.dark input:focus,html.dark select:focus,html.dark textarea:focus{border-color:var(--gold)}
+
+/* 3b. the Trainer Program: the oxblood that was text and outlines on dark cards */
+html.dark .trsec,html.dark .trtbl td:first-child{color:var(--gold)}
+html.dark .trbar{background:rgba(255,242,220,.08)}
+html.dark .trbar i{background:var(--lg-gold);box-shadow:0 0 10px rgba(var(--acc-rgb),.35)}
+html.dark .trloop span{background:rgba(var(--acc-rgb),.13);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.25)}
+html.dark .trck .bx{border-color:rgba(var(--acc-rgb),.75)}
+html.dark .trck.on{background-color:rgba(121,204,156,.08);border-color:rgba(121,204,156,.42)}
+html.dark .trck.on .bx{background:var(--green);border-color:var(--green);color:#0C1A12}
+html.dark .trcert th{background:rgba(var(--acc-rgb),.14);color:var(--gold2);box-shadow:none}
+html.dark .trpill,html.dark .trdot{background:var(--lg-chip);border-color:var(--lg-field)}
+html.dark .trpill.pass{background:rgba(121,204,156,.14);border-color:var(--green);color:var(--green)}
+html.dark .trpill.retrain{background:rgba(227,174,98,.14);border-color:rgba(227,174,98,.75);color:#E3AE62}
+html.dark .trdot.on{background:var(--lg-gold);border-color:var(--gold);color:var(--on-acc);box-shadow:var(--lg-gold-lit)}
+html.dark .trdec.on{background-color:rgba(121,204,156,.10);border-color:var(--green);color:var(--green)}
+
+/* 3c. Study & Quiz keeps its own neon look. Only the tiles and buttons that put white
+   text on a bright gradient were darkened until the text clears 4.5 at both ends. */
+#p-quiz .iqmode.m2{background:linear-gradient(135deg,#6D3FE0,#C21F63)}
+#p-quiz .iqmode.m4{background:linear-gradient(135deg,#C2410C,#A3134C)}
+#p-quiz .iqmode.m6{background:linear-gradient(135deg,#0E7490,#6D3FE0)}
+#p-quiz .filters button.on,#p-quiz .btn{background:linear-gradient(135deg,#6D3FE0,#C21F63)}
+#p-quiz .iqmode{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>

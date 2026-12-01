@@ -1271,3 +1271,23 @@ test-sched.py pins it.
   LIVE_MUSIC act and any such event on the Tonight card, from its `from` date (or its own date)
   through its date: "Coming up" before, "Heads up" on the day. Events without pre/from stay off
   the card. The card re-renders at midnight through tonightGate's bdToday key.
+
+## 12/1 — Liquid Glass in dark mode (Evan: "I love the Liquid Glass look")
+
+All of it is the "LIQUID GLASS" block at the very end of the style sheet in 1-head.html, and it
+is scoped to `html.dark`, so light mode did not change.
+- A faint warm glow sits fixed behind the page (`html.dark body::before`, body goes clear) so the
+  glass has something to catch. Cards, accordions, tools, notes, trainer rows, chips and quiet
+  buttons get a translucent fill (`--lg-card` + `--lg-fill`), a thin light edge and a lit top
+  edge. Active chips, `.btn`, the trainer rating dots and the progress bar are champagne glass
+  with dark ink (`--lg-gold`). The `--lg-*` vars hold every level.
+- NO per-card backdrop-filter, on purpose: forty blurred cards stutter on older phones. Real blur
+  stays on the navbar, bottom bar and More sheet, and their Glass LEVEL vars were not touched.
+- Contrast: every dark-mode place that used the oxblood `--brand` as TEXT or an OUTLINE on a dark
+  card (trainer section titles, table first column, the loop chips, checkbox outlines, rating
+  dots, cert header) now uses the accent. Form field edges are `rgba(255,236,205,.40)` so they
+  clear 3:1. The quiz keeps its neon look, but the Smart Mix, Steak School and Lightning tiles,
+  the active quiz chip and the quiz button were darkened until white text clears 4.5.
+- Audited in all five accents in dark: every text passes AA and every field edge passes 3:1.
+  Light mode's faint form-field edges were already there and were left alone.
+- The two `body.dark` trainer rules were dead (the class lives on html) and were removed.

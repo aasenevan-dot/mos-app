@@ -501,7 +501,7 @@ async def main():
         lanes=await pg.evaluate("""(function(){const names=COCKTAILS.map(c=>c.n);
           return DRINK_PITCH.slice(0,8).map(r=>r[1]).join(', ').split(/,\\s*| or /).map(x=>x.trim()).filter(x=>x&&!names.includes(x));})()""")
         if lanes: bad.append(f"recommendation lanes name drinks not on the menu: {lanes}")
-        if "Newton's Law" not in await pg.evaluate("PICK_LINE"):
+        if "The Rockefeller" not in await pg.evaluate("PICK_LINE"):
             bad.append("greet picks do not follow DRINK_PITCH")
         # the reference tab
         await pg.evaluate("go('extra')")

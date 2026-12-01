@@ -758,7 +758,7 @@ placeholder(D3, "each temperature, cut open",
   "Six cross-sections side by side, same cut, same lighting. Nothing teaches temps like a photo lineup.");
 
 {
-  const s = page("The Prime Cuts", "Filet through Australian Wagyu", D3);
+  const s = page("The Prime Cuts", "Filet through Mo's Tomahawk", D3);
   rows(s, [
     ["•", "Filet Mignon  6 oz $54 / 10 oz $79.  ", "Center cut, almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Rosemary Maldon salt to finish."],
     ["•", "FarBuckle Filet  6 oz $63 / 10 oz $87.  ", "The show filet, seared and finished at the table. Any cut can be FarBuckled for roughly a $9 upcharge."],
@@ -772,7 +772,7 @@ placeholder(D3, "each temperature, cut open",
 {
   const s = page("The Prime Cuts", "The big ones", D3);
   rows(s, [
-    ["•", "Australian Wagyu  32 oz $150.  ", "A ribeye that keeps the whole rib bone. The bone lets marrow render into the meat, a butteriness you can only get this way."],
+    ["•", "Mo's Tomahawk  32 oz $150.  ", "A ribeye that keeps the whole rib bone. The bone lets marrow render into the meat, a butteriness you can only get this way."],
     ["•", "Australian Wagyu Filet  6 oz $95 / 10 oz $135.  ", "Australian cattle crossbred with Japanese wagyu — even one generation lifts the marbling. Wagyu fat melts lower, so it runs juicy at rare. The easy level-up for a filet person."],
     ["•", "Japanese A5 Wagyu  $25 an ounce.  ", "Kagoshima Prefecture. Learn it as a story, not a spec sheet — see the next slide."],
     ["•", "48 oz USDA Choice Porterhouse  $180.  ", "Not wagyu, and honest about it. About 22 oz of strip, 12 oz of filet, roughly a 10 oz bone. Two people split it for a manager-cut experience at a great value."],
@@ -836,7 +836,7 @@ placeholder(D3, "each temperature, cut open",
     ["The FarBuckle", "front and back run it together",
       "Ring the steak at the guest's temperature. Bring the sizzling skillet, tongs, gloves, tray, rosemary salt, beef tallow, warm butter. At the table: steaks into the skillet, let them work while you talk, butter them, tallow before pulling, finish with rosemary salt, serve."],
     ["A5 and Porterhouse", "the manager slices",
-      "Butcher block, Japanese knife, honing iron, gloves, rosemary salt. The manager slices and tells the story. Your job is a flawless setup and the Hanzo knives preset. The porterhouse, the spinalis, the Australian Wagyu and the A5 are all manager-cut tableside."],
+      "Butcher block, Japanese knife, honing iron, gloves, rosemary salt. The manager slices and tells the story. Your job is a flawless setup and the Hanzo knives preset. The porterhouse, the spinalis, the Mo's Tomahawk and the A5 are all manager-cut tableside."],
     ["The smoke show", "+$3, huge reaction",
       "The Smoked Draft Old Fashioned can be smoked. The bartender builds it, you smoke it under the lid on your tray, and you lift the lid at the table. Cheap theater, big payoff."]
   ], { cols: 3, top: 1.72, h: 2.7, bodyFs: 11 });
@@ -855,7 +855,7 @@ placeholder(D3, "every tableside setup, tray by tray",
       items: [
         "48 oz USDA Choice Porterhouse — $180.",
         "Spinalis / Ribeye Cap — $14 an ounce, $10 on Spinalis Sunday.",
-        "Australian Wagyu — 32 oz, $150.",
+        "Mo's Tomahawk — 32 oz, $150.",
         "45-Day Dry-Aged Bone-In Ribeye — 22 oz.",
         "They live on the cut board, not the printed menu — mentioning them makes a guest feel like an insider."
       ]
@@ -1325,7 +1325,7 @@ placeholder(D9, "the straight tequila page from Toast",
   const s = page("The regions", "One breath each", D9);
   const regions = [
     ["Napa Valley", "", "big steak red"],
-    ["Mountain Napa", "", "Howell, Spring, Veeder — darker and firmer. Ribeye and Australian Wagyu."],
+    ["Mountain Napa", "", "Howell, Spring, Veeder — darker and firmer. Ribeye and Mo's Tomahawk."],
     ["Russian River", "", "silky, fog-cooled Pinot. Fish or filet."],
     ["Willamette", "", "elegant, not heavy."],
     ["Burgundy & Chablis", "", "refined and food-driven — earth, mineral, acid."],

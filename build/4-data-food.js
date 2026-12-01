@@ -388,7 +388,7 @@ const LEADS = {
  "Spinalis Sunday":"The ribeye cap at $10/oz, one day a week.",
  "Spinalis / Ribeye Cap":"The cap of the ribeye — tenderness that rivals a filet, with ribeye richness. Manager cut.",
  "48 oz USDA Choice Porterhouse":"48 oz for two, cut tableside by a manager.",
- "Australian Wagyu":"32 oz bone-in wagyu tomahawk, $150, cut tableside by a manager.",
+ "Mo's Tomahawk":"32 oz bone-in wagyu tomahawk, $150, cut tableside by a manager.",
  "Japanese A5 Wagyu":"From Kagoshima. A manager slices it tableside — the best cut in the city."
 };
 
@@ -438,7 +438,7 @@ const ALLERGENS = [
  ["The PD — 15 oz Hand-Cut Filet","$115",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["4 oz Filet Mignon","$30",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Spinalis / Ribeye Cap","$14/oz",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
- ["Australian Wagyu","$150",["beef","dairy"],"32 oz bone-in manager-cut special (the tomahawk). Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
+ ["Mo's Tomahawk","$150",["beef","dairy"],"32 oz bone-in manager-cut special (the tomahawk). Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["45-Day 22 oz Dry-Aged Bone-In Ribeye","$110",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Filet Sliders (2)","$18",["beef","gluten","dairy","egg","allium","cross-contact"],"Slider buns (gluten), provolone (dairy), smoked garlic aioli (egg, allium), crispy onion strings. Same slider as the lounge listing."],
  ["Add 2 Scallops","$14",["shellfish"],"Scallops are shellfish."],
@@ -614,14 +614,14 @@ const DEVOUR = {
 };
 
 const SPECIALS_ON=[
- ["Australian Wagyu","$150","32 oz wagyu tomahawk — ribeye on the whole rib bone — cut tableside by a manager. $150 any night on its own; on Tuesdays it is Tomahawk Tuesday (dinner for two, same $150). The bone lets marrow render during cooking, and the heavy marbling makes it the richest cut after Japanese A5. Wagyu rule: serve rare to med-rare — nudge, don't argue.","Manager cut"],
+ ["Mo's Tomahawk","$150","32 oz wagyu tomahawk — ribeye on the whole rib bone — cut tableside by a manager. $150 any night on its own; on Tuesdays it is Tomahawk Tuesday (dinner for two, same $150). The bone lets marrow render during cooking, and the heavy marbling makes it the richest cut after Japanese A5. Wagyu rule: serve rare to med-rare — nudge, don't argue.","Manager cut"],
  ["Denver Cut","$58","Running in place of the Dry Aged New York Strip, at the same price. A chuck cut — prime, fattier and heartier through the belly, with less marbling than the strip. Serve it rare, medium-rare or medium; past that it turns gamey.",""],
  ["48 oz USDA Choice Porterhouse","$180 when it runs","NOT wagyu — USDA Choice. 48 oz total: roughly a 22 oz NY strip, a 12 oz filet, and about a 10 oz bone — it varies a little with the cut. A manager slices it tableside off the board. The pitch: two people split it for a high-class manager-cut steak experience at a serious value — and there's no split-plate charge.","Manager cut"],
  ["MS10 Diamonte Ribeye","$167","Off the printed menu. Ask a manager for the ounces, the grade and the plate before you pitch it.","Off menu"],
  ["Spinalis / Ribeye Cap","$14/oz","Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. A manager cuts it tableside.","Manager cut"],
  ["Spinalis Sunday","$10/oz every Sunday","The same ribeye cap, four dollars an ounce cheaper, one day a week. Minimum 6 oz. It is on the restaurant's own weekly-features page — the easiest upsell we have on a Sunday.","weekly feature"],
  ["45-Day 22 oz Dry-Aged Bone-In Ribeye","$110","Menu item of the week. Forty-five days of cold, moving air pulls the moisture out and concentrates the beef, while the meat's own enzymes break proteins down into amino acids and soften the connective tissue. That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy, with the bone adding even more depth.",""],
- ["Tomahawk Tuesday","$150 dinner for two","Every Tuesday: the 32 oz Australian Wagyu tomahawk for two with two soups or salads, one side to share, and our signature Brown Butter Cake — $150. Any other night the same 32 oz tomahawk is $150 on its own, with no sides or cake. Mo's is seed-oil free — cooked with 100% beef tallow and grass-fed butter.","weekly feature"],
+ ["Tomahawk Tuesday","$150 dinner for two","Every Tuesday: the 32 oz Mo's Tomahawk for two with two soups or salads, one side to share, and our signature Brown Butter Cake — $150. Any other night the same 32 oz tomahawk is $150 on its own, with no sides or cake. Mo's is seed-oil free — cooked with 100% beef tallow and grass-fed butter.","weekly feature"],
  ["Ladies Night — every Thursday","$10 martinis + \u00bd-off apps","Ladies get $10 martinis and half-price appetizers in the lounge, every Thursday night.","weekly feature"],
  ["DEVOUR Indy — 3-course prix-fixe","Aug 24 – Sep 6 · from $45/pp","Menu picture, the deal in plain terms, and the upsell blueprint are in the Devour section at the top of this tab — and you can open the picture from Events too. Per-person price is the entrée — steer to Spinalis $65 / Filet $55, and always add an enhancement.","Limited time"],
 ];

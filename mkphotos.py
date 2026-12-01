@@ -29,6 +29,7 @@ PLATES = {
  "bleu-cheese-crust":"Horseradish-Bleu Cheese Crust",
  "roasted-mushrooms":"Roasted Mushrooms",
  "chicken-parm-sandwich":"Chicken Parm Sandwich",
+ "australian-wagyu-plate":"Australian Wagyu Filet",
 }
 
 # photo file (no .jpg)  ->  the EXACT menu item name in 4-data-food.js
@@ -54,7 +55,7 @@ DISHES = {
  "house-salad":"House Salad",
  "jalapeno-potatoes-au-gratin":"Jalapeno Potatoes Au Gratin",
  "japanese-a5-wagyu":"Japanese A5 Wagyu",
- "k-d-s-tomahawk":"Australian Wagyu",
+ "k-d-s-tomahawk":"Mo's Tomahawk",
  "lobster-bisque":"Lobster Bisque",
  "lobster-mac-n-cheese":"Lobster Mac N' Cheese",
  "mo-s-cookie":"Mo's Cookie / Prime Cookie",

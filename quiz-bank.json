@@ -552,7 +552,7 @@
   "kind": "price",
   "use": 4,
   "diff": 2,
-  "src": "STEAK.entrees_steaks[Australian Wagyu Filet].price: \"6 oz $95 / 10 oz $135\"; specials_on[Australian Wagyu].price: \"$140\"; [Japanese A5 Wagyu].price: \"$25/oz — 6 oz is a listed $150\" [vfy: build/4-data-food.js]"
+  "src": "STEAK.entrees_steaks[Australian Wagyu Filet].price: \"6 oz $95 / 10 oz $135\"; specials_on[Mo's Tomahawk].price: \"$140\"; [Japanese A5 Wagyu].price: \"$25/oz — 6 oz is a listed $150\" [vfy: build/4-data-food.js]"
  },
  {
   "q": "A filet regular wants 'same tenderness, but richer.' The easy level-up and its 6 oz price?",
@@ -687,7 +687,7 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "entrees_steaks[Australian Wagyu Filet]: \"Wagyu fat melts at a lower temperature, so it runs juicy even at rare.\" (wrong answers are the Filet & Lobster, 32 oz Australian Wagyu, and FarBuckle lines)"
+  "src": "entrees_steaks[Australian Wagyu Filet]: \"Wagyu fat melts at a lower temperature, so it runs juicy even at rare.\" (wrong answers are the Filet & Lobster, 32 oz Mo's Tomahawk, and FarBuckle lines)"
  },
  {
   "q": "What gives the Australian Wagyu Filet its marbling?",
@@ -837,7 +837,7 @@
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "pairings[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\" (Delmonico/Australian Wagyu: \"Cabernet cuts through the marbling and fat.\"; Porterhouse: \"Big shared cut wants a big shared bottle\"; A5: \"acid or polish both work\")"
+  "src": "pairings[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\" (Delmonico/Mo's Tomahawk: \"Cabernet cuts through the marbling and fat.\"; Porterhouse: \"Big shared cut wants a big shared bottle\"; A5: \"acid or polish both work\")"
  },
  {
   "q": "Guest wants their Delmonico done FarBuckle-style. Roughly what's the upcharge?",
@@ -897,7 +897,7 @@
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "PAIRINGS[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\" vs PAIRINGS[Delmonico Ribeye / Australian Wagyu].line: \"Cabernet cuts through the marbling and fat.\"; PAIRINGS[48 oz Porterhouse]: \"Big shared cut wants a big shared bottle\" (2-data-wine.js)"
+  "src": "PAIRINGS[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\" vs PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].line: \"Cabernet cuts through the marbling and fat.\"; PAIRINGS[48 oz Porterhouse]: \"Big shared cut wants a big shared bottle\" (2-data-wine.js)"
  },
  {
   "q": "Filet guest wants the lightest Pinot by the glass. Which pour?",
@@ -1070,9 +1070,9 @@
   "w": [
    "Spinalis / ribeye cap",
    "48 oz USDA Choice Porterhouse",
-   "32 oz Australian Wagyu"
+   "32 oz Mo's Tomahawk"
   ],
-  "why": "The PD (15 oz hand-cut filet) is on the printed menu. The spinalis, porterhouse and 32 oz Australian Wagyu are manager-cut specials.",
+  "why": "The PD (15 oz hand-cut filet) is on the printed menu. The spinalis, porterhouse and 32 oz Mo's Tomahawk are manager-cut specials.",
   "t": "filet",
   "kind": "spec",
   "use": 3,
@@ -1182,7 +1182,7 @@
   "kind": "pairing",
   "use": 5,
   "diff": 1,
-  "src": "WINE.pairings[Delmonico Ribeye / Australian Wagyu].line: \"Cabernet cuts through the marbling and fat.\" (2-data-wine.js L149; decoys = Filet L145, A5 Wagyu L161, Porterhouse L157)"
+  "src": "WINE.pairings[Delmonico Ribeye / Mo's Tomahawk].line: \"Cabernet cuts through the marbling and fat.\" (2-data-wine.js L149; decoys = Filet L145, A5 Wagyu L161, Porterhouse L157)"
  },
  {
   "q": "Which bottle is this week's wine of the week?",
@@ -1230,7 +1230,7 @@
   "src": "SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye].price: \"$110\""
  },
  {
-  "q": "What does the 32 oz Australian Wagyu manager cut cost?",
+  "q": "What does the 32 oz Mo's Tomahawk manager cut cost?",
   "a": "$140",
   "w": [
    "$170",
@@ -1242,10 +1242,10 @@
   "kind": "price",
   "use": 5,
   "diff": 1,
-  "src": "SPECIALS_ON[Australian Wagyu].price: \"$140\" — desc: \"32 oz wagyu ribeye with the whole rib bone, cut tableside by a manager\""
+  "src": "SPECIALS_ON[Mo's Tomahawk].price: \"$140\" — desc: \"32 oz wagyu ribeye with the whole rib bone, cut tableside by a manager\""
  },
  {
-  "q": "A guest orders the 32 oz Australian Wagyu medium well. What is the move?",
+  "q": "A guest orders the 32 oz Mo's Tomahawk medium well. What is the move?",
   "a": "Nudge toward rare to med-rare, but don't argue",
   "w": [
    "Offer to butterfly it",
@@ -1257,13 +1257,13 @@
   "kind": "temp",
   "use": 5,
   "diff": 2,
-  "src": "SPECIALS_ON[Australian Wagyu].desc: \"Wagyu rule: serve rare to med-rare — nudge, don't argue.\" — TEMPS[Well]: \"offer to butterfly a well-done filet\""
+  "src": "SPECIALS_ON[Mo's Tomahawk].desc: \"Wagyu rule: serve rare to med-rare — nudge, don't argue.\" — TEMPS[Well]: \"offer to butterfly a well-done filet\""
  },
  {
   "q": "What grade of beef is the 48 oz Porterhouse?",
   "a": "USDA Choice",
   "w": [
-   "Australian Wagyu",
+   "Mo's Tomahawk",
    "Prime",
    "Japanese A5"
   ],
@@ -1308,16 +1308,16 @@
   "q": "Which big cut is NOT cut tableside by a manager?",
   "a": "45-Day Dry-Aged Bone-In Ribeye",
   "w": [
-   "32 oz Australian Wagyu",
+   "32 oz Mo's Tomahawk",
    "48 oz USDA Choice Porterhouse",
    "Spinalis / Ribeye Cap"
   ],
-  "why": "Australian Wagyu, Porterhouse and Spinalis are all Manager cut. The 45-Day comes out plated, no tableside show.",
+  "why": "Mo's Tomahawk, Porterhouse and Spinalis are all Manager cut. The 45-Day comes out plated, no tableside show.",
   "t": "ribeye",
   "kind": "service",
   "use": 5,
   "diff": 2,
-  "src": "SPECIALS_ON: Australian Wagyu, 48 oz USDA Choice Porterhouse and Spinalis / Ribeye Cap are tagged \"Manager cut\"; the 45-Day 22 oz Dry-Aged Bone-In Ribeye has an empty tag and no tableside line in its desc"
+  "src": "SPECIALS_ON: Mo's Tomahawk, 48 oz USDA Choice Porterhouse and Spinalis / Ribeye Cap are tagged \"Manager cut\"; the 45-Day 22 oz Dry-Aged Bone-In Ribeye has an empty tag and no tableside line in its desc"
  },
  {
   "q": "A guest with a dairy allergy orders the 45-Day Dry-Aged Ribeye. What do you say?",
@@ -1362,7 +1362,7 @@
   "kind": "price",
   "use": 5,
   "diff": 1,
-  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Japanese A5 Wagyu].price: \"$25/oz — 6 oz is a listed $150\"; SPECIALS_ON[Australian Wagyu]: \"$140\"; Entrees[Australian Wagyu Filet]: \"10 oz $135\"; SPECIALS_ON[48 oz USDA Choice Porterhouse]: \"$170\""
+  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Japanese A5 Wagyu].price: \"$25/oz — 6 oz is a listed $150\"; SPECIALS_ON[Mo's Tomahawk]: \"$140\"; Entrees[Australian Wagyu Filet]: \"10 oz $135\"; SPECIALS_ON[48 oz USDA Choice Porterhouse]: \"$170\""
  },
  {
   "q": "Which cut rings at $25 per ounce?",
@@ -1370,14 +1370,14 @@
   "w": [
    "Spinalis / Ribeye Cap",
    "Australian Wagyu Filet",
-   "32 oz Australian Wagyu"
+   "32 oz Mo's Tomahawk"
   ],
   "why": "A5 is $25/oz. Spinalis is $14/oz ($10/oz Sundays); the Australian cuts are flat-priced.",
   "t": "ribeye",
   "kind": "price",
   "use": 5,
   "diff": 2,
-  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Japanese A5 Wagyu].price: \"$25/oz\"; SPECIALS_ON[Spinalis / Ribeye Cap].price: \"$14/oz\"; SPECIALS_ON[Spinalis Sunday]: \"$10/oz every Sunday\"; Entrees[Australian Wagyu Filet]: \"6 oz $95 / 10 oz $135\"; SPECIALS_ON[Australian Wagyu]: \"$140\""
+  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Japanese A5 Wagyu].price: \"$25/oz\"; SPECIALS_ON[Spinalis / Ribeye Cap].price: \"$14/oz\"; SPECIALS_ON[Spinalis Sunday]: \"$10/oz every Sunday\"; Entrees[Australian Wagyu Filet]: \"6 oz $95 / 10 oz $135\"; SPECIALS_ON[Mo's Tomahawk]: \"$140\""
  },
  {
   "q": "Why do we serve the A5 rare to medium rare?",
@@ -1447,15 +1447,15 @@
    "14 oz at $58",
    "32 oz at $140"
   ],
-  "why": "16 oz, $80. The 22 oz $110 is the 45-Day, 14 oz $58 is the NY Strip we're out of, 32 oz $140 is the Australian Wagyu.",
+  "why": "16 oz, $80. The 22 oz $110 is the 45-Day, 14 oz $58 is the NY Strip we're out of, 32 oz $140 is the Mo's Tomahawk.",
   "t": "ribeye",
   "kind": "price",
   "use": 5,
   "diff": 1,
-  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Delmonico Ribeye].price: \"16 oz $80\"; SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye]: \"$110\"; SPECIALS_PAST[Dry Aged New York Strip]: \"14 oz $58... we are OUT of it\"; SPECIALS_ON[Australian Wagyu]: \"$140\" / \"32 oz\""
+  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Delmonico Ribeye].price: \"16 oz $80\"; SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye]: \"$110\"; SPECIALS_PAST[Dry Aged New York Strip]: \"14 oz $58... we are OUT of it\"; SPECIALS_ON[Mo's Tomahawk]: \"$140\" / \"32 oz\""
  },
  {
-  "q": "Pairing line for the Delmonico / Australian Wagyu?",
+  "q": "Pairing line for the Delmonico / Mo's Tomahawk?",
   "a": "Cabernet cuts through the marbling and fat",
   "w": [
    "Pinot Noir is lighter and complements the tenderness",
@@ -1467,7 +1467,7 @@
   "kind": "pairing",
   "use": 5,
   "diff": 2,
-  "src": "mos-app/build/2-data-wine.js PAIRINGS[Delmonico Ribeye / Australian Wagyu].line: \"Cabernet cuts through the marbling and fat.\"; PAIRINGS[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\"; PAIRINGS[48 oz Porterhouse].line: \"Big shared cut wants a big shared bottle\"; PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].line: \"Champagne for celebration, or polished power.\""
+  "src": "mos-app/build/2-data-wine.js PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].line: \"Cabernet cuts through the marbling and fat.\"; PAIRINGS[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\"; PAIRINGS[48 oz Porterhouse].line: \"Big shared cut wants a big shared bottle\"; PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].line: \"Champagne for celebration, or polished power.\""
  },
  {
   "q": "Guest wants a Napa Cab by the glass with the Delmonico. Which one pours by the glass?",
@@ -1512,7 +1512,7 @@
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "WINE.pairings[Delmonico Ribeye / Australian Wagyu].good: [\"Buehler Estate Cabernet\", \"Faust Napa Valley\", \"Caymus \\\"California\\\"\"]; better: [Cade Estate Howell Mountain, Groth Oakville Estate, Mt. Veeder Napa Valley]; best: [Opus One, \"Halo\" Trefethen, Patrimony by Daou, Caymus Special Select] (2-data-wine.js L150-152)"
+  "src": "WINE.pairings[Delmonico Ribeye / Mo's Tomahawk].good: [\"Buehler Estate Cabernet\", \"Faust Napa Valley\", \"Caymus \\\"California\\\"\"]; better: [Cade Estate Howell Mountain, Groth Oakville Estate, Mt. Veeder Napa Valley]; best: [Opus One, \"Halo\" Trefethen, Patrimony by Daou, Caymus Special Select] (2-data-wine.js L150-152)"
  },
  {
   "q": "Ticket shorthand for a Delmonico at medium rare?",
@@ -1582,7 +1582,7 @@
    "Tenderness that rivals a filet, with ribeye richness",
    "The richest cut after Japanese A5"
   ],
-  "why": "Say nutty and brown-butter. Cap-and-eye is the Delmonico; tenderness is the Spinalis; richest-after-A5 is the Australian Wagyu.",
+  "why": "Say nutty and brown-butter. Cap-and-eye is the Delmonico; tenderness is the Spinalis; richest-after-A5 is the Mo's Tomahawk.",
   "t": "ribeye",
   "kind": "spiel",
   "use": 4,
@@ -1590,7 +1590,7 @@
   "src": "SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye].desc: \"That is where the deep, nutty, brown-butter richness comes from — savory and profound rather than just beefy\""
  },
  {
-  "q": "Why do we pitch the bone on the 32 oz Australian Wagyu?",
+  "q": "Why do we pitch the bone on the 32 oz Mo's Tomahawk?",
   "a": "It lets marrow render during cooking",
   "w": [
    "It concentrates the beef like dry-aging",
@@ -1602,11 +1602,11 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "SPECIALS_ON[Australian Wagyu].desc: \"32 oz wagyu ribeye with the whole rib bone... The bone lets marrow render during cooking\""
+  "src": "SPECIALS_ON[Mo's Tomahawk].desc: \"32 oz wagyu ribeye with the whole rib bone... The bone lets marrow render during cooking\""
  },
  {
   "q": "Which cut does the app call the richest after Japanese A5?",
-  "a": "Australian Wagyu 32 oz",
+  "a": "Mo's Tomahawk 32 oz",
   "w": [
    "Delmonico Ribeye",
    "45-Day Dry-Aged Ribeye",
@@ -1617,7 +1617,7 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "SPECIALS_ON[Australian Wagyu].desc: \"the heavy marbling makes it the richest cut after Japanese A5\""
+  "src": "SPECIALS_ON[Mo's Tomahawk].desc: \"the heavy marbling makes it the richest cut after Japanese A5\""
  },
  {
   "q": "Which is NOT part of the 48 oz Porterhouse breakdown?",
@@ -1737,11 +1737,11 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "mos-app/build/4-data-food.js A5PITCH[2]: \"farmhands being unable to shout around them for fear of creating stress, playing classical music... are huge selling points\"; SPECIALS_ON[45-Day...]: \"Forty-five days of cold, moving air\"; SPECIALS_ON[Australian Wagyu]: \"The bone lets marrow render during cooking\"; Entrees[Australian Wagyu Filet]: \"even one generation of crossbreeding lifts the marbling way up\""
+  "src": "mos-app/build/4-data-food.js A5PITCH[2]: \"farmhands being unable to shout around them for fear of creating stress, playing classical music... are huge selling points\"; SPECIALS_ON[45-Day...]: \"Forty-five days of cold, moving air\"; SPECIALS_ON[Mo's Tomahawk]: \"The bone lets marrow render during cooking\"; Entrees[Australian Wagyu Filet]: \"even one generation of crossbreeding lifts the marbling way up\""
  },
  {
   "q": "Richest cut after the Japanese A5, per the specials sheet?",
-  "a": "32 oz Australian Wagyu",
+  "a": "32 oz Mo's Tomahawk",
   "w": [
    "Delmonico Ribeye",
    "45-Day Dry-Aged Bone-In Ribeye",
@@ -1752,7 +1752,7 @@
   "kind": "spiel",
   "use": 4,
   "diff": 2,
-  "src": "mos-app/build/4-data-food.js SPECIALS_ON[Australian Wagyu]: \"32 oz wagyu ribeye with the whole rib bone... the heavy marbling makes it the richest cut after Japanese A5\""
+  "src": "mos-app/build/4-data-food.js SPECIALS_ON[Mo's Tomahawk]: \"32 oz wagyu ribeye with the whole rib bone... the heavy marbling makes it the richest cut after Japanese A5\""
  },
  {
   "q": "Guest wants ribeye richness with tenderness that rivals a filet. Which special?",
@@ -1797,10 +1797,10 @@
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "mos-app/build/2-data-wine.js PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].good: \"Moet Imperial Brut\"; line: \"Champagne for celebration, or polished power. The fat is the whole story — acid or polish both work.\"; PAIRINGS[Delmonico Ribeye / Australian Wagyu].good: \"Buehler Estate Cabernet, Faust Napa Valley, Caymus \\\"California\\\"\"; PAIRINGS[48 oz Porterhouse].good: \"Bodegas Penafiel Ribera del Duero\""
+  "src": "mos-app/build/2-data-wine.js PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].good: \"Moet Imperial Brut\"; line: \"Champagne for celebration, or polished power. The fat is the whole story — acid or polish both work.\"; PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].good: \"Buehler Estate Cabernet, Faust Napa Valley, Caymus \\\"California\\\"\"; PAIRINGS[48 oz Porterhouse].good: \"Bodegas Penafiel Ribera del Duero\""
  },
  {
-  "q": "The Australian Wagyu special is…",
+  "q": "The Mo's Tomahawk special is…",
   "a": "A 32 oz bone-in ribeye, $140, manager cut",
   "w": [
    "A 22 oz bone-in ribeye, $110, dry-aged 45 days",
@@ -1812,7 +1812,7 @@
   "kind": "spec",
   "use": 4,
   "diff": 2,
-  "src": "SPECIALS_ON[Australian Wagyu]: \"$140 — 32 oz wagyu ribeye with the whole rib bone, cut tableside by a manager.\""
+  "src": "SPECIALS_ON[Mo's Tomahawk]: \"$140 — 32 oz wagyu ribeye with the whole rib bone, cut tableside by a manager.\""
  },
  {
   "q": "The 45-Day is…",
@@ -1842,14 +1842,14 @@
   "kind": "spec",
   "use": 3,
   "diff": 2,
-  "src": "STEAK.entrees_steaks[Delmonico Ribeye]: \"beefy fat renders between the cap and the eye with every bite\" (4-data-food.js L135; decoys = NY Strip fat cap L617, Australian Wagyu rib bone L600, Denver chuck belly L601)"
+  "src": "STEAK.entrees_steaks[Delmonico Ribeye]: \"beefy fat renders between the cap and the eye with every bite\" (4-data-food.js L135; decoys = NY Strip fat cap L617, Mo's Tomahawk rib bone L600, Denver chuck belly L601)"
  },
  {
   "q": "Which of these specials is NOT a manager cut?",
   "a": "45-Day 22 oz Dry-Aged Bone-In Ribeye",
   "w": [
    "Spinalis / Ribeye Cap",
-   "Australian Wagyu (32 oz)",
+   "Mo's Tomahawk (32 oz)",
    "48 oz USDA Choice Porterhouse"
   ],
   "why": "The 45-Day comes out of the kitchen like any steak. Spinalis, the 32 oz Wagyu and the Porterhouse all get a manager at the table.",
@@ -1857,7 +1857,7 @@
   "kind": "service",
   "use": 3,
   "diff": 2,
-  "src": "STEAK.specials_on: tag \"Manager cut\" on Spinalis / Ribeye Cap (L603), Australian Wagyu (L600), 48 oz USDA Choice Porterhouse (L602); 45-Day 22 oz Dry-Aged Bone-In Ribeye tag is empty (L605) (4-data-food.js)"
+  "src": "STEAK.specials_on: tag \"Manager cut\" on Spinalis / Ribeye Cap (L603), Mo's Tomahawk (L600), 48 oz USDA Choice Porterhouse (L602); 45-Day 22 oz Dry-Aged Bone-In Ribeye tag is empty (L605) (4-data-food.js)"
  },
  {
   "q": "Ribeye guest wants a classic, high-tannin Oakville Cab. Which bottle?",
@@ -1887,7 +1887,7 @@
   "kind": "pairing",
   "use": 3,
   "diff": 2,
-  "src": "WINE.fast_answers[0]: \"Driest / firmest Cabernet bottle — Cade Howell Mountain, then Mt. Veeder — Mountain structure, darker fruit, graphite, high tannin. Use with ribeye or Australian Wagyu.\"; fast_answers[1]: \"Most plush Cabernet bottle — Caymus Napa / Caymus California\" (2-data-wine.js L268-269)"
+  "src": "WINE.fast_answers[0]: \"Driest / firmest Cabernet bottle — Cade Howell Mountain, then Mt. Veeder — Mountain structure, darker fruit, graphite, high tannin. Use with ribeye or Mo's Tomahawk.\"; fast_answers[1]: \"Most plush Cabernet bottle — Caymus Napa / Caymus California\" (2-data-wine.js L268-269)"
  },
  {
   "q": "Guest wants the Delmonico finished FarBuckle-style. Roughly what's the upcharge?",
@@ -1932,28 +1932,28 @@
   "kind": "pairing",
   "use": 3,
   "diff": 3,
-  "src": "PAIRINGS[48 oz Porterhouse (board service)].best: \"Le Serre Nuove \\\"Ornellaia\\\" 3L\" — line: \"go structured or large format\"; WINES[Le Serre Nuove \"Ornellaia\" 3L 2022].pair: \"Large steak table, Australian Wagyu, Porterhouse\""
+  "src": "PAIRINGS[48 oz Porterhouse (board service)].best: \"Le Serre Nuove \\\"Ornellaia\\\" 3L\" — line: \"go structured or large format\"; WINES[Le Serre Nuove \"Ornellaia\" 3L 2022].pair: \"Large steak table, Mo's Tomahawk, Porterhouse\""
  },
  {
   "q": "Which cut shares the Delmonico's line, 'Cabernet cuts through the marbling and fat'?",
-  "a": "Australian Wagyu",
+  "a": "Mo's Tomahawk",
   "w": [
    "48 oz Porterhouse",
    "Japanese A5 Wagyu",
    "FarBuckle Filet"
   ],
-  "why": "Delmonico and Australian Wagyu pair the same way: Cab against marbling. Porterhouse gets the big-shared-bottle line.",
+  "why": "Delmonico and Mo's Tomahawk pair the same way: Cab against marbling. Porterhouse gets the big-shared-bottle line.",
   "t": "ribeye",
   "kind": "pairing",
   "use": 3,
   "diff": 2,
-  "src": "PAIRINGS[Delmonico Ribeye / Australian Wagyu].line: \"Cabernet cuts through the marbling and fat.\""
+  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].line: \"Cabernet cuts through the marbling and fat.\""
  },
  {
   "q": "A guest asks for the 'Australian Wagyu Porterhouse.' What do you tell them?",
   "a": "Same 48 oz cut — it is the USDA Choice Porterhouse now",
   "w": [
-   "It is the 32 oz Australian Wagyu manager cut",
+   "It is the 32 oz Mo's Tomahawk manager cut",
    "It is off the menu, offer the Denver Cut",
    "It is the Australian Wagyu Tuesday package"
   ],
@@ -1977,7 +1977,7 @@
   "kind": "pairing",
   "use": 3,
   "diff": 2,
-  "src": "mos-app/build/2-data-wine.js PAIRINGS[Delmonico Ribeye / Australian Wagyu].better: \"Cade Estate Howell Mountain, Groth Oakville Estate, Mt. Veeder Napa Valley\"; good: \"Buehler Estate Cabernet...\"; best: \"Opus One...\"; PAIRINGS[Filet Mignon / FarBuckle Filet].good: \"Landmark \\\"Overlook\\\" Pinot Noir\"; WINES[Groth Oakville Estate 2022].p: \"$150\", pitch: \"tannin for marbling\""
+  "src": "mos-app/build/2-data-wine.js PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].better: \"Cade Estate Howell Mountain, Groth Oakville Estate, Mt. Veeder Napa Valley\"; good: \"Buehler Estate Cabernet...\"; best: \"Opus One...\"; PAIRINGS[Filet Mignon / FarBuckle Filet].good: \"Landmark \\\"Overlook\\\" Pinot Noir\"; WINES[Groth Oakville Estate 2022].p: \"$150\", pitch: \"tannin for marbling\""
  },
  {
   "q": "A5 table wants a top-shelf red, not bubbles. Which is on the A5 'best' list?",
@@ -1992,7 +1992,7 @@
   "kind": "pairing",
   "use": 3,
   "diff": 3,
-  "src": "mos-app/build/2-data-wine.js PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].best: \"Louis Roederer Cristal, Opus One, Quintessa Napa Valley, Ornellaia Super Tuscan\"; better: \"Taittinger Brut, Veuve Clicquot, Domaine Drouhin\"; WINES[Quintessa Napa Valley 2022].pair: \"Wagyu, Australian Wagyu, anniversary table\"; pitch: \"balance over power, built to elevate a premium steak rather than overpower it\""
+  "src": "mos-app/build/2-data-wine.js PAIRINGS[Japanese A5 Wagyu / A5 Nigiri].best: \"Louis Roederer Cristal, Opus One, Quintessa Napa Valley, Ornellaia Super Tuscan\"; better: \"Taittinger Brut, Veuve Clicquot, Domaine Drouhin\"; WINES[Quintessa Napa Valley 2022].pair: \"Wagyu, Mo's Tomahawk, anniversary table\"; pitch: \"balance over power, built to elevate a premium steak rather than overpower it\""
  },
  {
   "q": "What does the 45-day dry age do for the bone-in ribeye?",
@@ -2037,7 +2037,7 @@
   "kind": "history",
   "use": 2,
   "diff": 2,
-  "src": "SPECIALS_PAST[Australian Wagyu Tuesday]: \"$180 package... The 32 oz Australian Wagyu plus two glasses of wine, two soups or salads, and a signature Brown Butter Cake... Not running anymore, but worth knowing we did it.\" — SPECIALS_ON[Australian Wagyu].price: \"$140\""
+  "src": "SPECIALS_PAST[Australian Wagyu Tuesday]: \"$180 package... The 32 oz Mo's Tomahawk plus two glasses of wine, two soups or salads, and a signature Brown Butter Cake... Not running anymore, but worth knowing we did it.\" — SPECIALS_ON[Mo's Tomahawk].price: \"$140\""
  },
  {
   "q": "Guest: \"What does medium rare mean here?\" What do you say?",
@@ -2487,7 +2487,7 @@
   "kind": "temp",
   "use": 3,
   "diff": 2,
-  "src": "STEAK.specials_on[Denver Cut] (build/4-data-food.js SPECIALS_ON): \"Serve it rare, medium-rare or medium; past that it turns gamey\"; [Australian Wagyu]: \"serve rare to med-rare — nudge, don't argue\""
+  "src": "STEAK.specials_on[Denver Cut] (build/4-data-food.js SPECIALS_ON): \"Serve it rare, medium-rare or medium; past that it turns gamey\"; [Mo's Tomahawk]: \"serve rare to med-rare — nudge, don't argue\""
  },
  {
   "q": "A regular asks for 'the Steak 47' they remember as an entree. What do you do?",
@@ -4365,19 +4365,19 @@
   "src": "build/2-data-wine.js WOTW.contrast[0]: \"Bold red, but not another Napa Cab\" → \"Justin Isosceles\" — \"Paso Robles Bordeaux-style blend\"; WOTW.now.pitch: \"If you want something bold that isn’t another Napa Cab, Justin Isosceles is our wine of the week\"; Groth/Caymus Napa/Cade .r are all Napa"
  },
  {
-  "q": "Why does the list send a Ribeye or Australian Wagyu table to Groth instead of Justin?",
+  "q": "Why does the list send a Ribeye or Mo's Tomahawk table to Groth instead of Justin?",
   "a": "High tannin cuts through the fat and marbling",
   "w": [
    "Higher acid keeps it fresh with richer dishes",
    "Lower tannin keeps it soft for guests who find Cab dry",
    "Bottle age gives harmony instead of raw power"
   ],
-  "why": "Groth is high tannin — built for marbling. Say: the tannin cuts through the fat on the ribeye or the Australian Wagyu.",
+  "why": "Groth is high tannin — built for marbling. Say: the tannin cuts through the fat on the ribeye or the Mo's Tomahawk.",
   "t": "wine",
   "kind": "pairing",
   "use": 5,
   "diff": 2,
-  "src": "build/2-data-wine.js WOTW.contrast[2]: \"Ribeye or Australian Wagyu\" → \"Groth Oakville Estate\" — \"High tannin cuts through the fat.\"; WOTW.last.pair: \"the tannin is built for marbling\"; WINES[Groth].T: \"High\", .A: \"Med\""
+  "src": "build/2-data-wine.js WOTW.contrast[2]: \"Ribeye or Mo's Tomahawk\" → \"Groth Oakville Estate\" — \"High tannin cuts through the fat.\"; WOTW.last.pair: \"the tannin is built for marbling\"; WINES[Groth].T: \"High\", .A: \"Med\""
  },
  {
   "q": "Which guest gets Gary Farrell instead of Caymus Special Selection?",
@@ -4410,7 +4410,7 @@
   "src": "PAIRINGS[Filet Mignon / FarBuckle Filet].line: \"Pinot Noir is lighter than Cabernet and complements the tenderness.\" (wrong answers are the ribeye, NY strip and seafood tower lines)"
  },
  {
-  "q": "What's the one-line reason Cabernet goes with the Delmonico Ribeye or Australian Wagyu?",
+  "q": "What's the one-line reason Cabernet goes with the Delmonico Ribeye or Mo's Tomahawk?",
   "a": "It cuts through the marbling and fat",
   "w": [
    "It complements the tenderness of the cut",
@@ -4422,7 +4422,7 @@
   "kind": "pairing",
   "use": 5,
   "diff": 1,
-  "src": "PAIRINGS[Delmonico Ribeye / Australian Wagyu].line: \"Cabernet cuts through the marbling and fat.\" (wrong answers are the filet, sea bass and Merlot lines)"
+  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].line: \"Cabernet cuts through the marbling and fat.\" (wrong answers are the filet, sea bass and Merlot lines)"
  },
  {
   "q": "Four guests each want a glass of Cab. Which Good-tier bottle does the four-glass finder list?",
@@ -4707,7 +4707,7 @@
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "PAIRINGS[Delmonico Ribeye / Australian Wagyu].better: [\"Cade Estate Howell Mountain\", \"Groth Oakville Estate\", \"Mt. Veeder Napa Valley\"]; .good: [\"Buehler Estate Cabernet\", \"Faust Napa Valley\", \"Caymus \\\"California\\\"\"]; WINES[Cade Estate Howell Mountain 2022].p: \"$180\""
+  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].better: [\"Cade Estate Howell Mountain\", \"Groth Oakville Estate\", \"Mt. Veeder Napa Valley\"]; .good: [\"Buehler Estate Cabernet\", \"Faust Napa Valley\", \"Caymus \\\"California\\\"\"]; WINES[Cade Estate Howell Mountain 2022].p: \"$180\""
  },
  {
   "q": "Dry Aged NY Strip, Good tier, guest wants nothing from Napa. Which is on the finder?",
@@ -4861,18 +4861,18 @@
  },
  {
   "q": "Howell Mountain, Spring Mountain, Mt. Veeder — the say-this cut for mountain Napa?",
-  "a": "Ribeye or Australian Wagyu",
+  "a": "Ribeye or Mo's Tomahawk",
   "w": [
    "Filet Mignon",
    "Chilean Sea Bass",
    "Blackened Creole Salmon"
   ],
-  "why": "Rocky soil above the fog makes small, concentrated berries — darker, firmer, more graphite. Built for ribeye or Australian Wagyu.",
+  "why": "Rocky soil above the fog makes small, concentrated berries — darker, firmer, more graphite. Built for ribeye or Mo's Tomahawk.",
   "t": "wine",
   "kind": "pairing",
   "use": 4,
   "diff": 1,
-  "src": "REGIONS[Mountain Napa]: \"Howell Mtn, Spring Mtn, Mt. Veeder. Vines struggle in rocky soil above the fog, so berries come out small and concentrated — darker, firmer, more graphite. Say: best for ribeye or Australian Wagyu.\""
+  "src": "REGIONS[Mountain Napa]: \"Howell Mtn, Spring Mtn, Mt. Veeder. Vines struggle in rocky soil above the fog, so berries come out small and concentrated — darker, firmer, more graphite. Say: best for ribeye or Mo's Tomahawk.\""
  },
  {
   "q": "On the wine move, Gary Farrell Russian River Pinot gets which bottle line?",
@@ -5100,7 +5100,7 @@
   "src": "PAIRINGS[Filet Mignon / FarBuckle Filet].best: [\"Sea Smoke Estate \\\"TEN\\\"\", \"Joseph Drouhin Gevry-Chambertin\", \"Cain 5 \\\"Spring Mountain\\\"\"]; .better: [\"Domaine Drouhin \\\"Dundee Hills\\\"\", \"Gary Farrell Russian River Valley\", ...]; WINES[Sea Smoke Estate \"TEN\" 2023].p: \"$250\""
  },
  {
-  "q": "Which is NOT a Best-tier pairing for the Delmonico Ribeye / Australian Wagyu?",
+  "q": "Which is NOT a Best-tier pairing for the Delmonico Ribeye / Mo's Tomahawk?",
   "a": "Silver Oak \"Timeless\"",
   "w": [
    "Opus One",
@@ -5112,7 +5112,7 @@
   "kind": "pairing",
   "use": 3,
   "diff": 3,
-  "src": "PAIRINGS[Delmonico Ribeye / Australian Wagyu].best: [\"Opus One\", \"\\\"Halo\\\" Trefethen\", \"Patrimony by Daou\", \"Caymus Special Select\"]; PAIRINGS[Dry Aged NY Strip].best: [\"Cain 5 \\\"Spring Mountain\\\"\", \"Silver Oak \\\"Timeless\\\"\", \"Quintessa Napa Valley\"]"
+  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].best: [\"Opus One\", \"\\\"Halo\\\" Trefethen\", \"Patrimony by Daou\", \"Caymus Special Select\"]; PAIRINGS[Dry Aged NY Strip].best: [\"Cain 5 \\\"Spring Mountain\\\"\", \"Silver Oak \\\"Timeless\\\"\", \"Quintessa Napa Valley\"]"
  },
  {
   "q": "Dry Aged NY Strip, Better tier. Which bottle is on the finder's list?",

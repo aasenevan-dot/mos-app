@@ -555,7 +555,7 @@ async def main():
             bad.append("the 45-day should carry NO flag at all")
         if not await pg.evaluate("SPECIALS_ON.filter(s=>s[3]==='Manager cut').length===3"):
             bad.append("expected exactly 3 Manager cut specials")
-        for cut in ["48 oz USDA Choice Porterhouse","Australian Wagyu","Spinalis / Ribeye Cap"]:
+        for cut in ["48 oz USDA Choice Porterhouse","Mo's Tomahawk","Spinalis / Ribeye Cap"]:
             if not await pg.evaluate(f"SPECIALS_ON.some(s=>s[0]==={cut!r}&&/manager/i.test(s[2]))"):
                 bad.append(f"{cut} does not say a manager cuts it")
         # 8/10: both salmons confirmed at $45 off the pre-shift note, so the VERIFY is gone
@@ -565,7 +565,7 @@ async def main():
             bad.append("a salmon special still carries a VERIFY flag")
         # the three prices the 8/10 note corrected — pinned so a sync cannot walk them back
         for cut, price in [("48 oz USDA Choice Porterhouse","$180"),   # 10/29 Evan: porterhouse is $180
-                           ("Australian Wagyu","$150"),   # 10/29 Evan: tomahawk $150
+                           ("Mo's Tomahawk","$150"),   # 10/29 Evan: tomahawk $150
                            ("45-Day 22 oz Dry-Aged Bone-In Ribeye","$110")]:
             if not await pg.evaluate(f"SPECIALS_ON.some(s=>s[0]==={cut!r}&&s[1].indexOf({price!r})===0)"):
                 bad.append(f"{cut} is not {price} (8/10 note)")

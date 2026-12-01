@@ -890,7 +890,7 @@ function search(q){
   Object.entries(MENU).forEach(([sec,items])=>items.forEach(i=>{if(matches([sec,i[0],i[1],i[2],i[3]]))add(sec,i[0]+" — "+i[1],i[2],"menu");}));
   ENHANCE.forEach(e=>{if(matches([e[0],e[1],e[2],e[3]]))add("Enhancement",e[0]+" — "+e[1],e[2],"menu");});
   ALLERGENS.forEach(r=>{
-    const alias=r[0]==="Australian Wagyu"?"tomahawk tomahwak":r[0]==="Miso Sea Bass"?"seabass":"";
+    const alias=r[0]==="Mo's Tomahawk"?"tomahawk tomahwak australian wagyu kd":r[0]==="Miso Sea Bass"?"seabass":"";
     if(matches([r[0],r[2].join(" "),r[3],alias])){
       /* Build the description from separate <span> nodes so Spanish mode can translate each
          allergen and the note the way the Allergens tab does — a single concatenated string
@@ -1713,7 +1713,7 @@ function build(){
       tbl(["Room","Capacity"],ROOMS.map(r=>[`<b>${esc(r[0])}</b>`,esc(r[1])])))}
 
     ${acc("House history & names","where a couple of our names came from",`<ul class="steps">
-      <li>The Australian Wagyu (32 oz, manager-cut) used to be called K.D.'s Tomahawk, after Kevin Dickey, a former owner. Same cut — we just use the current name now.</li>
+      <li>The Mo's Tomahawk (32 oz, manager-cut) used to be called K.D.'s Tomahawk, after Kevin Dickey, a former owner. Same cut — we just use the current name now.</li>
       <li>The old Kristen Sundae was named for a former owner's wife.</li></ul>`)}
 
     <div class="sechead"><h2>About this app</h2><span>read once</span></div>

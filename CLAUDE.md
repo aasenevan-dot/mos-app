@@ -1134,6 +1134,13 @@ Evan sent six real plate photos. Five are in the app; the sixth is held.
   dairy only. Do not write a recipe in until the kitchen confirms it.
 - Chicken Parm Sandwich (Lounge): grilled garlic toasted bun, comes with fries and ketchup.
 - The plate signature is a **balsamic glaze "M"** (Evan's word). Noted on the Filet Mignon card.
-- HELD: `photos/plates/australian-wagyu-plate.jpg` (steak with a small Australian flag pick).
-  It shows no tomahawk bone, so it does not match the "Australian Wagyu" 32 oz tomahawk card,
-  and it is not shaped like the Australian Wagyu Filet. Ask Evan which card it belongs to.
+- `photos/plates/australian-wagyu-plate.jpg` (steak with a small Australian flag pick) is on the
+  **Australian Wagyu Filet** card. Evan confirmed it from a screenshot of that card.
+
+**The tomahawk is "Mo's Tomahawk" now** (Evan, 12/1). The 32 oz $150 manager-cut special used to be
+named "Australian Wagyu", which kept getting mixed up with the Australian Wagyu Filet. Renamed in the
+specials, allergens, LEADS, the photo key, wine pairings, quiz, book, slideshow, Spanish map and the
+checks. Search still finds it under "australian wagyu" and "tomahawk". NOT renamed on purpose: the
+Australian Wagyu Filet, the archived "Australian Wagyu Porterhouse" and "Australian Wagyu Tuesday"
+history, and two filet quiz distractors ("only as the Australian Wagyu", "write AW") that mean the filet.
+The daily drill file in /mnt/project-files still says Australian Wagyu for the tomahawk.

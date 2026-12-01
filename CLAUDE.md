@@ -1144,3 +1144,14 @@ checks. Search still finds it under "australian wagyu" and "tomahawk". NOT renam
 Australian Wagyu Filet, the archived "Australian Wagyu Porterhouse" and "Australian Wagyu Tuesday"
 history, and two filet quiz distractors ("only as the Australian Wagyu", "write AW") that mean the filet.
 The daily drill file in /mnt/project-files still says Australian Wagyu for the tomahawk.
+
+## 12/1 — the new New York Strip, and the Denver Cut goes off menu
+
+Evan: the Denver Cut no longer runs in place of the strip. A new **New York Strip** is back in
+Entrees at **$75** ("a little bit more", flagged "Confirm price with a manager"). It is locally
+sourced from a farm in Greenfield, Indiana. **Name no farm**: it is NOT Tyner Pond Farm, and the
+real name is still open. The card claims no grade, aging or breed, so it is no longer "Dry Aged";
+the wine pairings and quiz call it "NY Strip". The binder strip photo now sits on it.
+The **Denver Cut** stays in SPECIALS_ON at $58, flagged "Off menu", because it still runs some
+nights. The old "we are OUT of the strip, offer the Denver" spiel is gone from the data, quiz,
+book, slideshow and Spanish. This supersedes the 8/10 notes above about the Denver replacing the strip.

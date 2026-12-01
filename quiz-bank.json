@@ -1107,7 +1107,7 @@
   "kind": "price",
   "use": 5,
   "diff": 1,
-  "src": "STEAK.entrees_steaks[Delmonico Ribeye]: \"16 oz $80\" (verified mos-app build/4-data-food.js L135; decoys = Dry Aged NY Strip 14 oz $58, 45-Day 22 oz $110, The PD 15 oz $115)"
+  "src": "STEAK.entrees_steaks[Delmonico Ribeye]: \"16 oz $80\" (verified mos-app build/4-data-food.js L135; decoys = NY Strip 14 oz $58, 45-Day 22 oz $110, The PD 15 oz $115)"
  },
  {
   "q": "Guest wants an old-school steakhouse ribeye. Which line sells the Delmonico?",
@@ -1422,7 +1422,7 @@
   "kind": "spiel",
   "use": 5,
   "diff": 2,
-  "src": "mos-app/build/4-data-food.js A5PITCH[5]: \"It is more akin to eating bone marrow or butter than actual steak. Expect an extremely soft texture, juices exploding out with every bite\"; Entrees[Filet Mignon]: \"practically cuts with a fork\"; SPECIALS_ON[45-Day...]: \"deep, nutty, brown-butter richness\"; SPECIALS_PAST[Dry Aged New York Strip]: \"a fat cap down one side that bastes it as it renders\""
+  "src": "mos-app/build/4-data-food.js A5PITCH[5]: \"It is more akin to eating bone marrow or butter than actual steak. Expect an extremely soft texture, juices exploding out with every bite\"; Entrees[Filet Mignon]: \"practically cuts with a fork\"; SPECIALS_ON[45-Day...]: \"deep, nutty, brown-butter richness\"; SPECIALS_PAST[New York Strip]: \"a fat cap down one side that bastes it as it renders\""
  },
  {
   "q": "Guest is torn between filet and Delmonico, wants rich and beefy. You say:",
@@ -1447,12 +1447,12 @@
    "14 oz at $58",
    "32 oz at $140"
   ],
-  "why": "16 oz, $80. The 22 oz $110 is the 45-Day, 14 oz $58 is the NY Strip we're out of, 32 oz $140 is the Mo's Tomahawk.",
+  "why": "16 oz, $80. The 22 oz $110 is the 45-Day, 32 oz $140 is the Mo's Tomahawk.",
   "t": "ribeye",
   "kind": "price",
   "use": 5,
   "diff": 1,
-  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Delmonico Ribeye].price: \"16 oz $80\"; SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye]: \"$110\"; SPECIALS_PAST[Dry Aged New York Strip]: \"14 oz $58... we are OUT of it\"; SPECIALS_ON[Mo's Tomahawk]: \"$140\" / \"32 oz\""
+  "src": "mos-app/build/4-data-food.js FOOD.Entrees[Delmonico Ribeye].price: \"16 oz $80\"; SPECIALS_ON[45-Day 22 oz Dry-Aged Bone-In Ribeye]: \"$110\"; SPECIALS_PAST[New York Strip]: \"14 oz $58... we are OUT of it\"; SPECIALS_ON[Mo's Tomahawk]: \"$140\" / \"32 oz\""
  },
  {
   "q": "Pairing line for the Delmonico / Mo's Tomahawk?",
@@ -1820,7 +1820,7 @@
   "w": [
    "A 16 oz Delmonico ribeye, $80",
    "A 32 oz bone-in wagyu ribeye, $140",
-   "A 14 oz dry-aged NY strip, $58"
+   "A locally sourced New York Strip, $75"
   ],
   "why": "Forty-five days of cold moving air concentrates the beef — deep, nutty, brown-butter richness on the bone.",
   "t": "ribeye",
@@ -4710,19 +4710,19 @@
   "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].better: [\"Cade Estate Howell Mountain\", \"Groth Oakville Estate\", \"Mt. Veeder Napa Valley\"]; .good: [\"Buehler Estate Cabernet\", \"Faust Napa Valley\", \"Caymus \\\"California\\\"\"]; WINES[Cade Estate Howell Mountain 2022].p: \"$180\""
  },
  {
-  "q": "Dry Aged NY Strip, Good tier, guest wants nothing from Napa. Which is on the finder?",
+  "q": "NY Strip, Good tier, guest wants nothing from Napa. Which is on the finder?",
   "a": "Bodegas Muga Reserva Rioja — $84",
   "w": [
    "Bodegas Penafiel Ribera del Duero — $75",
    "El Coto Rioja Crianza — $36",
    "Domaine de la Solitude Cotes du Rhone — $36"
   ],
-  "why": "Dry age is savory and nutty, so savory Old World reds work — Muga Rioja or the Laffitte-Laujac Medoc are the Good-tier picks.",
+  "why": "Bold beef and a firm bite, so savory Old World reds work — Muga Rioja or the Laffitte-Laujac Medoc are the Good-tier picks.",
   "t": "wine",
   "kind": "pairing",
   "use": 4,
   "diff": 3,
-  "src": "PAIRINGS[Dry Aged NY Strip].good: [\"Buehler Estate Cabernet\", \"Bodegas Muga Reserva Rioja\", \"Chateau Laffitte-Laujac Medoc\"]; line: \"Dry age is savory and nutty — savory Old World reds and structured Napa both work.\"; WINES[Bodegas Muga Reserva Rioja].p: \"$84\""
+  "src": "PAIRINGS[NY Strip].good: [\"Buehler Estate Cabernet\", \"Bodegas Muga Reserva Rioja\", \"Chateau Laffitte-Laujac Medoc\"]; line: \"Bold beef and a firm bite — savory Old World reds and structured Napa both work.\"; WINES[Bodegas Muga Reserva Rioja].p: \"$84\""
  },
  {
   "q": "Seafood Tower table wants a Good-tier still white, no bubbles. Which is on the finder?",
@@ -5107,15 +5107,15 @@
    "\"Halo\" Trefethen",
    "Patrimony by Daou"
   ],
-  "why": "Silver Oak Timeless sits on the Dry Aged NY Strip ladder. Ribeye Best is Opus One, Halo, Patrimony, and Caymus Special Select.",
+  "why": "Silver Oak Timeless sits on the NY Strip ladder. Ribeye Best is Opus One, Halo, Patrimony, and Caymus Special Select.",
   "t": "wine",
   "kind": "pairing",
   "use": 3,
   "diff": 3,
-  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].best: [\"Opus One\", \"\\\"Halo\\\" Trefethen\", \"Patrimony by Daou\", \"Caymus Special Select\"]; PAIRINGS[Dry Aged NY Strip].best: [\"Cain 5 \\\"Spring Mountain\\\"\", \"Silver Oak \\\"Timeless\\\"\", \"Quintessa Napa Valley\"]"
+  "src": "PAIRINGS[Delmonico Ribeye / Mo's Tomahawk].best: [\"Opus One\", \"\\\"Halo\\\" Trefethen\", \"Patrimony by Daou\", \"Caymus Special Select\"]; PAIRINGS[NY Strip].best: [\"Cain 5 \\\"Spring Mountain\\\"\", \"Silver Oak \\\"Timeless\\\"\", \"Quintessa Napa Valley\"]"
  },
  {
-  "q": "Dry Aged NY Strip, Better tier. Which bottle is on the finder's list?",
+  "q": "NY Strip, Better tier. Which bottle is on the finder's list?",
   "a": "Cakebread Cellars — $180",
   "w": [
    "Groth Oakville Estate — $150",
@@ -5127,7 +5127,7 @@
   "kind": "pairing",
   "use": 3,
   "diff": 3,
-  "src": "PAIRINGS[Dry Aged NY Strip].better: [\"Cakebread Cellars\", \"Silver Oak Napa Valley\", \"Ca'marcanda Tuscany\"]; WINES[Cakebread Cellars 2021].p: \"$180\""
+  "src": "PAIRINGS[NY Strip].better: [\"Cakebread Cellars\", \"Silver Oak Napa Valley\", \"Ca'marcanda Tuscany\"]; WINES[Cakebread Cellars 2021].p: \"$180\""
  },
  {
   "q": "Six people sharing the 48 oz Porterhouse want one big bottle. Which Best-tier pick is a large format?",
@@ -8299,7 +8299,7 @@
   "a": "Japanese A5 Wagyu",
   "w": [
    "Delmonico Ribeye",
-   "Dry Aged New York Strip",
+   "New York Strip",
    "Spinalis"
   ],
   "why": "Standard steaks and even off-menu cuts like the Spinalis get the traditional knife; the A5 gets the specialized Hanzo knife.",

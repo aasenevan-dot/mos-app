@@ -136,6 +136,7 @@ const MENU = {
   ["Filet Mignon","6 oz $54 / 10 oz $79","Center cut with almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Finished with rosemary Maldon salt. Guest wants it well done? Offer to butterfly it — cooks faster, stays juicier. Butter by default; the kitchen CAN cook any steak butter-free for a dairy allergy. Plated with our balsamic glaze \"M\".",""],
   ["The PD — 15 oz Hand-Cut Filet","$115","On the printed menu — house calls it the PD.",""],
   ["Delmonico Ribeye","16 oz $80","Named for Delmonico's, the old New York steakhouse that made this style famous. Our most marbled prime cut — rich, buttery, beefy fat renders between the cap and the eye with every bite. If a guest wants an old-school steakhouse ribeye, this is it.",""],
+  ["New York Strip","$75","Locally sourced from a farm in Greenfield, Indiana. A classic steakhouse cut with bold, beefy flavor and a firm but tender bite, and the fat cap along one side renders as it cooks for extra richness.","Confirm price with a manager"],
   ["Australian Wagyu Filet","6 oz $95 / 10 oz $135","Australian cattle crossbred with Japanese wagyu — even one generation of crossbreeding lifts the marbling way up. Wagyu fat melts at a lower temperature, so it runs juicy even at rare. Just as tender as the prime filet with more richness — the easy level-up for a filet person. Serve rare to med-rare — nudge, don't argue.",""],
   ["Japanese A5 Wagyu","$25/oz — 6 oz is a listed $150","From Kagoshima Prefecture. The show: a manager cut, sliced with a Hanzo steel knife on a butcher's block, torch-finished with rosemary salt at the table. Preset the guests with the special Kobe Hanzo steak knives. House serves wagyu RARE to MED-RARE — nudge gently, never argue.","Manager cut"],
   ["Filet & Lobster","$105","A 6 oz filet off the charbroiler (upgrade to 10 oz) with a 5 oz South African lobster tail, steamed gently so it never turns chewy.","GF"],
@@ -428,7 +429,7 @@ const ALLERGENS = [
  ["Filet Duo","$47",["beef","crab","shellfish","dairy","egg","allium"],"Crab Oscar and horseradish bleu cheese crust."],
  ["FarBuckle Filet","6/10 oz",["beef","dairy"],"Chef sizzling butter, beef tallow, rosemary salt."],
  ["Filet Mignon","6 oz $54 / 10 oz $79",["beef","dairy"],"Plain steak allergen is beef. Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
- ["Dry Aged NY Strip","$58",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
+ ["NY Strip","$75",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Delmonico Ribeye","$80",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Australian Wagyu Filet","6 oz $95 / 10 oz $135",["beef","dairy"],"Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
  ["Japanese A5 Wagyu","$25/oz",["beef","dairy"],"Manager slices tableside. Cooked with butter by default — but the kitchen CAN cook any steak fully butter-free for a dairy allergy, the guest just has to ask."],
@@ -615,7 +616,7 @@ const DEVOUR = {
 
 const SPECIALS_ON=[
  ["Mo's Tomahawk","$150","32 oz wagyu tomahawk — ribeye on the whole rib bone — cut tableside by a manager. $150 any night on its own; on Tuesdays it is Tomahawk Tuesday (dinner for two, same $150). The bone lets marrow render during cooking, and the heavy marbling makes it the richest cut after Japanese A5. Wagyu rule: serve rare to med-rare — nudge, don't argue.","Manager cut"],
- ["Denver Cut","$58","Running in place of the Dry Aged New York Strip, at the same price. A chuck cut — prime, fattier and heartier through the belly, with less marbling than the strip. Serve it rare, medium-rare or medium; past that it turns gamey.",""],
+ ["Denver Cut","$58","Off the printed menu. It only runs some nights. A chuck cut — prime, fattier and heartier through the belly, with less marbling than the strip. Serve it rare, medium-rare or medium; past that it turns gamey.","Off menu"],
  ["48 oz USDA Choice Porterhouse","$180 when it runs","NOT wagyu — USDA Choice. 48 oz total: roughly a 22 oz NY strip, a 12 oz filet, and about a 10 oz bone — it varies a little with the cut. A manager slices it tableside off the board. The pitch: two people split it for a high-class manager-cut steak experience at a serious value — and there's no split-plate charge.","Manager cut"],
  ["MS10 Diamonte Ribeye","$167","Off the printed menu. Ask a manager for the ounces, the grade and the plate before you pitch it.","Off menu"],
  ["Spinalis / Ribeye Cap","$14/oz","Minimum 6 oz. The cap of the ribeye — it rivals filet tenderness while keeping ribeye richness. It is not quite as tender as a filet, so never say it is. A manager cuts it tableside.","Manager cut"],
@@ -633,7 +634,6 @@ const SPECIALS_ROTATION=[
 const SPECIALS_PAST=[
  ["Filet Duo","$47","Off the current menu. Two 3 oz medallions, one Crab Oscar and one horseradish bleu cheese crust.","off the current menu"],
  ["Steak 47 (as an entree)","$58","Off the current menu — pitch the Steak 47 TOPPING at $25 instead. Any filet goes 47 style for its price plus $25.","off the current menu"],
- ["Dry Aged New York Strip","14 oz $58","Still printed on the menu, but we are OUT of it — tell the guest we have the Denver Cut instead, same price. That line is part of the daily spiel. The middle ground between ribeye and filet, with a fat cap down one side that bastes it as it renders.","off the current menu"],
  ["Sorbets — lemon and raspberry","in the freezer","Dairy-free, and they have lived in the freezer for a long time. Archived — ask before promising one.","off the current menu"],
  ["Pistachio Gelato","in the freezer","Dairy and tree nuts. Archived — ask before promising one.","off the current menu"],
  ["Short Rib Pasta","$52","Prime short rib braised 12 hours in veal demi-glace, pressed clean, and laid over orecchiette in a light vermouth cream — shallot, fennel, garlic, thyme.","off the current menu"],

@@ -46,7 +46,7 @@ DISHES = {
  "crab-cake":"Crab Cake",
  "creamed-corn":"Creamed Corn",
  "creamy-spicy-crab-dip":"Creamy Spicy Crab Dip",
- "dry-aged-new-york-strip":"Dry Aged New York Strip",
+ "dry-aged-new-york-strip":"New York Strip",
  "filet-lobster":"Filet & Lobster",
  "filet-mignon":"Filet Mignon",
  "gem-caesar":"Caesar / Gem Caesar",

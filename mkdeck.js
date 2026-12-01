@@ -764,7 +764,7 @@ placeholder(D3, "each temperature, cut open",
     ["•", "FarBuckle Filet  6 oz $63 / 10 oz $87.  ", "The show filet, seared and finished at the table. Any cut can be FarBuckled for roughly a $9 upcharge."],
     ["•", "The PD  15 oz hand-cut filet, $115.  ", "On the printed menu; the house calls it the PD."],
     ["•", "Filet Duo  $47.  ", "Two 3 oz end-cut medallions — a touch more fat, and really ordered for the toppings: Crab Oscar on one, horseradish bleu cheese crust on the other."],
-    ["•", "Dry Aged New York Strip  14 oz $58.  ", "The middle ground between ribeye and filet, with a fat cap that bastes as it renders. Dry aging concentrates a rich, nutty, beefy umami — tell the guest, it is the whole point of the steak."],
+    ["•", "New York Strip  $75.  ", "Locally sourced from a farm in Greenfield, Indiana. Bold, beefy flavor and a firm but tender bite, with a fat cap that renders as it cooks for extra richness."],
     ["•", "Delmonico Ribeye  16 oz $80.  ", "Named for the old New York steakhouse that made the style famous. Our most marbled prime cut. If they want an old-school steakhouse ribeye, this is it."]
   ], { top: 1.62, fs: 12 });
 }

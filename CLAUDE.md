@@ -1179,3 +1179,27 @@ the accents are new hues by request.
   accordion open: all text passes WCAG AA. The only flag is the disabled A–Z letters on the
   Wine tab, which WCAG exempts. Re-run that audit if you add a color.
 - The Study tab keeps its own --iq palette; it was left alone.
+
+## 12/1 — PR 26: new look, nine tabs, Tonight, table check, quality pass
+
+- **Nine tabs.** `TABS` has 9; old tabs live as parts (`TAB_PARTS`) inside bigger ones and
+  `go()` still takes the old names (`TAB_ALIAS`): Learn = #p-quiz + #p-books + #p-vocab,
+  Money = #p-money + #p-pos, House = #p-hwork + #p-extra. The book, slideshow and trainer
+  cards are on Learn (#p-books). Keep every filter, the wine Good/Better/Best tiers and the
+  A to Z wheel (#wineAZ) — Evan uses all three. test-sched.py checks them.
+- **Ticket times** follow the trainer manual everywhere: starters 7–12 (towers longer),
+  soup/salad 2–5, desserts within 7, entrees 22 target 25 max.
+- **Tonight card** = `TONIGHT[0]` in build/5k-data-tonight.js (how-to at the top of that file);
+  older sheets are the "Past sheets" history in House.
+- **Wine:** `EASY_SELLS` (exact WINES names, qc.py checks) sits above the list.
+- **Table check** (#tcQ/#tcPicks/#tcOut) sits under the allergen finder, never replaces it.
+  Every `SPECIALS_ROTATION` item needs an allergen row (qc.py checks).
+- **Spanish loads only when picked.** build.py wraps 5g-data-es.js in
+  `<script type="text/plain" id="es-src">`; `loadES()` runs it on setLang('es'). Edit 5g as before.
+- **Floor sync input** goes through `fpClean()` at both trust boundaries (local and remote).
+- **Old phones:** no `inset:` shorthand (long form), an `@supports not (aspect-ratio:1)`
+  floor-map fallback, and scripts must parse as ES2018 (no `?.` / `??`) so iOS 12 still runs.
+- **Safe areas:** the SAFE AREAS block in 1-head.html pads for notch, Dynamic Island,
+  landscape and the home indicator; short landscape hides the top tab strip.
+- **Search tie:** a dish's own card beats its allergen row on equal score.
+- A web app cannot draw in the Dynamic Island; that needs a native iOS app with Live Activities.

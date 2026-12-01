@@ -135,6 +135,17 @@ const WINE_MOVE = {
  ]
 };
 
+/* EASY SELLS (12/1, Evan): the short row at the top of the Wine tab. Wine is where we
+   struggle most on sales, so these are the approachable bottles to lead with. Name must be
+   the EXACT WINES name (qc.py checks it); the tier and price come from the list itself.
+   First three lines are the step-up bottles from WINE_MOVE, in the same words. */
+const EASY_SELLS = [
+ ["Caymus Napa Valley 2023","the Cabernet everyone recognizes"],
+ ["Gary Farrell Russian River Valley 2022","silky Pinot, works with fish or filet"],
+ ["Auntsfield Single Vineyard Sauvignon Blanc","the step up from Kim Crawford, crisp, for a seafood table"],
+ ["Caymus \"California\" 2022","the Caymus name for a guest who wants it under $155"]
+];
+
 const WINE_CATS = [
  ["all","Everything"],["cab","Cabernet & Red Blends"],["merlot","Merlot"],["pinot","Pinot Noir"],
  ["old","Old World"],["port","Port"],["champ","Champagne"],["gred","By the Glass — Red"],["gwhite","By the Glass — White"]

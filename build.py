@@ -33,7 +33,7 @@ head = head.replace("__BUILDDATE__", f"{d.month}/{d.day}/{d.year}")
 assert "__" not in head.split("sha384")[0] or True
 
 parts = [head]
-for f in ["2-data-wine.js", "3-data-drinks.js", "4-data-food.js",
+for f in ["2-data-wine.js", "3-data-drinks.js", "4-data-food.js", "5k-data-tonight.js",
           "5-data-quiz.js", "5b-data-sched.js", "5c-data-book.js", "5d-data-photos.js",
           "5e-data-deck.js",
           "5f-data-floor.js",
@@ -54,6 +54,13 @@ for f in ["2-data-wine.js", "3-data-drinks.js", "4-data-food.js",
         _to = datetime.date(_y, int(_e.group(1)), int(_e.group(2))) + datetime.timedelta(days=1)
         _img = (B / "devour.b64").read_text().strip() if _from <= d <= _to else ""
         _part = _part.replace("__DEVOURIMG__", _img)
+    if f == "5g-data-es.js":
+        # The Spanish map is ~1 MB that an English reader never uses. It ships as inert text
+        # (type="text/plain" is never parsed or run) and loadES() in 6-app.js turns it into a
+        # real script the first time someone switches to Spanish. Saves a big chunk of boot time
+        # on slow phones. "</script" inside the map would end the block early, so refuse it.
+        assert "</script" not in _part.lower(), "5g-data-es.js must not contain </script"
+        _part = '</script>\n<script type="text/plain" id="es-src">' + _part + '\n</script>\n<script>'
     parts.append(_part)
 
 # The live-sync client ships straight out of server/client/ rather than a copy in build/.

@@ -14,9 +14,21 @@ const $n=s=>Math.max(0,+$(s).value||0);
 const LOOKS = [["house","House","#59201C","#D8B56F"],["gold","Gold","#4F3A0E","#E8CD97"],["ruby","Ruby","#7A1726","#EE9C97"],["forest","Forest","#003622","#8BCDA7"],["midnight","Midnight","#1B2E4A","#9DBDE8"]];
 const TABS = [
   ["shift","Home"],["sched","Schedule"],["wine","Wine"],["cocktails","Drinks & Garnish"],["menu","Food Menu & Specials"],
-  ["allergens","Allergens"],["study","Study & Quiz"],["ops","Money"],["pos","Front POS"],
-  ["house","How We Work"],["vocab","Vocabulary"],["extra","Reference & Archive"]
+  ["allergens","Allergens"],["study","Learn"],["ops","Money"],["house","House"]
 ];
+/* FEWER TABS (12/1, Evan said yes to the map): 12 tabs became 9. Nothing was cut, the old
+   tabs live on as parts inside a bigger one, and go() still takes the old names so every
+   search hit, tile and link keeps working:
+     Learn = Study & Quiz (#p-quiz) + the training books (#p-books) + Vocabulary (#p-vocab)
+     Money = Money (#p-money) + Front POS (#p-pos)
+     House = How We Work (#p-hwork) + Reference & Archive (#p-extra)
+   The book / slideshow / trainer reader now covers the Learn tab (#houseMain there). */
+const TAB_PARTS={
+  study:`<div id="bkWrap" style="display:none"></div><div id="houseMain"><div id="p-quiz"></div><div id="p-books"></div><div id="p-vocab"></div></div>`,
+  ops:`<div id="p-money"></div><div id="p-pos"></div>`,
+  house:`<div id="p-hwork"></div><div id="p-extra"></div>`
+};
+const TAB_ALIAS={vocab:["study","#p-vocab"],books:["study","#p-books"],pos:["ops","#p-pos"],extra:["house","#p-extra"]};
 const ICONS={
  home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
  wine:'<svg viewBox="0 0 24 24"><path d="M8 3h8l-.8 6.5a3.5 3.5 0 01-6.4 0z"/><path d="M12 13v7M8 21h8"/></svg>',
@@ -79,13 +91,17 @@ function syncBars(){
   /* the top row is a slider — keep the active tab centered in view as it changes.
      rAF so this measures/scrolls after the panel-switch reflow above has settled. */
   requestAnimationFrame(()=>{
-    const onBtn=$("#nav button.on");
-    if(onBtn)onBtn.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+    const onBtn=$("#nav button.on"), nav=onBtn&&onBtn.parentElement;
+    if(!onBtn||nav.scrollWidth<=nav.clientWidth+1) return;   /* nothing to slide (desktop wraps) */
+    /* scroll only the row itself: scrollIntoView also walked every ancestor, ~250ms at boot on a slow phone */
+    const b=onBtn.getBoundingClientRect(), n=nav.getBoundingClientRect();
+    nav.scrollTo({left:Math.max(0,nav.scrollLeft+(b.left-n.left)-(nav.clientWidth-b.width)/2),behavior:"smooth"});
   });
 }
 function go(t,sel){
+  if(TAB_ALIAS[t]){sel=sel||TAB_ALIAS[t][1]; t=TAB_ALIAS[t][0];}
   TAB=t; closeSheet();
-  /* The Mo's Book / Slideshow reader lives over #houseMain in Reference & Archive; reset it on
+  /* The Mo's Book / Slideshow / Trainer reader lives over #houseMain on the Learn tab; reset it on
      every navigation so a search hit (or a tab switch) never lands on a stale open chapter. */
   if(typeof closeBook==="function")closeBook();
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
@@ -162,14 +178,45 @@ function openWineGuide(i){
   go("wine");
   const d=document.getElementById("wg-"+g.id); if(d){d.open=true; setTimeout(()=>d.scrollIntoView({behavior:"smooth"}),80);}
 }
-function wineCard(w){
-  return `<div class="card">
-    <div class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.r)}</div></div><div class="cprice">${esc(w.p)}</div></div>
+/* Wine rows (12/1, Evan: "shorter wine list"). Each wine is one line, name, tier, price,
+   and opens on a tap to the full card: taste, structure, pairing, the pitch, the guide.
+   Order, filters, Good / Better / Best and the A-Z wheel all work exactly as before. */
+const wineIdx=w=>WINES.indexOf(w);
+function wineCard(w,open,noid){
+  const i=wineIdx(w);
+  return `<details class="card wrow"${noid?"":` id="wr-${i}"`}${open?" open":""}>
+    <summary class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.r)}</div></div>
+      <div class="wright"><span class="cprice">${esc(w.p)}</span><span class="tag ${w.t.toLowerCase()}">${w.t}</span></div></summary>
     <div class="cbody"><b>Tastes like:</b> ${esc(w.f)}<br><b>Structure:</b> tannin ${esc(w.T)} &middot; acid ${esc(w.A)} &middot; body ${esc(w.B)}<br><b>Finish:</b> ${esc(w.fin)}<br><b>Pair with:</b> ${esc(w.pair)}</div>
     <div class="pitch">&ldquo;${esc(w.pitch)}&rdquo;</div>
     ${wineGuideIdx(w.n)>=0?`<button type="button" class="wglink" onclick="openWineGuide(${wineGuideIdx(w.n)})">Read the full server guide &rsaquo;</button>`:""}
     <div class="tags"><span class="tag ${w.t.toLowerCase()}">${w.t}</span><span class="tag">${(WINE_TYPES.find(c=>c[0]===w.v)||[,w.v])[1]}</span>${w.btg?`<span class="tag good">BY THE GLASS</span>`:""}${w.c==="old"?`<span class="tag">Old World</span>`:""}</div>
-  </div>`;
+  </details>`;
+}
+/* Easy sells sit above everything. A tap jumps to that wine in the list and opens it. */
+function easySells(){
+  if(typeof EASY_SELLS==="undefined")return "";
+  const rows=EASY_SELLS.map(e=>[WINES.find(w=>w.n===e[0]),e[1]]).filter(x=>x[0]);
+  if(!rows.length)return "";
+  return `<div class="sechead" id="sec-easy"><h2>Easy Sells</h2><span>lead with one of these</span></div>
+    <div class="easyrow">${rows.map(([w,line])=>`<button type="button" class="easy" onclick="wineOpen(${wineIdx(w)})">
+      <span class="en">${esc(w.n)}</span><span class="ep"><b>${esc(w.p)}</b> <span class="tag ${w.t.toLowerCase()}">${w.t}</span></span><span class="el">${esc(line)}</span></button>`).join("")}</div>`;
+}
+/* By the glass, first: every pour in one short block, reds then whites then bubbles. */
+function wineGlassBlock(){
+  const ord=WINE_TYPES.map(t=>t[0]);
+  const g=WINES.filter(w=>w.btg).sort((a,b)=>ord.indexOf(a.v)-ord.indexOf(b.v)||wineSortKey(a).localeCompare(wineSortKey(b)));
+  return `<div class="sechead" id="sec-glass"><h2>By the Glass</h2><span>${g.length} pours, tap one for the details</span></div>
+    <div class="grid wide">${g.map(w=>wineCard(w,false,true)).join("")}</div>`;
+}
+function wineOpen(i){
+  const reset=wineFilter.q||Object.entries(wineFilter).some(([k,v])=>k!=="q"&&v!=="all");
+  if(reset){wineFilter={v:"all",serve:"all",tier:"all",q:"",price:"all",color:"all"};
+    const q=$("#wineQ"); if(q)q.value="";
+    ["#wineBudget","#wineColor","#wineServe","#wineType","#wineTiers"].forEach(id=>{const r=$(id); if(r)r.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("on",j===0));});
+    renderWines();}
+  const d=document.getElementById("wr-"+i); if(!d)return;
+  d.open=true; setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),60);
 }
 let wineFilter={v:"all",serve:"all",tier:"all",q:"",price:"all",color:"all"};
 /* Alphabetise by name. The letter ignores a leading quote/vintage so &ldquo;Halo&rdquo; files
@@ -193,7 +240,7 @@ function renderWines(){
   let out="",lastL=null;
   list.forEach(w=>{const L=wineLetter(w);
     if(L!==lastL){out+=`<div class="wlhdr" id="wl-${L}">${L}</div>`;lastL=L;}
-    out+=wineCard(w);});
+    out+=wineCard(w,list.length<=2);});
   $("#wineGrid").innerHTML = list.length?out:'<div class="empty">Nothing in that lane. Widen the price, the type, or the glass filter.</div>';
   /* Dim the letters with nothing in the current filter so the index tracks the list. */
   const present=new Set(list.map(wineLetter)); const az=$("#wineAZ");
@@ -223,6 +270,7 @@ function drinkCard(c){
   return `<div class="card">
     <div class="crow"><div><div class="cname">${esc(c.n)}</div><div class="csub">${esc(c.sub||"")}</div></div><div class="cprice">${esc(c.p)}</div></div>
     <div class="cbody">${c.build?`<b>Build:</b> ${esc(c.build)}<br>`:""}${c.profile?`<b>Tastes like:</b> ${esc(c.profile)}<br><b>Say this:</b> ${esc(c.desc)}`:c.desc?`<b>${c.build?"Tastes like":"Say this"}:</b> ${esc(c.desc)}`:""}${c.suits?`<br><b>Best for:</b> ${esc(c.suits)}`:""}</div>
+    ${c.kept?`<div class="cbody" style="margin-top:6px"><b>Why we kept it:</b> ${esc(c.kept)}</div>`:""}
     ${c.garnish&&c.garnish!=="—"?`<div class="garnish"><b>Garnish:</b> ${esc(c.garnish)}</div>`:""}
     ${c.pair&&c.pair.length?`<div class="cpair"><b>Suggested pairings:</b>${c.pair.map(x=>`<div><b>${esc(x[0])}</b> <span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
     ${c.note?`<div class="tags"><span class="tag">${esc(c.note)}</span></div>`:""}
@@ -253,7 +301,7 @@ function buildDrinkIndex(){
   const out=[];
   COCKTAILS.forEach(c=>out.push({n:c.n,p:c.p,cat:"cocktail",
     sub:c.base+(c.glass&&c.glass!=="—"?" · "+c.glass:""),build:c.build,desc:c.desc,
-    garnish:c.garnish,note:c.note,profile:c.profile,suits:c.suits,pair:c.pair,grp:c.grp,from:COCKTAIL_GRPS.reduce((a,g)=>g[0]===c.grp?g[1]:a,"Cocktail")}));
+    garnish:c.garnish,note:c.note,kept:c.kept,profile:c.profile,suits:c.suits,pair:c.pair,grp:c.grp,from:COCKTAIL_GRPS.reduce((a,g)=>g[0]===c.grp?g[1]:a,"Cocktail")}));
   /* Pointer rows, not drinks: they made sense as the last line of their own table,
      but in one merged list they read as something a guest could order. They render
      as notes under the grid instead — nothing is lost, it is just not a card. */
@@ -293,7 +341,7 @@ function renderDrinks(){
 /* ---------- ALLERGENS ---------- */
 let allergySel=new Set();
 function renderAllergens(){
-  const q=($("#allergyQ")?.value||"").toLowerCase();
+  const q=(($("#allergyQ")||{}).value||"").toLowerCase();
   const rows=ALLERGENS.filter(r=>!q||r[0].toLowerCase().includes(q)||r[2].join(" ").includes(q));
   const flagged=r=>[...allergySel].some(a=>r[2].includes(a));
   /* chips FILTER now (Evan 8/5): tap an allergy and only the dishes that HAVE it stay on screen */
@@ -953,7 +1001,7 @@ function search(q){
         : "Staff only — open the Employee Handbook in How We Work to read it.","house");});
   /* the book is searchable too — a hit sends you to Reference & Archive, where the book card lives */
   BOOK.forEach(c=>{const txt=c.h.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
-    if(matches([c.t,"mo's book",txt]))add("Mo's Book",c.t,txt.trim().slice(0,140)+"…","extra");});
+    if(matches([c.t,"mo's book",txt]))add("Mo's Book",c.t,txt.trim().slice(0,140)+"…","books");});
   /* The 79-slide training slideshow shipped indexed-nowhere, so nothing in it was
      findable from the search bar the way the book already was. */
   /* dated house events — the Labor Day party, wine dinners, the golf outing —
@@ -1002,7 +1050,7 @@ function search(q){
   if(typeof DECK!=="undefined") DECK.forEach((c,j)=>{
     const txt=String(c.h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
     if(matches([c.t,c.s,c.d,"training slideshow","slideshow",txt]))
-      add("Slideshow"+(c.d?" · "+c.d:""),c.t,(c.s?c.s+" — ":"")+txt.slice(0,120)+(txt.length>120?"…":""),"extra");});
+      add("Slideshow"+(c.d?" · "+c.d:""),c.t,(c.s?c.s+" — ":"")+txt.slice(0,120)+(txt.length>120?"…":""),"books");});
   /* How We Work was never indexed — the mission, the Points of Passion, the
      non-negotiables, every steps-of-service list, the side work and the house facts
      were all invisible to search. "uniform", "boxing station", the chef's name: nothing. */
@@ -1112,7 +1160,9 @@ function search(q){
       [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
       e.offmenu.map(t=>["Off menu",t])).forEach(([k,t])=>{
       if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
-  return hits.sort((a,b)=>b.score-a.score).slice(0,40);
+  /* On a tie the dish's own card comes before its allergen row (12/1): after the tomahawk
+     rename both rows carried the same name and the allergen row won on order alone. */
+  return hits.sort((a,b)=>(b.score-a.score)||((a.w==="Allergens")-(b.w==="Allergens"))).slice(0,40);
 }
 function renderSearch(q){
   const box=$("#searchPanel"), hits=search(q);
@@ -1211,9 +1261,11 @@ function openDevourMenu(){
    time so a phone set to another zone still flips at OUR midnight. After that it moves to
    Reference & Archive as a closed accordion. bourbonGate() runs at boot and every minute, so
    a phone left open through close still drops it at midnight without a reload. */
+var BDFMT;   /* built once: a new Intl formatter on every call cost ~250ms on a slow phone */
 function bdToday(){
   try{
-    const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Indiana/Indianapolis",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    BDFMT=BDFMT||new Intl.DateTimeFormat("en-US",{timeZone:"America/Indiana/Indianapolis",year:"numeric",month:"2-digit",day:"2-digit"});
+    const p=BDFMT.formatToParts(new Date());
     const g=t=>p.find(x=>x.type===t).value;
     return g("year")+"-"+g("month")+"-"+g("day");
   }catch(e){
@@ -1274,6 +1326,87 @@ function bourbonGate(){
   if(h)h.hidden=s!=="live";
   if(a)a.hidden=s!=="past";
 }
+/* TONIGHT CARD (12/1, Evan). The newest pre-shift sheet sits at the top of Home, the older
+   sheets stay behind it as history. Data is TONIGHT in 5k-data-tonight.js, newest first.
+   If the newest sheet is not from today (Indy time) the card says which day it is from, so
+   nobody pitches yesterday's soup. tonightGate() re-checks every minute and repaints only
+   when the day flips. Top level because the buttons use inline onclick. */
+var TNKEY;
+function tnDay(d){const [y,m,dd]=String(d).split("-").map(Number);
+  if(!y||!m||!dd)return "";
+  return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Date.UTC(y,m-1,dd)).getUTCDay()]+" "+m+"/"+dd;}
+/* TABLE CHECK (12/1, Evan: "tap what table ordered and see every allergy"). Sits under the
+   allergen finder and does NOT replace it. Pick the dishes, get one list: every allergen on
+   the table and which dish brings it. Off-the-menu rows are left out of the picker. Nothing
+   saves; it clears itself when the app reopens. */
+var TCSEL;
+function tcLive(){return ALLERGENS.map((r,i)=>[r,i]).filter(([r])=>!/^Off the menu/i.test(r[3]||""));}
+function tcToggle(i){TCSEL=TCSEL||[]; const k=TCSEL.indexOf(i); k>=0?TCSEL.splice(k,1):TCSEL.push(i);}
+function tcRender(){
+  TCSEL=TCSEL||[];
+  const q=(($("#tcQ")||{}).value||"").toLowerCase().trim();
+  const live=tcLive();
+  const sel=TCSEL.map(i=>[ALLERGENS[i],i]);
+  const pool=q?live.filter(([r,i])=>TCSEL.indexOf(i)<0&&r[0].toLowerCase().includes(q)).slice(0,12):[];
+  $("#tcPicks").innerHTML=sel.map(([r,i])=>`<button class="on" data-i="${i}" aria-pressed="true">${esc(r[0])} &times;</button>`).join("")
+    +pool.map(([r,i])=>`<button data-i="${i}" aria-pressed="false">+ ${esc(r[0])}</button>`).join("")
+    +(sel.length?`<button data-i="__clear" style="border-color:var(--line)">clear table</button>`:"");
+  const out=$("#tcOut");
+  if(!sel.length){out.innerHTML=`<p class="sub" style="margin:2px 0 12px">${q&&!pool.length?"No dish matches that. Try a shorter word.":"Start typing a dish, then tap it to add it to the table."}</p>`;return;}
+  const by={};
+  sel.forEach(([r])=>r[2].forEach(a=>{(by[a]=by[a]||[]).push(r[0]);}));
+  const order=ALLERGEN_LIST.filter(a=>by[a]).concat(Object.keys(by).filter(a=>ALLERGEN_LIST.indexOf(a)<0));
+  out.innerHTML=`<div class="card tccard">
+    <div class="cname">${sel.length} ${sel.length===1?"dish":"dishes"} on the table · ${order.length} ${order.length===1?"allergen":"allergens"}</div>
+    ${order.length?`<div class="tclist">${order.map(a=>`<div class="tcrow"><span class="tca">${esc(a)}</span><span class="tcd">${by[a].map(esc).join(", ")}</span></div>`).join("")}</div>`
+      :`<p class="cbody">None of these dishes lists an allergen. Still ask, and still tell the kitchen.</p>`}
+    <details class="tnmore"><summary>Each dish, with its note</summary>${sel.map(([r])=>`<p class="cbody tcnote"><b>${esc(r[0])}</b><br><span>${esc(r[3]||"")}</span></p>`).join("")}</details>
+    <p class="sub" style="margin:8px 0 0">Ring every allergy in Toast and tell your back server, expo, the chef and a manager.</p>
+  </div>`;
+}
+function tnRows(t){
+  return [["Soup",t.soup],["Wine of the week",t.wine],["Item of the week",t.item],
+    ["Off menu",(t.offmenu||[]).join(" · ")],["86’d",(t.out||[]).join(" · ")],
+    ["Point of Passion",t.popnn],["Note",t.note]]
+    .filter(r=>r[1]).map(r=>`<div class="tnrow"><span class="tnk">${esc(r[0])}</span><span class="tnv">${esc(r[1])}</span></div>`).join("");
+}
+function tnFeatures(){
+  /* weekday features (Spinalis Sunday, Tomahawk Tuesday, Ladies Night) that run today */
+  if(typeof SPECIAL_DAYS==="undefined"||typeof SPECIALS_ON==="undefined")return [];
+  const [y,m,d]=bdToday().split("-").map(Number), wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  return SPECIALS_ON.filter(s=>SPECIAL_DAYS[s[0]]===wd);
+}
+function tonightPast(){
+  if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
+  return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||""),
+    `${t.motto?`<p class="sub" style="margin:2px 0 8px"><i>${esc(t.motto)}</i></p>`:""}
+     <div class="tnrows">${tnRows(t)}</div>
+     ${(t.points||[]).length?`<p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`)).join("");
+}
+function tonightBlock(){
+  if(typeof TONIGHT==="undefined"||!TONIGHT.length)return "";
+  const t=TONIGHT[0], live=t.date===bdToday(), feat=tnFeatures();
+  const past=TONIGHT.length-1;
+  return `<div class="card hl tonight" id="tonight">
+    <div class="crow"><div><div class="cname">${live?"Tonight":"Latest pre-shift sheet"}</div>
+      <div class="csub">${live?esc(tnDay(t.date)):"from "+esc(tnDay(t.date))+" · confirm the soup at lineup"}</div></div></div>
+    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}</div>
+    ${(t.points||[]).length?`<details class="tnmore"><summary>Points of emphasis</summary><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
+    <div class="tnbtns">
+      <button type="button" class="wglink" onclick="go('menu','#sec-specials')">All specials &rsaquo;</button>
+      <button type="button" class="wglink" onclick="go('wine','#sec-wotw')">Wine of the week &rsaquo;</button>
+      ${past?`<button type="button" class="wglink" onclick="tnOpenPast()">Past sheets (${past}) &rsaquo;</button>`:""}
+    </div></div>`;
+}
+function tnOpenPast(){
+  go("extra","#sec-tnpast");
+  setTimeout(()=>{const d=document.querySelector("#sec-tnpast");if(d)d.open=true;},90);
+}
+function tonightGate(){
+  const h=document.getElementById("tnHome"); if(!h||typeof TONIGHT==="undefined")return;
+  const k=bdToday()+"|"+(TONIGHT[0]&&TONIGHT[0].date);
+  if(k===TNKEY)return; TNKEY=k; h.innerHTML=tonightBlock();
+}
 /* The Devour picture IS the menu (clearer than a re-typed table). Under it: the deal in
    plain terms, and the upsell blueprint. Both open by default so the floor actually reads
    them. The course/enhancement data still feeds search; it is just not dumped as a table. */
@@ -1294,11 +1427,12 @@ function devourBlock(){
 }
 function build(){
   const M=$("#main");
-  M.innerHTML = `<div id="searchPanel" style="display:none"></div>` + TABS.map(([k])=>`<section class="panel${k===TAB?" on":""}" id="p-${k}"></section>`).join("");
+  M.innerHTML = `<div id="searchPanel" style="display:none"></div>` + TABS.map(([k])=>`<section class="panel${k===TAB?" on":""}" id="p-${k}">${TAB_PARTS[k]||""}</section>`).join("");
 
   /* ---------- HOME ---------- */
   $("#p-shift").innerHTML=`
     <div id="bdHome" hidden>${bourbonBlock()}</div>
+    <div id="tnHome">${tonightBlock()}</div>
     <div class="sechead"><h2>What do you need?</h2><span>one tap</span></div>
     <div class="qa">
       <button data-qa="sched|">${QAICONS["sched|"]||""}<div class="t">Schedule</div><div class="s">Who works today + the whole posted week</div></button>
@@ -1315,9 +1449,9 @@ function build(){
 
     <div class="sechead"><h2>Before you walk up</h2><span>the 60-second version</span></div>
     <div class="kpis" style="margin-bottom:16px">
-      <div class="kpi"><div class="k">Starters</div><div class="v">5–12 min</div><div class="s">15 minutes max</div></div>
-      <div class="kpi"><div class="k">Soups · salads · desserts</div><div class="v">5–7 min</div><div class="s">10 minutes max</div></div>
-      <div class="kpi"><div class="k">Entrees</div><div class="v">22–27 min</div><div class="s">course it, do not stack it</div></div>
+      <div class="kpi"><div class="k">Starters</div><div class="v">7–12 min</div><div class="s">towers take longer</div></div>
+      <div class="kpi"><div class="k">Soups · salads</div><div class="v">2–5 min</div><div class="s">desserts within 7 minutes</div></div>
+      <div class="kpi"><div class="k">Entrees</div><div class="v">22 min</div><div class="s">25 max, course it, do not stack it</div></div>
       <div class="kpi"><div class="k">Entree checkback</div><div class="v">2–5 min</div><div class="s">after entrees hit the table</div></div>
     </div>
     <div class="note gold"><b>Always hit:</b> first time, celebration, wine list, allergies, features, soup, oysters, cut specials, 86'd items, and a wine or app suggestion.</div>
@@ -1342,9 +1476,11 @@ function build(){
 
   /* ---------- WINE ---------- */
   $("#p-wine").innerHTML=`
+    ${easySells()}
     ${(typeof WOTW!=="undefined"&&WOTW.now)?`<div class="sechead" id="sec-wotw"><h2>Wine of the Week</h2><span>this week's feature — lead with it</span></div>
     <div class="grid wide">${wotwCard(WOTW.now,WOTW.last?`<br><span style="color:var(--dim)">Last week: <b>${esc(WOTW.last.n)}</b> (${esc(WOTW.last.p)})</span>`:"")}</div>
     ${wotwContrast(WOTW.contrast)}`:""}
+    ${wineGlassBlock()}
     <div class="sechead" id="sec-bottles"><h2>Every Bottle</h2><span id="wineCount"></span></div>
     <p class="lede">Filter by price and color when a guest gives you a budget. Good / Better / Best is a selling lane, not a judgment of quality.</p>
     <input class="fsearch" id="wineQ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search wine, region, flavor, or dish...">
@@ -1534,6 +1670,11 @@ function build(){
     <div id="allergySummary"></div>
     <div id="allergyTable" class="tw"></div>
 
+    <div class="sechead" id="sec-tablecheck"><h2>Table check</h2><span>tap what the table ordered and see every allergy at once</span></div>
+    <input class="fsearch" id="tcQ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Type a dish they ordered...">
+    <div class="filters tcpicks" id="tcPicks"></div>
+    <div id="tcOut"></div>
+
     <div class="sechead"><h2>Diet questions</h2></div>
     <div class="grid wide">${DIET.map(d=>`<div class="card"><div class="cname">${esc(d[0])}</div><div class="cbody">${esc(d[1])}</div></div>`).join("")}</div>
 
@@ -1550,7 +1691,7 @@ function build(){
   const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"],["front","Front server"]];
   const qtCount=t=>t==="all"?MC.length:MC.filter(m=>m.t===t).length;
   const lc=keys=>MC.filter(m=>keys.includes(m.t)).length;
-  $("#p-study").innerHTML=`<div class="iqwrap">
+  $("#p-quiz").innerHTML=`<div class="iqwrap">
     <div class="iqhead" id="sec-quiz">
       <div class="iqbrand"><span class="iqlogo">\u{1F9E0}</span><div><h2>Floor IQ</h2><p>${MC.length} questions, all straight from this app · about two minutes a round</p></div></div>
       <div class="iqhero" id="iqHero"></div>
@@ -1587,7 +1728,7 @@ function build(){
 
 
   /* ---------- SALES CALCULATOR ---------- */
-  $("#p-house").innerHTML=`
+  $("#p-hwork").innerHTML=`
     <div class="sechead"><h2>How we work</h2><span>Points of Passion, steps of service, and the house playbook</span></div>
     <div class="note gold"><b>Mission:</b> ${esc(HOUSE.mission)}</div>
     ${(()=>{const e=HOUSE.emphasis; if(!e)return "";
@@ -1699,16 +1840,19 @@ function build(){
   /* ---------- REFERENCE & ARCHIVE ----------
      Good material that does not belong in a working tab. Same collapsed-row feel as the
      food menu: everything is shut until you tap it. */
-  $("#p-extra").innerHTML=`
-    <div id="bkWrap" style="display:none"></div>
-    <div id="houseMain">
-    <div class="sechead"><h2>Reference &amp; Archive</h2><span>worth keeping, out of the way</span></div>
-    <p class="lede">Nothing here changes shift to shift. Open what you want.</p>
-
+  /* the three training readers moved to the Learn tab (12/1) */
+  $("#p-books").innerHTML=`
+    <div class="sechead" id="sec-books"><h2>Training Books</h2><span>the whole course, three ways</span></div>
     <div class="bkcard" onclick="openBook()"><h3>&#128214; The Mo's Book</h3><p>The whole training course, in the order we teach it — every day of the original itinerary, front to back. Tap to read it chapter by chapter.</p></div>
     <div class="bkcard" onclick="openDeck()"><h3>&#128444;&#65039; The Training Slideshow</h3><p>The same ten days as a deck you swipe through one slide at a time. Tap to start, or jump to a day.</p></div>
     <div class="bkcard" onclick="openTrainer()"><h3>&#9989; The Trainer Program</h3><p>The official trainer manual and four-day certification, as a checklist you tap through on the floor. Timing standards, every utensil and pre-set, the specialty skills, and the final sign-off.</p></div>
+`;
+  $("#p-extra").innerHTML=`
+    <div class="sechead"><h2>Reference &amp; Archive</h2><span>worth keeping, out of the way</span></div>
+    <p class="lede">Nothing here changes shift to shift. Open what you want.</p>
+
     <div id="bdArch" hidden>${bourbonArchive()}</div>
+    ${typeof TONIGHT!=="undefined"&&TONIGHT.length>1?`<details class="acc" id="sec-tnpast"><summary>Past pre-shift sheets<span class="hint">what was on the board before, newest first</span></summary><div class="accbody">${tonightPast()}</div></details>`:""}
 
     ${acc("Wine of the Week — past features","what we featured before — still worth knowing",`
       ${WOTW.last?`<p class="sub" style="margin:6px 0"><b>Last week</b></p><div class="grid wide">${wotwCard(WOTW.last)}</div>`:""}
@@ -1740,7 +1884,7 @@ function build(){
 
   const IPD0=(function(){const t=new Date();if(t.getFullYear()!==SCHEDULE.year)return 0;
     const i=SCHEDULE.days.findIndex(x=>x[0]===((t.getMonth()+1)+"/"+t.getDate()));return i<0?0:i;})();
-  $("#p-ops").innerHTML=`
+  $("#p-money").innerHTML=`
     <div class="sechead" id="sec-checkout"><h2>Checkout</h2><span>sales in — your money out</span></div>
     <div class="tool">
       <h3>Type your team's net sales. That's it.</h3>
@@ -1826,6 +1970,7 @@ function build(){
   startLangObserver();
   devourPopup();
   bourbonGate(); if(!window.BDTICK)window.BDTICK=setInterval(bourbonGate,60000);
+  TNKEY=undefined; tonightGate(); if(!window.TNTICK)window.TNTICK=setInterval(tonightGate,60000);
 
   $("#p-shift").querySelector(".qa").onclick=e=>{
     const b=e.target.closest("button[data-qa]"); if(!b)return;
@@ -1852,6 +1997,11 @@ function build(){
     else{allergySel.has(a)?allergySel.delete(a):allergySel.add(a);b.classList.toggle("on");}
     renderAllergens();};
   $("#allergyQ").oninput=renderAllergens;
+  $("#tcQ").oninput=tcRender;
+  $("#tcPicks").onclick=e=>{const x=e.target.closest("button");if(!x)return;
+    if(x.dataset.i==="__clear"){TCSEL=[];$("#tcQ").value="";} else{tcToggle(+x.dataset.i); if(!x.classList.contains("on"))$("#tcQ").value="";}
+    tcRender();};
+  tcRender();
 
   $("#quizStart").onclick=()=>{
     const sub=QTOPIC==="all"?null:MC.map((m,i)=>m.t===QTOPIC?i:-1).filter(i=>i>=0);
@@ -1894,6 +2044,15 @@ function build(){
 
 
   ["wine","menu","cocktails","ops","allergens"].forEach(addJumps);
+  addJumps("house");
+  /* Learn holds three parts with their own long section lists, so its chips name the parts. */
+  (function(){const p=$("#p-study"); if(!p)return;
+    const bar=document.createElement("div"); bar.className="jumper";
+    [["Quiz & Games","#p-quiz"],["Training Books","#p-books"],["Vocabulary","#p-vocab"]].forEach(([l,sel])=>{
+      const b=document.createElement("button"); b.textContent=l;
+      b.onclick=()=>{if(typeof closeBook==="function")closeBook(); const el=$(sel); if(el)el.scrollIntoView({behavior:"smooth"});};
+      bar.appendChild(b);});
+    p.prepend(bar);})();
 }
 
 /* ---------- DISH PHOTOS ----------
@@ -1916,14 +2075,28 @@ function fpSave(){
     {m:FPMERGED||[], p:FPPARTY||{}, w:FPWHO||{}, d:FPDAY==null?null:FPDAY})); }catch(e){}
   fpSyncPush();
 }
+/* Floor state comes from this phone's storage and, once FLOOR_SYNC is set, from other
+   phones. Neither is trusted: every field is forced back to the shape the board writes
+   (numbers, short strings, known keys) before anything renders it. */
+function fpClean(r){
+  r=(r&&typeof r==="object")?r:{};
+  const str=(v,n)=>(typeof v==="string"||typeof v==="number")?String(v).slice(0,n):"";
+  const okKey=k=>/^[A-Za-z0-9+_-]{1,24}$/.test(k);
+  const m=Array.isArray(r.m)?r.m.filter(x=>typeof x==="string"&&okKey(x)):[];
+  const p={}; if(r.p&&typeof r.p==="object")Object.keys(r.p).filter(okKey).forEach(k=>{
+    const v=r.p[k]||{}; const n=Math.max(0,Math.min(99,parseInt(v.n,10)||0));
+    p[k]={n:n||null,t:str(v.t,12),name:str(v.name,40)}; });
+  const w={}; if(r.w&&typeof r.w==="object")Object.keys(r.w).filter(okKey).forEach(k=>{ w[k]=str(r.w[k],80); });
+  const dd=(r.d&&typeof r.d==="object")?r.d.v:r.d;
+  const d=(dd==null||!isFinite(+dd))?null:Math.max(0,Math.min(6,Math.floor(+dd)));
+  return {m,p,w,d};
+}
 function fpLoad(){
   FPMERGED=[]; FPPARTY={}; FPWHO={};
   try{
-    const r=JSON.parse(localStorage.getItem("mos-floor-v1")||"{}");
-    if(Array.isArray(r.m))FPMERGED=r.m;
-    if(r.p&&typeof r.p==="object")FPPARTY=r.p;
-    if(r.w&&typeof r.w==="object")FPWHO=r.w;
-    if(r.d!=null)FPDAY=+r.d;
+    const r=fpClean(JSON.parse(localStorage.getItem("mos-floor-v1")||"{}"));
+    FPMERGED=r.m; FPPARTY=r.p; FPWHO=r.w;
+    if(r.d!=null)FPDAY=r.d;
   }catch(e){}
 }
 function fpMergeList(){ return (typeof MERGEABLE==="undefined")?[]:MERGEABLE; }
@@ -2095,7 +2268,7 @@ function fpDetail(){
     ${f.seats>1&&ring?`<div class="meta" style="margin-top:6px"><b>Seat 1</b> is ${esc(ring)} — number clockwise from there.</div>
     <div class="fpseats">${Array.from({length:Math.min(f.seats,16)},(_,i)=>`<i>Seat ${i+1}</i>`).join("")}</div>`:""}
     <div class="frow" style="margin-top:12px">
-      <div class="f"><label for="fpN">Party of</label><input type="number" inputmode="numeric" id="fpN" min="1" max="40" value="${pt.n||""}" placeholder="how many"></div>
+      <div class="f"><label for="fpN">Party of</label><input type="number" inputmode="numeric" id="fpN" min="1" max="40" value="${esc(pt.n||"")}" placeholder="how many"></div>
       <div class="f"><label for="fpT">Time</label><input type="text" id="fpT" value="${esc(pt.t||"")}" placeholder="6:30" autocapitalize="off"></div>
       <div class="f"><label for="fpNm">Name <span style="color:var(--dim)">optional</span></label><input type="text" id="fpNm" value="${esc(pt.name||"")}" placeholder="Smith"></div>
     </div>
@@ -2398,8 +2571,9 @@ function fpSyncStart(){
       const localHas=Object.keys(FPPARTY||{}).length+(FPMERGED||[]).length+Object.keys(FPWHO||{}).length;
       if(!FPJOINED&&remoteEmpty&&localHas){ FPJOINED=true; fpSyncPush(); return; }
       FPJOINED=true;
-      FPPARTY=v.parties||{}; FPMERGED=v.merges||[]; FPWHO=v.who||{};
-      if(v.day!=null)FPDAY=v.day;
+      const c=fpClean({m:v.merges,p:v.parties,w:v.who,d:v.day});
+      FPPARTY=c.p; FPMERGED=c.m; FPWHO=c.w;
+      if(c.d!=null)FPDAY=c.d;
       /* written straight through, NOT via fpSave() — that would push it back and loop */
       try{ localStorage.setItem("mos-floor-v1", JSON.stringify(
         {m:FPMERGED,p:FPPARTY,w:FPWHO,d:FPDAY==null?null:FPDAY})); }catch(e){}
@@ -2476,7 +2650,7 @@ function openBook(i){
     BOOKCH=null;
     w.innerHTML=`<div class="sechead"><h2>The Mo's Book</h2><span>everything we teach, in the order we teach it</span></div>
     <div class="card"><div class="cbody">${BOOK.map((c,j)=>`<div class="bkrow" onclick="openBook(${j})"><div class="n">${j===0?"&#9733;":(j===BOOK.length-1?"&#9873;":j)}</div><div class="t">${esc(c.t)}</div></div>`).join("")}</div></div>
-    <div class="bknav"><button onclick="closeBook()">&#8592; Back to Reference &amp; Archive</button></div>`;
+    <div class="bknav"><button onclick="closeBook()">&#8592; Back to Learn</button></div>`;
   } else {
     BOOKCH=i;
     const c=BOOK[i];
@@ -2518,7 +2692,7 @@ function openDeck(i){
     DECKI=null;
     w.innerHTML=`<div class="sechead"><h2>The Training Slideshow</h2><span>${DECK.length} slides, one at a time</span></div>
       ${dkTOC()}
-      <div class="bknav"><button onclick="closeDeck()">&#8592; Back to Reference &amp; Archive</button>
+      <div class="bknav"><button onclick="closeDeck()">&#8592; Back to Learn</button>
       <button class="bkc" onclick="openDeck(0)">Start &#8594;</button></div>`;
     window.scrollTo(0,0); return;
   }
@@ -2727,7 +2901,7 @@ buildNav(); build();
     lab.setAttribute("for",field.id);
   });
   [["#gsearch","Search the whole app"],["#wineQ","Search wine"],["#drinkQ","Search drinks"],
-   ["#allergyQ","Search dishes by name"]].forEach(([sel,name])=>{
+   ["#allergyQ","Search dishes by name"],["#tcQ","Add a dish the table ordered"]].forEach(([sel,name])=>{
     const el=$(sel); if(el&&!el.getAttribute("aria-label"))el.setAttribute("aria-label",name);
   });
 })();
@@ -2805,8 +2979,22 @@ function langLookup(k){
   let i=0;
   return tpl.replace(/◊/g, ()=> i<nums.length ? nums[i++] : "");
 }
+/* The Spanish map ships as inert text (#es-src, see build.py) so English readers never pay
+   to parse it. The first switch to Spanish turns it into a real script, which runs right away.
+   No eval: it is an ordinary inline script element, same as the rest of the page. */
+function loadES(){
+  if(typeof ES!=="undefined") return;
+  const src=document.getElementById("es-src");
+  if(!src) return;
+  const el=document.createElement("script");
+  el.textContent=src.textContent;
+  document.head.appendChild(el);
+  src.remove();
+}
 function applyLang(root){
-  if(LANG!=="es"||typeof ES==="undefined") return;
+  if(LANG!=="es") return;
+  loadES();
+  if(typeof ES==="undefined") return;
   langWalk(n=>{
     const raw=n.textContent, k=raw.trim();
     const hit=langLookup(k);
@@ -2867,6 +3055,7 @@ function restoreLang(){
 }
 function renderAll(){ build(); }
 function setLang(l){
+  if(l==="es") loadES();
   LANG=l;
   document.documentElement.lang = l==="es" ? "es" : "en";
   const b=$("#langT"); if(b) b.textContent = l==="es" ? "English" : "Espa\u00f1ol";

@@ -984,8 +984,8 @@ async def main():
           o[k]=[TAB,!!document.querySelector('#p-'+k)];}go('shift');return o;})()""")
         want={"vocab":["study",True],"books":["study",True],"pos":["ops",True],"extra":["house",True]}
         if al!=want: bad.append(f"old tab names no longer route: {al}")
-        tn=await pg.evaluate("(()=>{const t=document.querySelector('#p-shift #tonight');return t?[t.innerText,TONIGHT[0].soup]:null;})()")
-        if not tn or tn[1] not in tn[0]: bad.append(f"Tonight card missing or wrong soup: {str(tn)[:120]}")
+        tn=await pg.evaluate("(()=>{const t=document.querySelector('#p-shift #tonight');return t?[t.innerText,TONIGHT[0].soup||TONIGHT[0].wine]:null;})()")
+        if not tn or tn[1] not in tn[0]: bad.append(f"Tonight card missing or wrong soup or wine: {str(tn)[:120]}")
         es=await pg.evaluate("""(()=>{go('wine');const w=document.querySelector('#p-wine');
           return [!!w.querySelector('#sec-easy'),EASY_SELLS.every(e=>w.querySelector('#sec-easy').nextElementSibling.innerText.includes(e[0])),
                   !!w.querySelector('#wineAZ'),/Good/.test(w.innerHTML)&&/Better/.test(w.innerHTML)&&/Best/.test(w.innerHTML)];})()""")

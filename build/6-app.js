@@ -1156,9 +1156,9 @@ function search(q){
      repeat names that have a proper home ("Wine of the week" ties the Wine of the Week card),
      so the home should win the tie and the sheet line shows right under it. */
   if(HOUSE.emphasis){const e=HOUSE.emphasis;
-    [["Point of Passion",e.popnn]].concat(e.points.map(t=>["Point of emphasis",t]),
+    [["Point of Passion",e.popnn]].concat((e.points||[]).map(t=>["Point of emphasis",t]),
       [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
-      e.offmenu.map(t=>["Off menu",t])).forEach(([k,t])=>{
+      (e.offmenu||[]).map(t=>["Off menu",t])).filter(x=>x[1]).forEach(([k,t])=>{
       if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
   /* On a tie the dish's own card comes before its allergen row (12/1): after the tomahawk
      rename both rows carried the same name and the allergen row won on order alone. */
@@ -1378,7 +1378,7 @@ function tnFeatures(){
 }
 function tonightPast(){
   if(typeof TONIGHT==="undefined"||TONIGHT.length<2)return "";
-  return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||""),
+  return TONIGHT.slice(1).map(t=>acc(esc(tnDay(t.date)),esc(t.soup||t.popnn||t.wine||""),
     `${t.motto?`<p class="sub" style="margin:2px 0 8px"><i>${esc(t.motto)}</i></p>`:""}
      <div class="tnrows">${tnRows(t)}</div>
      ${(t.points||[]).length?`<p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`)).join("");
@@ -1732,18 +1732,17 @@ function build(){
     <div class="sechead"><h2>How we work</h2><span>Points of Passion, steps of service, and the house playbook</span></div>
     <div class="note gold"><b>Mission:</b> ${esc(HOUSE.mission)}</div>
     ${(()=>{const e=HOUSE.emphasis; if(!e)return "";
-      const pp=(HOUSE.points||[]).find(x=>x[0].toLowerCase()===e.popnn.toLowerCase());
+      /* a sheet may carry only some fields (12/1: the new wine of the week came in alone) */
+      const pp=e.popnn?(HOUSE.points||[]).find(x=>x[0].toLowerCase()===e.popnn.toLowerCase()):null;
+      const li=[["Wine of the week",e.wine?esc(e.wine):""],["Menu item of the week",e.item?esc(e.item):""],
+        ["Off menu",(e.offmenu||[]).map(esc).join(" · ")],
+        ["Soup on the latest sheet",e.soup?esc(e.soup)+". The soup changes every day, so confirm it at lineup.":""]].filter(x=>x[1]);
       return acc("This week at pre-shift","off the latest pre-shift sheet",`
-      <p class="sub" style="margin:2px 0 4px">Point of Passion: <b>${esc(e.popnn)}</b></p>
+      ${e.popnn?`<p class="sub" style="margin:2px 0 4px">Point of Passion: <b>${esc(e.popnn)}</b></p>`:""}
       ${pp?`<p class="sub" style="margin:0 0 10px;color:var(--dim)">${esc(pp[1])}</p>`:""}
-      <p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p>
-      <ol class="steps">${e.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
-      <ul class="steps" style="margin-top:10px">
-        <li><b class="inl">Wine of the week:</b> ${esc(e.wine)}</li>
-        <li><b class="inl">Menu item of the week:</b> ${esc(e.item)}</li>
-        <li><b class="inl">Off menu:</b> ${e.offmenu.map(esc).join(" · ")}</li>
-        <li><b class="inl">Soup on the latest sheet:</b> ${esc(e.soup)}. The soup changes every day, so confirm it at lineup.</li>
-      </ul>`);})()}
+      ${(e.points||[]).length?`<p class="sub" style="margin:10px 0 4px"><b>Points of emphasis</b></p>
+      <ol class="steps">${e.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+      ${li.length?`<ul class="steps" style="margin-top:10px">${li.map(x=>`<li><b class="inl">${x[0]}:</b> ${x[1]}</li>`).join("")}</ul>`:""}`);})()}
     ${(typeof HOUSE_INFO==="undefined")?"":`
       <div class="sechead" id="sec-wifi"><h2>At the table</h2><span>what guests ask for that is on no menu</span></div>
       ${tbl(["What","It is"],HOUSE_INFO.map(h=>[`<b>${esc(h[0])}</b><br><span style="color:var(--dim);font-size:12.5px">${esc(h[2])}</span>`,

@@ -138,8 +138,10 @@ const WINE_MOVE = {
 /* EASY SELLS (12/1, Evan): the short row at the top of the Wine tab. Wine is where we
    struggle most on sales, so these are the approachable bottles to lead with. Name must be
    the EXACT WINES name (qc.py checks it); the tier and price come from the list itself.
-   First three lines are the step-up bottles from WINE_MOVE, in the same words. */
+   The wine of the week leads the row; the next three are the step-up bottles from WINE_MOVE,
+   in the same words. */
 const EASY_SELLS = [
+ ["Robert Craig \"Affinity\" 2021","wine of the week, mountain Napa Cabernet blend for the ribeye or strip"],
  ["Caymus Napa Valley 2023","the Cabernet everyone recognizes"],
  ["Gary Farrell Russian River Valley 2022","silky Pinot, works with fish or filet"],
  ["Auntsfield Single Vineyard Sauvignon Blanc","the step up from Kim Crawford, crisp, for a seafood table"],
@@ -218,7 +220,16 @@ const PAIRINGS = [
    card to its server guide; `key` = the words the daily quiz looks for. */
 const WOTW = {
  title:"Wine of the Week",
- now:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"THIS WEEK",
+ now:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125 bottle",tag:"THIS WEEK · BOTTLE ONLY",
+ what:"Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.",
+ flavor:"Black cherry, currant, plum, cedar, dried herbs.",
+ structure:"Full body, medium-high tannin, medium acid. Structured, approachable Napa blend.",
+ why:"Better-tier bottle on our list. It’s the bridge between value Napa and serious Napa.",
+ pair:"The ribeye and the New York strip first, and it works with the filet and Steak 47 too.",
+ pitch:"If you’re looking for a substantial Napa Valley red to go with your steak, I’d recommend the 2021 Robert Craig Affinity. It’s Cabernet Sauvignon-led, with mountain-grown fruit that gives it extra depth and structure. You’ll find dark cassis, spice, lavender and a touch of tobacco and graphite. It’s especially good with our ribeye or New York strip.",
+ short:"Our wine of the week is the Robert Craig Affinity, a mountain Napa Cabernet blend, and it’s great with the ribeye or the strip.",
+ qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Can I get it by the glass?","No, it’s bottle only, $125."],["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
+ last:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"LAST WEEK",
  what:"Sta. Rita Hills Pinot Noir from the Santa Barbara coast. A more powerful, structured style of California Pinot \u2014 named for the ten Pinot Noir clones planted on the estate.",
  flavor:"Dark cherry, blackberry, cola, spice, baking chocolate.",
  structure:"Full for a Pinot, medium tannin, medium acid. Long, plush, velvety finish.",
@@ -227,11 +238,10 @@ const WOTW = {
  pitch:"If you like Pinot Noir, our wine of the week is a special one. It’s the Sea Smoke Ten from the Sta. Rita Hills, just north of Santa Barbara. Every evening a marine fog the winery calls sea smoke rolls in from the Pacific and cools the vines. Ten is for the ten different Pinot Noir clones planted on the estate, all in one bottle. It’s their deepest, most structured Pinot, with dark berries, a little spice and a long, velvety finish. It’s beautiful with our 22 ounce bone-in ribeye.",
  short:"Our wine of the week is the Sea Smoke Ten, a deeper, bolder Pinot Noir from the Sta. Rita Hills, and it’s great with the bone-in ribeye.",
  qa:[["What makes it special?","It’s named for the ten Pinot Noir clones on the estate, and it’s the winery’s deepest, most structured Pinot. Cool fog off the Pacific keeps it fresh while the fruit gets ripe."],["Isn’t Pinot usually light?","A lot of Pinot is. This one is fuller on purpose. You still get Pinot’s smoothness, with more depth and grip."],["What should I eat with it?","The 22 ounce bone-in ribeye. The marbling softens the tannins. It also works with the filet or the strip."],["How much is it?","$250 a bottle. A manager opens and pours it, in Bordeaux glasses."]]},
- last:null,
  contrast:[
- ["Pinot drinker who wants more weight","Sea Smoke Ten","Dark cherry, blackberry, cola, spice \u2014 full for a Pinot."],
- ["The same style by the glass","Belle Glos","Fuller, richer, darker-fruited Pinot."],
- ["The lightest Pinot bottle","Landmark Overlook or Domaine Michel Magnien","Soft and light, or high-acid earthy Burgundy."]
+ ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Mountain Napa blend, black cherry, currant, cedar."],
+ ["Wants the Cabernet everyone recognizes","Caymus Napa Valley","Plush, rich, dark cherry and chocolate."],
+ ["Pinot drinker who wants more weight","Sea Smoke Ten","Last week\u2019s feature, full for a Pinot."]
  ],
  past:[{title:"Justin Isosceles and Groth Oakville Estate",
  a:{n:"Justin \u201cIsosceles\u201d 2021",p:"$180",tag:"EARLIER",

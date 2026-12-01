@@ -1186,18 +1186,18 @@
  },
  {
   "q": "Which bottle is this week's wine of the week?",
-  "a": "Sea Smoke Ten — $250",
+  "a": "Robert Craig Affinity — $125",
   "w": [
+   "Sea Smoke Ten — $250",
    "Justin Isosceles — $180",
-   "Groth Oakville Estate — $150",
    "Caymus Napa Valley — $155"
   ],
-  "why": "Sea Smoke Ten is the wine of the week, a fuller, structured Pinot from the Sta. Rita Hills. Its server guide pairs it with the strip and the ribeye.",
+  "why": "Robert Craig Affinity is the wine of the week, a mountain Napa Cabernet blend. Its server guide pairs it with the ribeye and the New York strip.",
   "t": "ribeye",
   "kind": "pairing",
   "use": 5,
   "diff": 1,
-  "src": "build/2-data-wine.js WOTW.now: Sea Smoke \"TEN\" $250; WINE_GUIDES[seasmoke].pairings: NY strip, ribeye"
+  "src": "build/2-data-wine.js WOTW.now: Robert Craig \"Affinity\" 2021 $125; WINES .f/.p; WINE_GUIDES[robertcraig]"
  },
  {
   "q": "Delmonico for a guest with a dairy allergy — what do you tell them?",
@@ -4291,18 +4291,18 @@
  },
  {
   "q": "Which bottle is THIS week's Wine of the Week?",
-  "a": "Sea Smoke Estate \"TEN\" 2023",
+  "a": "Robert Craig \"Affinity\" 2021",
   "w": [
+   "Sea Smoke Estate \"TEN\" 2023",
    "Justin \"Isosceles\" 2021",
-   "Groth Oakville Estate 2022",
-   "Gary Farrell Russian River Valley Pinot Noir 2022"
+   "Groth Oakville Estate 2022"
   ],
-  "why": "Sea Smoke Ten is the current feature. Justin Isosceles and Groth were earlier features, and Gary Farrell is the lighter Pinot from the old Power vs Precision pair.",
+  "why": "Robert Craig Affinity is the current feature. Sea Smoke Ten was last week's, and Justin Isosceles and Groth were earlier features.",
   "t": "wine",
   "kind": "spec",
   "use": 5,
   "diff": 1,
-  "src": "build/2-data-wine.js WOTW.now.n"
+  "src": "build/2-data-wine.js WOTW.now: Robert Craig \"Affinity\" 2021 $125; WINES .f/.p; WINE_GUIDES[robertcraig]"
  },
  {
   "q": "A guest asks where Justin Isosceles is from. What do you say?",
@@ -4576,18 +4576,18 @@
  },
  {
   "q": "Which bottle is this week's Wine of the Week?",
-  "a": "Sea Smoke Ten Pinot Noir — $250",
+  "a": "Robert Craig Affinity 2021 — $125",
   "w": [
+   "Sea Smoke Ten Pinot Noir — $250",
    "Justin \"Isosceles\" 2021 — $180",
-   "Gary Farrell Pinot Noir 2022 — $120",
    "Caymus Special Select 2019 — $525"
   ],
-  "why": "Sea Smoke Ten is the Sta. Rita Hills Pinot: dark cherry, blackberry, cola and spice. It is the special Pinot for a guest who wants more depth.",
+  "why": "Robert Craig Affinity is the Napa Cabernet blend: black cherry, currant, plum, cedar and dried herbs. It's the bridge between value Napa and serious Napa.",
   "t": "wine",
   "kind": "spec",
   "use": 5,
   "diff": 1,
-  "src": "build/2-data-wine.js WOTW.now; WINES Sea Smoke \"TEN\" .f"
+  "src": "build/2-data-wine.js WOTW.now: Robert Craig \"Affinity\" 2021 $125; WINES .f/.p; WINE_GUIDES[robertcraig]"
  },
  {
   "q": "Which flavor line belongs to Justin Isosceles?",
@@ -4620,19 +4620,19 @@
   "src": "build/2-data-wine.js WINES[Justin \"Isosceles\" 2021].pair: \"NY Strip, Short Rib Pasta, Delmonico\"; WOTW.now.pair: \"our list pairs it with NY strip, short rib, and the Delmonico\"; PAIRINGS[Stuffed Chicken / Primavera Pasta].better includes \"Gary Farrell Russian River Valley\""
  },
  {
-  "q": "Bottle price on Sea Smoke Ten, the wine of the week?",
-  "a": "$250",
+  "q": "Bottle price on Robert Craig Affinity, the wine of the week?",
+  "a": "$125",
   "w": [
-   "$180",
-   "$150",
-   "$120"
+   "$250",
+   "$155",
+   "$180"
   ],
-  "why": "Sea Smoke Ten is $250. Justin Isosceles is $180, Groth is $150 and Gary Farrell is $120.",
+  "why": "Robert Craig Affinity is $125. Sea Smoke Ten is $250, Caymus Napa Valley is $155 and Justin Isosceles is $180.",
   "t": "wine",
   "kind": "price",
   "use": 4,
   "diff": 1,
-  "src": "build/2-data-wine.js WINES[Sea Smoke Estate \"TEN\" 2023].p \"$250\""
+  "src": "build/2-data-wine.js WOTW.now: Robert Craig \"Affinity\" 2021 $125; WINES .f/.p; WINE_GUIDES[robertcraig]"
  },
  {
   "q": "Bottle price on Groth Oakville Estate 2022?",

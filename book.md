@@ -234,7 +234,7 @@ Two standing rules. Every steak is **cooked with butter by default, and the kitc
 
 **Filet Duo — $47.** Two 3 oz end-cut medallions — a touch more fat than the center cut, and really ordered for the toppings: Crab Oscar on one, horseradish bleu cheese crust on the other.
 
-**Dry Aged New York Strip — 14 oz $58.** The middle ground between ribeye and filet — marbling and tenderness land right between the two, with a big fat cap down one side that bastes the steak as it renders. Dry aging is the story: the meat hangs in a controlled room while moisture evaporates and enzymes tenderize, concentrating a rich, nutty, beefy umami. Tell the guest — it is the whole point of the steak.
+**New York Strip — $75.** Locally sourced from a farm in Greenfield, Indiana. The middle ground between ribeye and filet — bold, beefy flavor and a firm but tender bite, with a fat cap down one side that renders as it cooks for extra richness. The Denver Cut still runs off the menu some nights at $58.
 
 **Delmonico Ribeye — 16 oz $80.** Named for Delmonico's, the old New York steakhouse that made the style famous. Our most marbled prime cut — rich, buttery, beefy fat rendering between the cap and the eye with every bite. The old-school steakhouse ribeye.
 
@@ -504,7 +504,7 @@ What actually sells: **Caymus Cabernet is the volume king.** Advice From John mo
 
 The wine move, every time: ask whether they are leaning **lighter and smoother or bigger and richer**, then give two confident choices. Four people ordering glasses? A bottle is usually the better value — move them up the ladder. The math that should motivate you: one $90 bottle a night at 20% is $18; ten tables a night, five nights a week, and bottle sales are a five-figure raise.
 
-Pairing instincts to memorize: filet loves Pinot Noir — lighter wine, tender steak. Ribeye and Mo's Tomahawk love Cabernet — tannin versus marbling. Dry-aged strip loves savory old world or structured Napa. A5 and celebration tables love Champagne. Seafood and oysters love Chablis, Sauvignon Blanc, and bubbles. Blackened salmon likes bright acid or lighter red — Riesling, rosé, Pinot. Tomato and cream pastas want acid and spice — Rioja, Rhône, Super Tuscan — never jam. "Cabernet is too dry" means pour them Merlot. The app's pairing finder holds the full good-better-best ladders for every dish.
+Pairing instincts to memorize: filet loves Pinot Noir — lighter wine, tender steak. Ribeye and Mo's Tomahawk love Cabernet — tannin versus marbling. The strip loves savory old world or structured Napa. A5 and celebration tables love Champagne. Seafood and oysters love Chablis, Sauvignon Blanc, and bubbles. Blackened salmon likes bright acid or lighter red — Riesling, rosé, Pinot. Tomato and cream pastas want acid and spice — Rioja, Rhône, Super Tuscan — never jam. "Cabernet is too dry" means pour them Merlot. The app's pairing finder holds the full good-better-best ladders for every dish.
 
 Service ritual, non-negotiable: the front server sets the glasses; a **manager opens and pours every bottle** at the table. Over $250 gets the big Bordeaux glasses. Champagne and the sweet Moscato live cold; trophy reds get presented, not rushed.
 

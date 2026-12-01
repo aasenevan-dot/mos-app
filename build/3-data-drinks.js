@@ -1,43 +1,56 @@
 
 /* ============ COCKTAILS ============ */
 const COCKTAILS = [
- {n:"Mystery Martini",p:"$14",grp:"specialty",base:"Vodka",
- build:"Pearl Lemon vodka, peach liqueur, Luxardo cherry liqueur, triple sec, dry vermouth, fresh muddled lemon.",
- glass:"Martini glass — poured tableside",garnish:"A dropped cherry",
- desc:"Lemon-forward and bright with a soft peach sweetness; muddled lemon keeps it fresh.",note:""},
- {n:"At The Orchard",p:"$13",grp:"specialty",base:"Vodka",
- build:"Tito's, apple cider, lemon, hot honey syrup & ginger beer.",
- glass:"Specialty mule mug",garnish:"Dried apple & orange slice",
- desc:"Crisp fall cider, warm hot-honey, a ginger-beer bite. Easy and refreshing.",note:"Also called the Tito's Draft Mule. It pours off our second draft line. Finish it with the dried apple and orange slice before it goes out."},
- {n:"Last Summer Sunset",p:"$15",grp:"specialty",base:"Blanco tequila",
- build:"Apricot-infused LALO Blanco tequila, Select Aperitivo, apricot liqueur & sweet and sour.",
- glass:"Collins glass",garnish:"Star anise",
- desc:"Apricot-forward and sunset-sweet with a bittersweet aperitivo backbone.",note:"Select Aperitivo is a Venetian bitter (est. 1920) — more herbaceous than Aperol, less bitter than Campari. Apricot: sweet, floral, tangy. Star anise reads like sweet black licorice."},
- {n:"First Fallen Leaf",p:"$15",grp:"specialty",base:"Reposado tequila",
- build:"El Charro Reposado tequila, butterscotch liqueur, orange juice, egg white, lemon juice & cane syrup.",
- glass:"Coupe — poured by bar",garnish:"Bay leaf",
- desc:"Butterscotch and citrus over reposado; the egg white makes it round and frothy.",note:"Egg white — shaken to a foam."},
- {n:"Newton's Law",p:"$20",grp:"specialty",base:"Bourbon",
- build:"Woodford Double Oak, fig puree & toasted almond bitters.",
- glass:"Glencairn glass",garnish:"A Fig Newton cookie",
- desc:"Spirit-forward double-oaked bourbon, jammy fig, toasted-almond spice. A sipper.",note:"Fig is a Mulberry-family fruit — jammy strawberry/raspberry/port-wine notes with brown sugar and caramel."},
- {n:"Forest Blackberry Spritz",p:"$18",grp:"specialty",base:"Rye / bubbles",
- build:"Juniper-infused Old Forester Rye, blackberry puree, lemon, cane syrup & Prosecco.",
- glass:"Wine glass, over ice",garnish:"Mint bundle & lemon wedge",
- desc:"Juniper-kissed rye and dark blackberry over bright lemon, finished bubbly with Prosecco.",note:"Juniper (the gin botanical) is piney and woody — bright lemon/orange with a peppery spice."},
- {n:"Red Rum",p:"$19",grp:"specialty",base:"Rum",
- build:"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro, orange juice, lemon juice & cane syrup.",
- glass:"Snifter glass",garnish:"Dried orange & Luxardo cherry",
- desc:"Rich and bittersweet — aged rum with pomegranate, Campari and amaro over bright citrus.",note:"Campari (est. 1860): bitter orange peel and grapefruit. Amaro Montenegro (est. 1885): herbal-cola and root beer, warm spice, rose and cherry blossom."},
- {n:"The Great Pumpkin",p:"$15",grp:"specialty",base:"Vodka",
- build:"Pearl Vanilla Vodka, Licor 43 vanilla, pumpkin puree, pumpkin pie syrup, heavy cream (cold foam) & allspice dust.",
- glass:"Martini glass — poured by bar",garnish:"Cold foam and allspice dust",
- desc:"Pumpkin pie in a glass — vanilla, pumpkin and warm spice under a cold-foam cap.",note:"Make It Ala Mode (add ice cream) for $3."},
- {n:"The Herbologist",p:"$15",grp:"specialty",base:"Gin",
- build:"Hendricks gin, pear liqueur, lemon, cardamom bitters & simple syrup.",
- glass:"Coupe — poured by bar",garnish:"Cherry & thyme — the thyme is lightly torched at the table",
- desc:"Botanical gin, ripe pear, bright lemon and a whisper of cardamom. Light and dry.",note:"Cardamom is a ginger-family spice — sweet and minty with hints of citrus and eucalyptus."},
- {n:"Mo's Bloody Mary Martini",p:"$18",grp:"specialty",base:"Vodka",
+ {n:"The Rockefeller",p:"",grp:"specialty",base:"Bourbon",
+ build:"Chai tea infused Four Roses Single Barrel, sweet vermouth, chai simple syrup, a dash of cream, Angostura bitters and chai bitters, finished with a dusting of allspice.",
+ glass:"Coupe glass",garnish:"Charred cinnamon stick",
+ desc:"Chai infused Four Roses Single Barrel with sweet vermouth and chai, softened with a dash of cream and finished with allspice.",note:"Dairy: a dash of cream.",
+ profile:"Rich and spirit forward. Warm chai spice over bourbon, deepened by sweet vermouth, rounded by a touch of cream, with allspice on the nose. Medium sweet, made for slow sipping.",
+ suits:"The bourbon or Manhattan drinker who wants something warm and cozy on a cold night.",
+ pair:[["Delmonico Ribeye", "Warm spice and a touch of cream stand up to our most marbled cut."], ["Colossal Carrot Cake", "Chai and allspice next to cream cheese icing is a natural winter finish."]]},
+ {n:"White Christmas Cosmo",p:"",grp:"specialty",base:"Vodka",
+ build:"Vanilla vodka, triple sec, white cranberry juice and lime juice, finished with a drip of rosemary infused oil.",
+ glass:"Martini glass",garnish:"Dried lime",
+ desc:"Vanilla vodka with triple sec, white cranberry and lime, finished with a drip of rosemary infused oil.",
+ profile:"Bright and crisp. Tart white cranberry and fresh lime over soft vanilla, with an herbal lift from the rosemary oil. Light, and more tart than sweet.",
+ suits:"The cosmo or martini guest who wants something festive, light and not too sweet.",
+ pair:[["Shrimp Cocktail", "Lime and tart cranberry stay clean next to chilled shrimp and a fiery cocktail sauce."], ["Goat Cheese Spread", "The rosemary oil echoes the rosemary whipped into the spread."]]},
+ {n:"The Nutcracker Gimlet",p:"",grp:"specialty",base:"Gin",
+ build:"Hendricks gin, pistachio syrup, lime juice, orange juice and Frangelico.",
+ glass:"Coupe glass with a half rim of crushed pistachio",garnish:"Crushed pistachio rim (half)",
+ desc:"Hendricks gin with pistachio, lime, orange and Frangelico, served with a half rim of crushed pistachio.",note:"Tree nuts: pistachio syrup, the pistachio rim and Frangelico (hazelnut).",
+ profile:"Nutty and citrusy. Hendricks botanicals with pistachio and hazelnut, brightened by lime and orange. Light to medium body, balanced between sweet and tart.",
+ suits:"The gin drinker, or the guest who wants something they have never had. Never a tree nut allergy.",
+ pair:[["Goat Cheese Spread", "The pistachios on the spread meet the pistachio rim on the glass."], ["Chilean Sea Bass", "Lime and orange cut through the rich, buttery fish and its lemon caper sauce."]]},
+ {n:"Little Saint Spritz",p:"",grp:"specialty",base:"Green apple liqueur / prosecco",
+ build:"Green apple liqueur, lime juice, cane syrup and cranberry bitters, topped with prosecco.",
+ glass:"Wine glass over ice",garnish:"Lime and cherry",
+ desc:"Green apple liqueur with lime and cranberry bitters, lifted with prosecco and served over ice.",note:"Prosecco is wine, so it carries sulfites.",
+ profile:"Light, crisp and sparkling. Green apple and lime with a tart cranberry edge, opened up by prosecco. Lightly sweet, an aperitif to start the night.",
+ suits:"The guest who wants something light and bubbly to start, the prosecco and spritz crowd.",
+ pair:[["Seasonal Oysters", "Bubbles, green apple and lime are a clean match for a briny oyster."], ["Roasted Pear Salad", "Apple and cranberry sit right beside the roasted pear and dried cherries."]]},
+ {n:"Yule Mule",p:"",grp:"specialty",base:"Vodka",
+ build:"Tito's, Pama liqueur, Grand Marnier and lemon, topped with ginger beer.",
+ glass:"Specialty mule mug",garnish:"Dried orange",
+ desc:"Tito's with Pama pomegranate liqueur, Grand Marnier and lemon, topped with ginger beer in our specialty mule mug.",
+ profile:"Bright and lively. Pomegranate and orange from the Pama and Grand Marnier, fresh lemon, and the spicy fizz of ginger beer. Light, fruity and medium sweet.",
+ suits:"The Moscow mule or vodka soda guest, and anyone who wants easy, fruity and fizzy.",
+ pair:[["Crispy Ahi Tuna Bites", "Ginger beer and citrus play off the ponzu and jalapeno."], ["Calamari", "A fizzy, citrusy mule keeps a fried starter feeling light."]]},
+ {n:"Evening Ember",p:"",grp:"specialty",base:"Añejo tequila",
+ build:"Don Fulano Añejo, dark crème de cacao, Ancho Reyes, Aztec chocolate bitters and Angostura bitters.",
+ glass:"Rocks glass over a large cube",garnish:"Orange peel",
+ desc:"Don Fulano Añejo with dark crème de cacao, Ancho Reyes and chocolate bitters, served over a large cube.",note:"Chile: Ancho Reyes is an ancho chile liqueur. Cacao from the crème de cacao and chocolate bitters.",
+ profile:"Dark, rich and slow. Aged tequila with cacao, a gentle chile warmth from the Ancho Reyes and layered bitters. Spirit forward and only lightly sweet, built to sip.",
+ suits:"The tequila sipper, the old fashioned drinker, or a guest who wants something rich to end the night.",
+ pair:[["Filet Mignon", "A slow, spirit forward sipper beside a clean, tender filet."], ["Molten Lava Cake", "Cacao and chocolate bitters next to a chocolate dome is chocolate on chocolate."]]},
+ {n:"Snowed In",p:"",grp:"specialty",base:"Blanco tequila",
+ build:"LALO Blanco tequila, Luxardo liqueur, sweet and sour and fresh mint.",
+ glass:"Coupe glass",garnish:"A dropped cherry and cherry juice",
+ desc:"LALO Blanco with Luxardo, sweet and sour and fresh mint, finished with a dropped cherry.",note:"Mint and cherry. The sheet just says Luxardo liqueur, so confirm which one with the bar before you name it.",
+ profile:"Bright and cool. Blanco tequila with cherry from the Luxardo, sweet and sour, and fresh mint. Light, sweet tart and refreshing.",
+ suits:"The margarita guest who wants a winter twist, bright and fruity.",
+ pair:[["Wagyu Tacos", "Cherry and mint brighten rich seared wagyu and chimichurri."], ["Crab Cake", "Sweet, sour and mint stay light beside sweet lump crab."]]},
+ {n:"Mo's Bloody Mary Martini",p:"$18",grp:"signature",base:"Vodka",
  build:"Jalapeño-infused Tito's, pinch of sea salt, lime, olive juice, muddled cherry tomatoes, topped with fresh cracked pepper & basil oil.",
  glass:"Martini glass, celery-salt half rim — poured by bar",garnish:"Regular olive & cherry-tomato pick",
  desc:"A savory, spicy martini take on a bloody mary — jalapeño Tito's, olive and muddled cherry tomato.",note:"Add A Caviar Bump for $27."},
@@ -87,8 +100,12 @@ const COCKTAILS = [
  desc:"Chocolate version of the espresso martini.",note:""},
 ];
 
-const COCKTAIL_GRPS = [["all","All drinks"],["specialty","Seasonal Cocktails (active)"],["signature","Mo's Signatures"],["dessert","Dessert Cocktails"]];
+const COCKTAIL_GRPS = [["all","All drinks"],["specialty","Winter Cocktails"],["signature","Mo's Signatures"],["dessert","Dessert Cocktails"]];
 
+/* Winter cocktails carry three study fields the older cards never had:
+   profile = what the guest tastes, suits = the guest it is for,
+   pair = suggested food pairings [dish, why], dishes taken from MENU only.
+   Pairings are suggestions to sell with, not house policy. */
 /* RETIRED_COCKTAILS: drinks that came OFF the menu. To swap the cocktail menu:
    1. delete the old drinks from COCKTAILS and add the new ones,
    2. put the old names here,
@@ -100,18 +117,21 @@ const RETIRED_COCKTAILS = ["Lemon Bay","Cactus Flower","Ruby & Jade","Ruby and J
  "Chilean Sea Breeze","Pittsburghed Peach","Street Treat","Golden Hour","Sweet & Salty",
  "Sweet and Salty","Transfusion","Lychee Icee","Mo's-jito","Sunny Day","Ten Again",
  "Paper Plane","Hugo Empress","Cherry Blossom","Cucumber Kick","Lisa's Delight",
- "Nutty Martinez"];
+ "Nutty Martinez","Mystery Martini","At The Orchard","Last Summer Sunset",
+ "First Fallen Leaf","Newton's Law","Newton’s Law","Forest Blackberry Spritz","Red Rum",
+ "The Great Pumpkin","The Herbologist"];
 
 const DRINK_PITCH = [
- ["Light and refreshing","At The Orchard, The Herbologist"],
- ["Sweet and fruity","Last Summer Sunset, Mystery Martini, Mo Berry"],
- ["Fall and cozy","The Great Pumpkin, First Fallen Leaf"],
+ ["Light and refreshing","Yule Mule, White Christmas Cosmo"],
+ ["Sweet and fruity","Snowed In, Little Saint Spritz, Mo Berry"],
+ ["Warm and spiced","The Rockefeller, Evening Ember"],
+ ["Nutty","The Nutcracker Gimlet"],
  ["Spicy / savory","Mo's Bloody Mary Martini"],
- ["Whiskey forward","Newton's Law, Smoked Draft Old Fashioned, Mo's Signature OF"],
- ["Bubbly","Forest Blackberry Spritz"],
- ["Bittersweet / boozy","Red Rum, Mo's Manifest Manhattan"],
+ ["Whiskey forward","The Rockefeller, Smoked Draft Old Fashioned, Mo's Signature OF"],
+ ["Bubbly","Little Saint Spritz"],
+ ["Bittersweet / boozy","Evening Ember, Mo's Manifest Manhattan"],
  ["Classic steakhouse","Mo's Signature OF, Smoked Draft Old Fashioned, Mo's Manifest Manhattan"],
- ["Dessert drink","Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode"],
+ ["Dessert drink","Coco Caramel Carajillo or Esso Affo"],
  ["Nothing with alcohol","Mo's Make-A-Mocktail ($12) or Bud Zero"]
 ];
 
@@ -208,9 +228,8 @@ const SPIRITS = {
 };
 
 /* ============ BEER ============ */
-SPIRITS["On Draft — the two lines"]=[
- ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."],
- ["At The Orchard","$13","Seasonal — the second draft line. Garnish it before it goes out; full build up in the cocktail list."]
+SPIRITS["On Draft"]=[
+ ["Smoked Draft Old Fashioned","$17","Signature — full build up in the cocktail list."]
 ];
 
 SPIRITS["Cordials on the rail (after-dinner asks)"]=[

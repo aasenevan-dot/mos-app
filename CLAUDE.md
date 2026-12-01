@@ -201,7 +201,7 @@ as Merlot, white Burgundy as Chardonnay. New wines added later MUST get a WINE_V
 Comps come OFF team net before tip-outs; promos do NOT; gift cards DO hit net sales;
 voids still open. Banquet 3% is ONLY for banquets booked through Lillian (23 = 20 + her
 3) — walk-in big parties are NOT banquets. Esso Affo: FRONT server pours tableside.
-Bartender wage $2.13 confirmed. Second draft line is At The Orchard (Evan, 11/30). Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
+Bartender wage $2.13 confirmed. At The Orchard (the 11/30 second draft line) was a fall cocktail and left with the winter swap (12/1); what pours off the second line now is OPEN. Espresso $8 and loaded-potato +$3 are BEST GUESSES — keep the verify tags until
 Toast confirms. Events are dated in Specials (8/13 Sangria, 9/8 golf, 9/17 Prisoner
 dinner, RSVP Lillian@mosgreenwood.com — her real email, used app-wide now). "About this
 app" note lives at the end of How We Work. STILL OPEN for distribution: voids, 45-day
@@ -295,7 +295,7 @@ The app is shared with coworkers and may sit in a PUBLIC repo. So:
   95% crab with breadcrumbs; meatballs = steak trim + breadcrumbs; brussels = balsamic
   glaze now; Marsala $35 / Bourbon Salmon $45 / Cajun Salmon $35; Chicken Parm $39 entree
   is real; celebration drop = free Sundae or comp cookie; sorbets off-menu; banquet
-  minimums negotiated per event by Lillian; two tap lines (Smoked Draft OF and At The Orchard, Evan 11/30).
+  minimums negotiated per event by Lillian; two tap lines (Smoked Draft OF; the second was At The Orchard until the 12/1 winter swap, now OPEN).
 - PHOTO ARCHIVE MINED 8/4 (all 187 read; catalog at ../archive/photo-catalog.md). New
   "How We Work" tab (key: house) under More holds: mission, 16 Points of Passion,
   Isaac's 11 Non-Negotiables, back + front server steps of service, expo side work,
@@ -1024,11 +1024,7 @@ The Spanish greet-picks line falls back to English after a swap until its ES ent
 mkes.py regenerates 5g from a journal on Evan's Mac that still holds the old keys; a regen would
 bring the retired Spanish strings back, and qc.py will catch it.
 
-**The second draft line is At The Orchard** (Evan, 11/30, on a voice call): it pours off the tap
-and the server finishes it with its listed garnish, the dried apple and orange slice, before it goes
-out. It sits in the "On Draft" rows and in DRINK_NOTES beside the Smoked Draft OF, and the book and
-deck say both draft cocktails get their garnish. Only the garnish already in the drinks list is named;
-if the bar adds anything else, ask Evan before writing it in.
+**The second draft line was At The Orchard** (Evan, 11/30). It was a fall cocktail, so the 12/1 winter swap removed it. The draft rows now name only the Smoked Draft Old Fashioned. Ask Evan what pours off the second line now before writing anything in.
 
 Deck/book prices: mkdeck.js and book.md still said Porterhouse $170 / Australian Wagyu $140 while
 the shipped 5c/5e (hand-edited) said $180 / $150, matching the menu data. Both sources were
@@ -1093,3 +1089,31 @@ anything that sets pace against detail; frame efficiency as part of great servic
   "Soup and hot beverages are served from the right" line stays as transcribed.
 - Spanish for all of it is in the 5g Object.assign block and quiz-es.json.
 - The $2,000 busy / $1,200 slow sales goal was NOT added: it is a personal figure and the repo is public.
+
+## 12/1 — winter cocktail menu (fall retired for good)
+
+Evan sent the Winter Cocktail Spec Sheet: "Update everything and archive the fall cocktails forever."
+Then: "completely update the cocktails, maybe even the pairings... People are gonna be using this
+Mozap to learn about them. So you better make this good and detailed."
+- Winter list (grp "specialty", COCKTAIL_GRPS label "Winter Cocktails"): The Rockefeller, White
+  Christmas Cosmo, The Nutcracker Gimlet, Little Saint Spritz, Yule Mule, Evening Ember, Snowed In.
+  Builds, glass and garnish are the sheet, word for word. No prices or ABV on the sheet, so `p:""`
+  (cards show no price, the price filter only shows them under Any price, Price Blitz skips them).
+- Every fall cocktail is GONE and in RETIRED_COCKTAILS (incl. At The Orchard, which was the second
+  draft line). qc.py fails if any shipped file names one.
+- Mo's Bloody Mary Martini moved to signatures (the sheet says "Moving to Signatures").
+- New card fields on winter drinks: `profile` (renders "Tastes like:"), `desc` (renders "Say this:"),
+  `suits` ("Best for:"), `pair` ([[dish, reason], ...], "Suggested pairings:" box, .cpair CSS).
+  Profiles and pairings are OUR inference from the listed ingredients, not house policy. qc.py
+  fails if a pairing names a dish that is not a MENU item.
+- Allergen notes ride on `note`: Rockefeller cream, Nutcracker tree nuts (pistachio + Frangelico
+  hazelnut), Spritz sulfites (prosecco), Evening Ember chile (Ancho Reyes) + cacao, Snowed In mint
+  and cherry.
+- Secret Santa menu (verbal sell, fun guests/VIPs): Gingerbread Espresso Martini, Peppermint DDB,
+  Mistletoe Mojito (cranberry). Lives as a DRINK_NOTES row only. No builds given, so no cards.
+- Quiz: all t:"seasonal" fall questions dropped, 34 winter questions added in the Manager's Call
+  voice (specs, glass, garnish, base, allergens, descriptions, pairings, guest fit, Secret Santa).
+  Spanish for every new string is in the 5g Object.assign block and quiz-es.json.
+- OPEN: which Luxardo liqueur is in Snowed In; winter prices; what pours off the second draft line;
+  Secret Santa builds (and what DDB stands for).
+

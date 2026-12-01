@@ -1369,7 +1369,7 @@ placeholder(D9, "the straight tequila page from Toast",
 {
   const s = page("Beer, zero proof, coffee", "", D9);
   cards(s, [
-    ["Draft", "on tap", "Two cocktails pour off the tap: the Smoked Draft Old Fashioned and At The Orchard. Both get their garnish before they go out."],
+    ["Draft", "on tap", "The Smoked Draft Old Fashioned pours off the tap. It gets its orange slice and Luxardo cherry before it goes out."],
     ["Bottles", "the range", "Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style."],
     ["Elysian Space Dust", "8.2%", "The strongest beer on the list. Know it — it gets asked."],
     ["Zero proof", "", "Bud Zero and the Make-A-Mocktail. Ask which lane: citrus, berry, tropical, herbal."],

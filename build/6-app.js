@@ -212,8 +212,9 @@ function drinkCard(c){
      garnish, a bottle only has a descriptor, and the card just drops the empty rows */
   return `<div class="card">
     <div class="crow"><div><div class="cname">${esc(c.n)}</div><div class="csub">${esc(c.sub||"")}</div></div><div class="cprice">${esc(c.p)}</div></div>
-    <div class="cbody">${c.build?`<b>Build:</b> ${esc(c.build)}<br>`:""}${c.desc?`<b>${c.build?"Tastes like":"Say this"}:</b> ${esc(c.desc)}`:""}</div>
+    <div class="cbody">${c.build?`<b>Build:</b> ${esc(c.build)}<br>`:""}${c.profile?`<b>Tastes like:</b> ${esc(c.profile)}<br><b>Say this:</b> ${esc(c.desc)}`:c.desc?`<b>${c.build?"Tastes like":"Say this"}:</b> ${esc(c.desc)}`:""}${c.suits?`<br><b>Best for:</b> ${esc(c.suits)}`:""}</div>
     ${c.garnish&&c.garnish!=="—"?`<div class="garnish"><b>Garnish:</b> ${esc(c.garnish)}</div>`:""}
+    ${c.pair&&c.pair.length?`<div class="cpair"><b>Suggested pairings:</b>${c.pair.map(x=>`<div><b>${esc(x[0])}</b> <span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
     ${c.note?`<div class="tags"><span class="tag">${esc(c.note)}</span></div>`:""}
   </div>`;
 }
@@ -233,8 +234,8 @@ const SPIRIT_CAT={"Bourbon":"bourbon","Bardstown":"bourbon","High-End Whiskey":"
   "On Draft":"cocktail","Cordials":"cordial","Coffee":"nonalc"};
 /* rows that point somewhere else rather than name something pourable */
 const DRINK_NOTES=[
-  ["Smoked Draft Old Fashioned","One of the two draft lines. It is in the list as a cocktail — the full build is on its card."],
-  ["At The Orchard","The other draft line. It pours off the tap, then you finish it with the dried apple and orange slice before it goes out. The full build is on its card."],
+  ["Smoked Draft Old Fashioned","It pours off the draft line. It is in the list as a cocktail and the full build is on its card."],
+  ["Secret Santa menu","Not on the printed menu. A verbal sell for fun guests and VIPs: the Gingerbread Espresso Martini, the Peppermint DDB and the Mistletoe Mojito, a cranberry mojito. Confirm the build with the bar before you describe one."],
   ["Straight tequila list","The straight tequila shelf was never captured. Pull the current list from Toast before you quote one. El Charro and LALO are the two we pour into cocktails."]
 ];
 var DRINKS_ALL=[];
@@ -242,7 +243,7 @@ function buildDrinkIndex(){
   const out=[];
   COCKTAILS.forEach(c=>out.push({n:c.n,p:c.p,cat:"cocktail",
     sub:c.base+(c.glass&&c.glass!=="—"?" · "+c.glass:""),build:c.build,desc:c.desc,
-    garnish:c.garnish,note:c.note,grp:c.grp,from:COCKTAIL_GRPS.reduce((a,g)=>g[0]===c.grp?g[1]:a,"Cocktail")}));
+    garnish:c.garnish,note:c.note,profile:c.profile,suits:c.suits,pair:c.pair,grp:c.grp,from:COCKTAIL_GRPS.reduce((a,g)=>g[0]===c.grp?g[1]:a,"Cocktail")}));
   /* Pointer rows, not drinks: they made sense as the last line of their own table,
      but in one merged list they read as something a guest could order. They render
      as notes under the grid instead — nothing is lost, it is just not a card. */
@@ -272,7 +273,7 @@ function renderDrinks(){
     const inGrp = drinkFilter.grp==="all" || d.cat===drinkFilter.grp;
     if(!inGrp) return false;
     if(drinkFilter.price!=="all"){const v=drinkPrice(d); if(v<lo||v>hi) return false;}
-    return !q||(d.n+d.build+d.garnish+d.desc+d.sub+d.from).toLowerCase().includes(q);
+    return !q||(d.n+d.build+d.garnish+d.desc+d.sub+d.from+(d.profile||"")+(d.pair||[]).map(x=>x[0]).join(" ")).toLowerCase().includes(q);
   });
   const c=$("#drinkCount"); if(c) c.textContent=list.length+" match"+(list.length===1?"":"es");
   $("#drinkGrid").innerHTML=list.length?list.map(drinkCard).join("")
@@ -885,7 +886,7 @@ function search(q){
     hits.push({w,t,d,tab,score,act,dh});
   };
   WINES.forEach(x=>{if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p]))add("Wine",x.n+" — "+x.p,x.pitch,"wine");});
-  COCKTAILS.forEach(x=>{if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,"garnish"]))add("Cocktail",x.n+" — "+x.p,"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
+  COCKTAILS.forEach(x=>{if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail",x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
   Object.entries(MENU).forEach(([sec,items])=>items.forEach(i=>{if(matches([sec,i[0],i[1],i[2],i[3]]))add(sec,i[0]+" — "+i[1],i[2],"menu");}));
   ENHANCE.forEach(e=>{if(matches([e[0],e[1],e[2],e[3]]))add("Enhancement",e[0]+" — "+e[1],e[2],"menu");});
   ALLERGENS.forEach(r=>{
@@ -1547,7 +1548,7 @@ function build(){
     <div class="iqmodes">
       <button class="iqmode m1" id="quizDaily"><div class="t">⚡ Today's 10</div><div class="s">Same ten for the whole crew today — compare at pre-shift</div></button>
       <button class="iqmode m2" id="quizStart"><div class="t">\u{1F9E0} Smart Mix</div><div class="s">Your misses come back, new questions first, no repeats today</div></button>
-      <button class="iqmode m3" id="gSeasonal"><div class="t">\u{1F342} Seasonal Sprint</div><div class="s">${lc(["seasonal"])} on the seasonal cocktails — builds, glass, garnish, the pitch</div></button>
+      <button class="iqmode m3" id="gSeasonal"><div class="t">\u{2744}\u{FE0F} Seasonal Sprint</div><div class="s">${lc(["seasonal"])} on the seasonal cocktails — builds, glass, garnish, the pitch</div></button>
       <button class="iqmode m4" id="gSteak"><div class="t">\u{1F969} Steak School</div><div class="s">${lc(["filet","ribeye","temps"])} on filets, ribeyes, the big cuts and temps</div></button>
       <button class="iqmode m5" id="gAllergyQ"><div class="t">\u{1F6A8} Allergy Alarm</div><div class="s">${lc(["allergen"])} on what is really in it and how you ring it in</div></button>
       <button class="iqmode m6" id="gLightning"><div class="t">⏱️ Lightning</div><div class="s">60 seconds, every topic — streaks multiply your XP</div></button>

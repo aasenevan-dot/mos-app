@@ -510,7 +510,7 @@ Service ritual, non-negotiable: the front server sets the glasses; a **manager o
 
 ## Beer, zero proof, coffee
 
-Draft: two cocktails pour off the tap, the Smoked Draft Old Fashioned and At The Orchard. Neither leaves the bar bare: the Old Fashioned gets its orange slice and Luxardo cherry, At The Orchard gets its dried apple and orange slice. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
+Draft: the Smoked Draft Old Fashioned pours off the tap, and it never leaves the bar bare. It gets its orange slice and Luxardo cherry. Bottles run from Bud Light through Stella, local Metazoa and Centerpoint IPAs, NUTRL seltzers, Austin Eastciders dry cider — gluten-free style — and **Elysian Space Dust at 8.2%, the strongest beer on the list**. Zero-proof: Bud Zero and the Make-A-Mocktail. Coffee is Hubbard & Cravens, a local Indianapolis roaster — bring the cream and sugar caddy; straight espresso is poured, no cappuccino; iced tea is unsweet by default, sweet on request. Filtered water is the default at every table, bottled still and sparkling available.
 
 ---
 

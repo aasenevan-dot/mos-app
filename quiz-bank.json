@@ -1,125 +1,5 @@
 [
  {
-  "q": "Guest has an egg allergy. Which fall seasonal do you steer them away from?",
-  "a": "First Fallen Leaf",
-  "w": [
-   "The Great Pumpkin",
-   "The Herbologist",
-   "Mystery Martini"
-  ],
-  "why": "First Fallen Leaf is shaken with egg white for the foam. The Great Pumpkin's foam is heavy cream, not egg.",
-  "t": "seasonal",
-  "kind": "allergen",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].build: \"El Charro Reposado tequila, butterscotch liqueur, orange juice, egg white, lemon juice & cane syrup.\" note: \"Egg white — shaken to a foam.\" SEASONAL[The Great Pumpkin].build: \"...heavy cream (cold foam)...\" (no egg in Herbologist or Mystery Martini builds)"
- },
- {
-  "q": "Guest asks what's in At The Orchard besides Tito's and ginger beer. You say:",
-  "a": "Apple cider, lemon & hot honey syrup",
-  "w": [
-   "Apple cider, lime & simple syrup",
-   "Apricot liqueur, lemon & cane syrup",
-   "Pear liqueur, lemon & simple syrup"
-  ],
-  "why": "\"Tito's, apple cider, lemon and hot honey, topped with ginger beer — crisp fall cider with a warm honey kick.\"",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[At The Orchard].build: \"Tito's, apple cider, lemon, hot honey syrup & ginger beer.\""
- },
- {
-  "q": "Which seasonal do you pour tableside, in a martini glass?",
-  "a": "Mystery Martini",
-  "w": [
-   "The Great Pumpkin",
-   "Mo's Bloody Mary Martini",
-   "The Herbologist"
-  ],
-  "why": "Mystery Martini is the only seasonal you pour in front of the guest. Every other martini comes already poured by the bar.",
-  "t": "seasonal",
-  "kind": "service",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[Mystery Martini].glass: \"Martini glass — poured tableside\" vs [The Great Pumpkin].glass: \"Martini glass — poured by bar\"; [Mo's Bloody Mary Martini].glass: \"...poured by bar\"; [The Herbologist].glass: \"Coupe — poured by bar\""
- },
- {
-  "q": "Which seasonal has a garnish you lightly torch at the table?",
-  "a": "The Herbologist",
-  "w": [
-   "First Fallen Leaf",
-   "Newton's Law",
-   "Red Rum"
-  ],
-  "why": "Only The Herbologist gets a flame: torch the thyme sprig tableside. Bring the torch when it's ordered.",
-  "t": "seasonal",
-  "kind": "service",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[The Herbologist].garnish: \"Cherry & thyme — the thyme is lightly torched at the table\"; no other seasonal garnish mentions torching"
- },
- {
-  "q": "Guest: \"Something light and refreshing — nothing heavy.\" Which seasonal?",
-  "a": "At The Orchard",
-  "w": [
-   "The Great Pumpkin",
-   "Red Rum",
-   "Newton's Law"
-  ],
-  "why": "\"Crisp fall cider, warm hot-honey, a ginger-beer bite. Easy and refreshing.\" The Herbologist is the other Light and refreshing pick.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 5,
-  "diff": 1,
-  "src": "DRINK_PITCH[Light and refreshing]: \"At The Orchard, The Herbologist\"; SEASONAL[At The Orchard].desc: \"Crisp fall cider, warm hot-honey, a ginger-beer bite. Easy and refreshing.\""
- },
- {
-  "q": "Guest: \"I'm a gin person — light and dry.\" Which seasonal?",
-  "a": "The Herbologist",
-  "w": [
-   "Forest Blackberry Spritz",
-   "Mystery Martini",
-   "First Fallen Leaf"
-  ],
-  "why": "\"Botanical gin, ripe pear, bright lemon and a whisper of cardamom. Light and dry.\"",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 5,
-  "diff": 1,
-  "src": "SEASONAL[The Herbologist].base: \"Gin\"; .desc: \"Botanical gin, ripe pear, bright lemon and a whisper of cardamom. Light and dry.\"; DRINK_PITCH[Light and refreshing]: \"At The Orchard, The Herbologist\""
- },
- {
-  "q": "Guest wants \"sweet and fruity.\" Which two seasonals are that lane?",
-  "a": "Last Summer Sunset & Mystery Martini",
-  "w": [
-   "At The Orchard & The Herbologist",
-   "The Great Pumpkin & First Fallen Leaf",
-   "Red Rum & Newton's Law"
-  ],
-  "why": "Offer apricot (Last Summer Sunset) or the Mystery Martini. Mo Berry off the signature list is the third option.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 5,
-  "diff": 2,
-  "src": "DRINK_PITCH[Sweet and fruity]: \"Last Summer Sunset, Mystery Martini, Mo Berry\""
- },
- {
-  "q": "Guest: \"I want something that tastes like fall — cozy.\" Which two seasonals?",
-  "a": "The Great Pumpkin & First Fallen Leaf",
-  "w": [
-   "At The Orchard & Forest Blackberry Spritz",
-   "Newton's Law & Red Rum",
-   "Mystery Martini & Last Summer Sunset"
-  ],
-  "why": "Pumpkin pie in a glass, or butterscotch and citrus over reposado. The cider drink is pitched as light and refreshing, not cozy.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 5,
-  "diff": 2,
-  "src": "DRINK_PITCH[Fall and cozy]: \"The Great Pumpkin, First Fallen Leaf\"; DRINK_PITCH[Light and refreshing]: \"At The Orchard, The Herbologist\""
- },
- {
   "q": "Guest: \"Nothing with alcohol tonight.\" Besides Bud Zero, what do you pitch and at what price?",
   "a": "Mo's Make-A-Mocktail, $12",
   "w": [
@@ -128,191 +8,11 @@
    "Mo's Make-A-Mocktail, $15"
   ],
   "why": "Ask their lane — citrus, berry, tropical or herbal — and ring the mocktail at $12.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "money",
   "use": 5,
   "diff": 1,
   "src": "DRINK_PITCH[Nothing with alcohol]: \"Mo's Make-A-Mocktail ($12) or Bud Zero\"; COCKTAILS[Mo's Make-A-Mocktail].note: \"Ask the guest which lane: citrus, berry, tropical, herbal.\""
- },
- {
-  "q": "The Great Pumpkin rings at what before any add-ons?",
-  "a": "$15",
-  "w": [
-   "$13",
-   "$18",
-   "$20"
-  ],
-  "why": "The Great Pumpkin is $15 — the ala mode scoop is extra.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 5,
-  "diff": 1,
-  "src": "SEASONAL[The Great Pumpkin].p: \"$15\" [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Which seasonal is built with egg white?",
-  "a": "First Fallen Leaf",
-  "w": [
-   "The Herbologist",
-   "Last Summer Sunset",
-   "Mystery Martini"
-  ],
-  "why": "First Fallen Leaf is shaken with egg white for the froth — flag it for egg allergies.",
-  "t": "seasonal",
-  "kind": "allergen",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].build: \"...orange juice, egg white, lemon juice & cane syrup.\" / .note: \"Egg white — shaken to a foam.\" (no egg in Herbologist, Last Summer Sunset or Mystery Martini builds) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Dairy-allergic guest wants a seasonal. Which one do you steer them off?",
-  "a": "The Great Pumpkin",
-  "w": [
-   "Newton's Law",
-   "Mystery Martini",
-   "At The Orchard"
-  ],
-  "why": "The Great Pumpkin's cold-foam cap is heavy cream — that's the dairy flag on the seasonal list.",
-  "t": "seasonal",
-  "kind": "allergen",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].build: \"...heavy cream (cold foam) & allspice dust.\" (no dairy listed in Newton's Law, Mystery Martini or At The Orchard builds) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Guest has a nut allergy. Which seasonal do you flag?",
-  "a": "Newton's Law",
-  "w": [
-   "Red Rum",
-   "The Herbologist",
-   "Forest Blackberry Spritz"
-  ],
-  "why": "Newton's Law uses toasted almond bitters — steer a nut-allergic guest elsewhere.",
-  "t": "seasonal",
-  "kind": "allergen",
-  "use": 5,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].build: \"Woodford Double Oak, fig puree & toasted almond bitters.\" (no nut ingredient in Red Rum, Herbologist or Spritz builds) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "What's the base spirit in Newton's Law?",
-  "a": "Woodford Double Oak bourbon",
-  "w": [
-   "Angel's Envy Rye",
-   "Buffalo Trace bourbon",
-   "Old Forester Rye"
-  ],
-  "why": "\"Double-oaked Woodford, jammy fig, toasted almond bitters — a spirit-forward sipper.\" Our other bourbon drinks are Buffalo Trace; don't mix them up.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[Newton's Law].build: \"Woodford Double Oak, fig puree & toasted almond bitters.\" Wrongs: SIGNATURE[Mo's Manifest Manhattan].build \"Angel's Envy Rye...\"; SIGNATURE[Smoked Draft Old Fashioned].build \"Buffalo Trace Bourbon...\"; SEASONAL[Forest Blackberry Spritz].build \"Juniper-infused Old Forester Rye...\""
- },
- {
-  "q": "Which fall seasonal is built on gin?",
-  "a": "The Herbologist",
-  "w": [
-   "At The Orchard",
-   "Forest Blackberry Spritz",
-   "Mystery Martini"
-  ],
-  "why": "\"Hendricks gin, ripe pear, bright lemon, a whisper of cardamom — light and dry.\" It's the only gin seasonal.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[The Herbologist].base: \"Gin\"; build: \"Hendricks gin, pear liqueur, lemon, cardamom bitters & simple syrup.\" Wrongs: At The Orchard base \"Vodka\"; Forest Blackberry Spritz base \"Rye / bubbles\"; Mystery Martini base \"Vodka\""
- },
- {
-  "q": "What's the base spirit in the Last Summer Sunset?",
-  "a": "Apricot-infused LALO Blanco tequila",
-  "w": [
-   "El Charro Reposado tequila",
-   "Juniper-infused Old Forester Rye",
-   "Jalapeño-infused Tito's"
-  ],
-  "why": "\"Apricot-infused LALO Blanco, Select Aperitivo, apricot liqueur — sunset-sweet.\" Blanco, not reposado; reposado is First Fallen Leaf.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].build: \"Apricot-infused LALO Blanco tequila, Select Aperitivo, apricot liqueur & sweet and sour.\" Wrongs: First Fallen Leaf \"El Charro Reposado tequila\"; Forest Blackberry Spritz \"Juniper-infused Old Forester Rye\"; Mo's Bloody Mary Martini \"Jalapeño-infused Tito's\""
- },
- {
-  "q": "Guest loves pear. Which fall seasonal do you pitch?",
-  "a": "The Herbologist",
-  "w": [
-   "At The Orchard",
-   "Mystery Martini",
-   "First Fallen Leaf"
-  ],
-  "why": "\"Botanical gin, ripe pear, bright lemon and a whisper of cardamom.\" At The Orchard is apple cider, not pear.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Herbologist].build: \"Hendricks gin, pear liqueur, lemon, cardamom bitters & simple syrup.\" SEASONAL[At The Orchard].build: \"Tito's, apple cider...\""
- },
- {
-  "q": "Which fall seasonal is finished with ginger beer?",
-  "a": "At The Orchard",
-  "w": [
-   "Forest Blackberry Spritz",
-   "Last Summer Sunset",
-   "Red Rum"
-  ],
-  "why": "\"Crisp fall cider, warm hot-honey, a ginger-beer bite.\" Also called the Tito's Draft Mule — it comes in a mule mug.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[At The Orchard].build: \"Tito's, apple cider, lemon, hot honey syrup & ginger beer.\" glass: \"Specialty mule mug\" note: \"Also called the Tito's Draft Mule.\""
- },
- {
-  "q": "Which liqueur gives First Fallen Leaf its signature flavor?",
-  "a": "Butterscotch liqueur",
-  "w": [
-   "Pear liqueur",
-   "Peach liqueur",
-   "Apricot liqueur"
-  ],
-  "why": "\"Butterscotch and citrus over reposado — the egg white makes it round and frothy.\" Peach is Mystery Martini; apricot is Last Summer Sunset.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].build: \"El Charro Reposado tequila, butterscotch liqueur, orange juice, egg white, lemon juice & cane syrup.\" desc: \"Butterscotch and citrus over reposado; the egg white makes it round and frothy.\""
- },
- {
-  "q": "Which fall seasonal is capped with a heavy-cream cold foam?",
-  "a": "The Great Pumpkin",
-  "w": [
-   "First Fallen Leaf",
-   "Newton's Law",
-   "Mystery Martini"
-  ],
-  "why": "\"Vanilla, pumpkin and warm spice under a cold-foam cap, dusted with allspice.\" First Fallen Leaf is frothy too, but that's egg white.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[The Great Pumpkin].build: \"...heavy cream (cold foam) & allspice dust.\" garnish: \"Cold foam and allspice dust\"; SEASONAL[First Fallen Leaf].note: \"Egg white — shaken to a foam.\""
- },
- {
-  "q": "Which fall seasonal is made with blanco tequila?",
-  "a": "Last Summer Sunset",
-  "w": [
-   "First Fallen Leaf",
-   "Mo's Bloody Mary Martini",
-   "Red Rum"
-  ],
-  "why": "\"Apricot-infused LALO Blanco — bright and sunset-sweet.\" First Fallen Leaf is tequila too, but it's El Charro Reposado.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].base: \"Blanco tequila\"; SEASONAL[First Fallen Leaf].base: \"Reposado tequila\"; Mo's Bloody Mary Martini base \"Vodka\"; Red Rum base \"Rum\""
  },
  {
   "q": "What rim goes on Mo's Bloody Mary Martini?",
@@ -323,266 +23,11 @@
    "Allspice dust rim"
   ],
   "why": "Celery salt on half the martini glass, never a full rim.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "spec",
   "use": 4,
   "diff": 2,
   "src": "SEASONAL[Mo's Bloody Mary Martini].glass: \"Martini glass, celery-salt half rim — poured by bar\""
- },
- {
-  "q": "Which seasonal is served in the specialty mule mug?",
-  "a": "At The Orchard",
-  "w": [
-   "Forest Blackberry Spritz",
-   "Last Summer Sunset",
-   "Mystery Martini"
-  ],
-  "why": "At The Orchard is the mule (Tito's, cider, ginger beer), also called the Tito's Draft Mule. Only seasonal in the mug.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[At The Orchard].glass: \"Specialty mule mug\"; build: \"Tito's, apple cider, lemon, hot honey syrup & ginger beer.\"; note: \"Also called the Tito's Draft Mule.\""
- },
- {
-  "q": "How is the Forest Blackberry Spritz served?",
-  "a": "Wine glass, over ice",
-  "w": [
-   "Collins glass",
-   "Highball",
-   "Specialty mule mug"
-  ],
-  "why": "It's finished with Prosecco, so it's built over ice in a wine glass. No other seasonal is served that way.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Forest Blackberry Spritz].glass: \"Wine glass, over ice\"; build: \"...cane syrup & Prosecco.\""
- },
- {
-  "q": "You grab a frothy coupe at the bar with one bay leaf on top. What is it?",
-  "a": "First Fallen Leaf",
-  "w": [
-   "The Herbologist",
-   "Mo's Manifest Manhattan",
-   "Mystery Martini"
-  ],
-  "why": "Bay leaf on egg-white foam is the First Fallen Leaf. The Herbologist coupe has cherry and thyme.",
-  "t": "seasonal",
-  "kind": "service",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].glass: \"Coupe — poured by bar\"; garnish: \"Bay leaf\"; note: \"Egg white — shaken to a foam.\"; COCKTAILS[Mo's Manifest Manhattan].garnish: \"Two Luxardo cherries\""
- },
- {
-  "q": "Which of these seasonals is served in a martini glass?",
-  "a": "The Great Pumpkin",
-  "w": [
-   "The Herbologist",
-   "Red Rum",
-   "Newton's Law"
-  ],
-  "why": "Great Pumpkin is a martini-glass drink with a cold-foam cap, poured by the bar. The others are coupe, snifter, Glencairn.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].glass: \"Martini glass — poured by bar\"; [The Herbologist].glass: \"Coupe — poured by bar\"; [Red Rum].glass: \"Snifter glass\"; [Newton's Law].glass: \"Glencairn glass\""
- },
- {
-  "q": "What tops The Great Pumpkin?",
-  "a": "Cold foam & allspice dust",
-  "w": [
-   "Vanilla cold foam & vanilla wafer",
-   "Salted vanilla foam & coconut flakes",
-   "Coffee sea salt"
-  ],
-  "why": "Heavy-cream cold foam dusted with allspice: 'pumpkin pie in a glass.' The vanilla foam is the Mo Berry, not this.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].garnish: \"Cold foam and allspice dust\"; build: \"...heavy cream (cold foam) & allspice dust.\"; desc: \"Pumpkin pie in a glass\"; COCKTAILS[Mo Berry].garnish: \"Vanilla cold foam, crushed vanilla wafer if stocked\""
- },
- {
-  "q": "A guest orders the seasonal in the Glencairn. What do you ring it at?",
-  "a": "$20",
-  "w": [
-   "$19",
-   "$18",
-   "$15"
-  ],
-  "why": "That's Newton's Law at $20, the priciest seasonal. Red Rum is $19; Spritz and Bloody Mary Martini are $18.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].glass: \"Glencairn glass\"; p: \"$20\"; [Red Rum].p: \"$19\"; [Forest Blackberry Spritz].p: \"$18\"; [Mo's Bloody Mary Martini].p: \"$18\"; [Last Summer Sunset]/[First Fallen Leaf]/[The Great Pumpkin]/[The Herbologist].p: \"$15\""
- },
- {
-  "q": "A whiskey drinker asks what's new. Which seasonal is in the Whiskey forward lane?",
-  "a": "Newton's Law",
-  "w": [
-   "Forest Blackberry Spritz",
-   "Red Rum",
-   "First Fallen Leaf"
-  ],
-  "why": "The Spritz is rye too, but it's pitched as Bubbly. Newton's Law is the sipper: double-oaked bourbon, fig, toasted almond.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "DRINK_PITCH[Whiskey forward]: \"Newton's Law, Smoked Draft Old Fashioned, Mo's Signature OF\"; DRINK_PITCH[Bubbly]: \"Forest Blackberry Spritz\"; SEASONAL[Newton's Law].desc: \"Spirit-forward double-oaked bourbon, jammy fig, toasted-almond spice. A sipper.\""
- },
- {
-  "q": "Guest: \"I like Negronis — bittersweet and boozy.\" Which seasonal?",
-  "a": "Red Rum",
-  "w": [
-   "Newton's Law",
-   "First Fallen Leaf",
-   "Mo's Bloody Mary Martini"
-  ],
-  "why": "Red Rum is the Bittersweet / boozy lane: aged rum with Campari, Amaro Montenegro and pomegranate over bright citrus.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "DRINK_PITCH[Bittersweet / boozy]: \"Red Rum, Mo's Manifest Manhattan\"; SEASONAL[Red Rum].desc: \"Rich and bittersweet — aged rum with pomegranate, Campari and amaro over bright citrus.\""
- },
- {
-  "q": "Table wants a drink instead of dessert. Which seasonal fits that pitch?",
-  "a": "The Great Pumpkin ala mode",
-  "w": [
-   "Newton's Law",
-   "First Fallen Leaf",
-   "Red Rum"
-  ],
-  "why": "Dessert drink lane: Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode — add ice cream for $3.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "DRINK_PITCH[Dessert drink]: \"Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode\"; SEASONAL[The Great Pumpkin].note: \"Make It Ala Mode (add ice cream) for $3.\""
- },
- {
-  "q": "Guest asks what Newton's Law is like. Your one-liner:",
-  "a": "Double-oaked bourbon, jammy fig, toasted-almond spice — a sipper.",
-  "w": [
-   "Aged rum with pomegranate, Campari and amaro over bright citrus.",
-   "Butterscotch and citrus over reposado — round and frothy.",
-   "Botanical gin, ripe pear, bright lemon, a whisper of cardamom."
-  ],
-  "why": "Woodford Double Oak, fig puree and toasted almond bitters in a Glencairn. Sell it as a sipper.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].desc: \"Spirit-forward double-oaked bourbon, jammy fig, toasted-almond spice. A sipper.\"; .build: \"Woodford Double Oak, fig puree & toasted almond bitters.\"; .glass: \"Glencairn glass\""
- },
- {
-  "q": "Guest asks what Last Summer Sunset tastes like. Your one-liner:",
-  "a": "Apricot-forward and sweet, with a bittersweet aperitivo backbone.",
-  "w": [
-   "Lemon-forward and bright, with a soft peach sweetness.",
-   "Juniper-kissed rye and dark blackberry, finished with Prosecco.",
-   "Butterscotch and citrus over reposado, round and frothy."
-  ],
-  "why": "Apricot-infused LALO Blanco, Select Aperitivo and apricot liqueur — sweet up front, bittersweet behind it.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].desc: \"Apricot-forward and sunset-sweet with a bittersweet aperitivo backbone.\"; .build: \"Apricot-infused LALO Blanco tequila, Select Aperitivo, apricot liqueur & sweet and sour.\""
- },
- {
-  "q": "Guest asks what happens tableside with The Herbologist. You say:",
-  "a": "The thyme garnish is lightly torched at the table.",
-  "w": [
-   "It's poured tableside from the shaker.",
-   "A bay leaf is dropped in at the table.",
-   "It's smoked under a lid, then revealed."
-  ],
-  "why": "Torched thyme is The Herbologist. Tableside pour is the Mystery Martini; bay leaf is First Fallen Leaf.",
-  "t": "seasonal",
-  "kind": "service",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Herbologist].garnish: \"Cherry & thyme — the thyme is lightly torched at the table\"; SEASONAL[Mystery Martini].glass: \"Martini glass — poured tableside\"; SEASONAL[First Fallen Leaf].garnish: \"Bay leaf\""
- },
- {
-  "q": "Tequila guest wants something rich and frothy, not a margarita. Send:",
-  "a": "First Fallen Leaf",
-  "w": [
-   "Last Summer Sunset",
-   "Red Rum",
-   "The Herbologist"
-  ],
-  "why": "El Charro Reposado, butterscotch liqueur, citrus and egg white shaken to a foam — \"round and frothy.\"",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].base: \"Reposado tequila\"; .desc: \"Butterscotch and citrus over reposado; the egg white makes it round and frothy.\"; .note: \"Egg white — shaken to a foam.\""
- },
- {
-  "q": "Tequila guest wants it light and fruity in a tall glass. Send:",
-  "a": "Last Summer Sunset",
-  "w": [
-   "First Fallen Leaf",
-   "At The Orchard",
-   "Mystery Martini"
-  ],
-  "why": "Apricot-infused LALO Blanco in a Collins glass with a star anise — the fruity, tall tequila pick.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].base: \"Blanco tequila\"; .glass: \"Collins glass\"; .garnish: \"Star anise\"; DRINK_PITCH[Sweet and fruity]: \"Last Summer Sunset, Mystery Martini, Mo Berry\""
- },
- {
-  "q": "Guest: \"Do you have a mule?\" Which seasonal is your answer?",
-  "a": "At The Orchard",
-  "w": [
-   "Mo's Bloody Mary Martini",
-   "Forest Blackberry Spritz",
-   "Mystery Martini"
-  ],
-  "why": "At The Orchard is also called the Tito's Draft Mule — cider, hot honey and ginger beer in a specialty mule mug.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[At The Orchard].note: \"Also called the Tito's Draft Mule.\"; .glass: \"Specialty mule mug\""
- },
- {
-  "q": "A Great Pumpkin guest wants it more dessert-like. Your upsell and price:",
-  "a": "Make it ala mode (add ice cream) for $3",
-  "w": [
-   "Make it ala mode (add ice cream) for $5",
-   "Make it ala mode (add ice cream) for $4",
-   "Add a Caviar Bump for $27"
-  ],
-  "why": "\"Make It Ala Mode for $3\" — that's the Dessert drink lane pick. Ring the $3 add-on.",
-  "t": "seasonal",
-  "kind": "money",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[The Great Pumpkin].note: \"Make It Ala Mode (add ice cream) for $3.\"; DRINK_PITCH[Dessert drink]: \"...or The Great Pumpkin ala mode\"; SEASONAL[Mo's Bloody Mary Martini].note: \"Add A Caviar Bump for $27.\""
- },
- {
-  "q": "Guest says 'make my Great Pumpkin ala mode.' What's the drink's total?",
-  "a": "$18",
-  "w": [
-   "$15",
-   "$17",
-   "$20"
-  ],
-  "why": "$15 base plus $3 for the ice cream — ring the add-on so the ticket matches the menu.",
-  "t": "seasonal",
-  "kind": "money",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].p: \"$15\" + .note: \"Make It Ala Mode (add ice cream) for $3.\" [verified vs mos-app/index.html COCKTAILS]"
  },
  {
   "q": "How much is the caviar bump on Mo's Bloody Mary Martini?",
@@ -593,191 +38,26 @@
    "$18"
   ],
   "why": "The caviar bump is $27 — more than the drink itself, so quote it clearly before ringing.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "price",
   "use": 4,
   "diff": 1,
   "src": "SEASONAL[Mo's Bloody Mary Martini].note: \"Add A Caviar Bump for $27.\" (drink .p: \"$18\") [verified vs mos-app/index.html COCKTAILS]"
  },
  {
-  "q": "Which seasonal rings at $19?",
-  "a": "Red Rum",
-  "w": [
-   "Forest Blackberry Spritz",
-   "Newton's Law",
-   "Mo's Bloody Mary Martini"
-  ],
-  "why": "Red Rum is $19 — Zacapa, Pama, Campari and Montenegro in a snifter.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Red Rum].p: \"$19\", .build: \"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro...\", .glass: \"Snifter glass\" (Spritz \"$18\", Newton's Law \"$20\", Bloody Mary Martini \"$18\") [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "What does the Mystery Martini ring at?",
-  "a": "$14",
-  "w": [
-   "$13",
-   "$15",
-   "$16"
-  ],
-  "why": "Mystery Martini is $14, poured tableside — the only seasonal at that price.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 4,
-  "diff": 1,
-  "src": "SEASONAL[Mystery Martini].p: \"$14\", .glass: \"Martini glass — poured tableside\" ($13 = At The Orchard, $15 = Herbologist, $16 = Mo's Signature OF) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
   "q": "What brings the heat in Mo's Bloody Mary Martini?",
   "a": "Jalapeño-infused Tito's",
   "w": [
-   "Hot honey syrup",
-   "Cardamom bitters",
-   "Toasted almond bitters"
+   "Pistachio syrup",
+   "Chai bitters",
+   "Chai bitters"
   ],
   "why": "The vodka itself is jalapeño-infused — the heat is in the base, not a garnish you can leave off.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "build",
   "use": 4,
   "diff": 2,
-  "src": "SEASONAL[Mo's Bloody Mary Martini].build: \"Jalapeño-infused Tito's...\" (wrongs are real: hot honey syrup = At The Orchard; cardamom bitters = The Herbologist; toasted almond bitters = Newton's Law) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Guest wants a dessert drink off the seasonal list. What do you pitch?",
-  "a": "The Great Pumpkin ala mode",
-  "w": [
-   "Newton's Law",
-   "First Fallen Leaf",
-   "Red Rum"
-  ],
-  "why": "Dessert-drink lane: Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode — the pumpkin is the seasonal pick.",
-  "t": "seasonal",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 1,
-  "src": "DRINK_PITCH[Dessert drink]: \"Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode\" [verified vs mos-app/index.html DRINK_PITCH]"
- },
- {
-  "q": "Which is NOT in the Red Rum?",
-  "a": "Select Aperitivo",
-  "w": [
-   "Campari",
-   "Amaro Montenegro",
-   "Pama liqueur"
-  ],
-  "why": "Red Rum is Zacapa with Pama, Campari and Amaro Montenegro over citrus. Select Aperitivo is the Last Summer Sunset's bitter.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Red Rum].build: \"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro, orange juice, lemon juice & cane syrup.\" SEASONAL[Last Summer Sunset].build: \"...Select Aperitivo...\""
- },
- {
-  "q": "Which two fall seasonals are both built on Tito's?",
-  "a": "At The Orchard & Mo's Bloody Mary Martini",
-  "w": [
-   "Mystery Martini & The Great Pumpkin",
-   "At The Orchard & Mystery Martini",
-   "The Great Pumpkin & Mo's Bloody Mary Martini"
-  ],
-  "why": "At The Orchard is plain Tito's; the Bloody Mary Martini is jalapeño-infused Tito's. Mystery Martini and Great Pumpkin use Pearl vodkas.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[At The Orchard].build: \"Tito's, apple cider...\"; SEASONAL[Mo's Bloody Mary Martini].build: \"Jalapeño-infused Tito's...\"; SEASONAL[Mystery Martini].build: \"Pearl Lemon vodka...\"; SEASONAL[The Great Pumpkin].build: \"Pearl Vanilla Vodka...\""
- },
- {
-  "q": "Which vodka is the base of the Mystery Martini?",
-  "a": "Pearl Lemon vodka",
-  "w": [
-   "Tito's",
-   "Pearl Vanilla Vodka",
-   "360 Lemon Vodka"
-  ],
-  "why": "\"Pearl Lemon vodka, peach and Luxardo cherry liqueurs, muddled lemon — bright and lemon-forward.\" 360 Lemon is the Cosmo, not this.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Mystery Martini].build: \"Pearl Lemon vodka, peach liqueur, Luxardo cherry liqueur, triple sec, dry vermouth, fresh muddled lemon.\" SIGNATURE[Mo's Cosmo].build: \"360 Lemon Vodka...\""
- },
- {
-  "q": "The rye in the Forest Blackberry Spritz is infused with what?",
-  "a": "Juniper",
-  "w": [
-   "Blackberry",
-   "Apricot",
-   "Jalapeño"
-  ],
-  "why": "\"The rye is infused with juniper — the gin botanical — so it reads piney and peppery against the blackberry.\" Blackberry comes from puree, not the infusion.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Forest Blackberry Spritz].build: \"Juniper-infused Old Forester Rye, blackberry puree...\" note: \"Juniper (the gin botanical) is piney and woody — bright lemon/orange with a peppery spice.\""
- },
- {
-  "q": "Which fall seasonal has Licor 43 in the build?",
-  "a": "The Great Pumpkin",
-  "w": [
-   "Newton's Law",
-   "First Fallen Leaf",
-   "Red Rum"
-  ],
-  "why": "\"Pearl Vanilla Vodka and Licor 43 with pumpkin puree and pumpkin pie syrup — pumpkin pie in a glass.\"",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].build: \"Pearl Vanilla Vodka, Licor 43 vanilla, pumpkin puree, pumpkin pie syrup, heavy cream (cold foam) & allspice dust.\" (no Licor 43 in Newton's Law, First Fallen Leaf or Red Rum builds)"
- },
- {
-  "q": "Which bitters finish Newton's Law?",
-  "a": "Toasted almond bitters",
-  "w": [
-   "Cardamom bitters",
-   "Angostura bitters",
-   "Orange bitters"
-  ],
-  "why": "\"The toasted almond bitters add a warm, nutty spice to the jammy fig.\" Cardamom bitters are The Herbologist.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].build: \"Woodford Double Oak, fig puree & toasted almond bitters.\" SEASONAL[The Herbologist].build: \"...cardamom bitters...\"; SIGNATURE[Mo's Signature OF].build: \"...Angostura & orange bitters...\""
- },
- {
-  "q": "Which fall seasonal has dry vermouth in it?",
-  "a": "Mystery Martini",
-  "w": [
-   "Mo's Bloody Mary Martini",
-   "The Great Pumpkin",
-   "The Herbologist"
-  ],
-  "why": "\"A true martini build — Pearl Lemon vodka, peach and cherry liqueurs, triple sec, dry vermouth — poured tableside.\" The other martinis carry no vermouth.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Mystery Martini].build: \"Pearl Lemon vodka, peach liqueur, Luxardo cherry liqueur, triple sec, dry vermouth, fresh muddled lemon.\" glass: \"Martini glass — poured tableside\" (no vermouth in Bloody Mary Martini, Great Pumpkin or Herbologist builds)"
- },
- {
-  "q": "What's the base spirit in the Red Rum?",
-  "a": "Zacapa Rum",
-  "w": [
-   "Diplomatico Rum",
-   "Hard Truth toasted coconut rum",
-   "Angel's Envy Rye"
-  ],
-  "why": "\"Aged Zacapa rum with pomegranate, Campari and amaro over bright citrus — rich and bittersweet.\" Diplomatico is Mo Berry; Hard Truth is the Carajillo.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Red Rum].build: \"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro, orange juice, lemon juice & cane syrup.\" SIGNATURE[Mo Berry].build: \"Diplomatico Rum...\"; DESSERT[Coco Caramel Carajillo].build: \"...Hard Truth toasted coconut rum...\"; SIGNATURE[Mo's Manifest Manhattan].build \"Angel's Envy Rye...\""
+  "src": "SEASONAL[Mo's Bloody Mary Martini].build: \"Jalapeño-infused Tito's...html COCKTAILS]"
  },
  {
   "q": "What gets muddled into Mo's Bloody Mary Martini?",
@@ -788,206 +68,11 @@
    "Jalapeño"
   ],
   "why": "\"Jalapeño-infused Tito's, lime, olive juice and muddled cherry tomatoes, topped with cracked pepper and basil oil.\" The jalapeño is in the vodka, not muddled.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "build",
   "use": 3,
   "diff": 1,
-  "src": "SEASONAL[Mo's Bloody Mary Martini].build: \"Jalapeño-infused Tito's, pinch of sea salt, lime, olive juice, muddled cherry tomatoes, topped with fresh cracked pepper & basil oil.\" Wrongs: Mystery Martini \"fresh muddled lemon\"; Mo's Signature OF \"muddled cherry & orange\""
- },
- {
-  "q": "Which fall seasonal uses sweet and sour in the build?",
-  "a": "Last Summer Sunset",
-  "w": [
-   "The Herbologist",
-   "Mystery Martini",
-   "Forest Blackberry Spritz"
-  ],
-  "why": "\"Apricot LALO Blanco, Select Aperitivo and apricot liqueur, lengthened with sweet and sour.\" Herbologist and Spritz use lemon plus simple or cane syrup.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].build: \"Apricot-infused LALO Blanco tequila, Select Aperitivo, apricot liqueur & sweet and sour.\" The Herbologist \"lemon... & simple syrup\"; Forest Blackberry Spritz \"lemon, cane syrup\""
- },
- {
-  "q": "Guest asks: \"Is the Forest Blackberry Spritz a bourbon drink?\" You answer:",
-  "a": "No — it's juniper-infused Old Forester Rye",
-  "w": [
-   "Yes — Woodford Double Oak",
-   "Yes — Buffalo Trace bourbon",
-   "No — it's Hendricks gin"
-  ],
-  "why": "\"It's rye, not bourbon — juniper-infused Old Forester Rye with blackberry, lemon, cane syrup and Prosecco.\" Woodford Double Oak is Newton's Law.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Forest Blackberry Spritz].base: \"Rye / bubbles\"; build: \"Juniper-infused Old Forester Rye, blackberry puree, lemon, cane syrup & Prosecco.\" SEASONAL[Newton's Law].build: \"Woodford Double Oak...\""
- },
- {
-  "q": "Which fall seasonal has Campari in it?",
-  "a": "Red Rum",
-  "w": [
-   "Last Summer Sunset",
-   "Newton's Law",
-   "Forest Blackberry Spritz"
-  ],
-  "why": "\"Campari and Amaro Montenegro give the Red Rum its bittersweet backbone.\" Last Summer Sunset's bitter is Select Aperitivo — less bitter than Campari.",
-  "t": "seasonal",
-  "kind": "build",
-  "use": 3,
-  "diff": 1,
-  "src": "SEASONAL[Red Rum].build: \"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro, orange juice, lemon juice & cane syrup.\" SEASONAL[Last Summer Sunset].note: \"Select Aperitivo is a Venetian bitter... less bitter than Campari.\""
- },
- {
-  "q": "Newton's Law goes in which glass?",
-  "a": "Glencairn glass",
-  "w": [
-   "Snifter glass",
-   "Coupe",
-   "Rocks glass"
-  ],
-  "why": "Spirit-forward bourbon sipper, so it's the Glencairn. Not a rocks glass.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 1,
-  "src": "SEASONAL[Newton's Law].glass: \"Glencairn glass\"; desc: \"Spirit-forward double-oaked bourbon... A sipper.\""
- },
- {
-  "q": "Which seasonal comes out in a snifter?",
-  "a": "Red Rum",
-  "w": [
-   "Newton's Law",
-   "First Fallen Leaf",
-   "Last Summer Sunset"
-  ],
-  "why": "Snifter means Red Rum: rich, bittersweet aged rum.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Red Rum].glass: \"Snifter glass\"; desc: \"Rich and bittersweet — aged rum...\"; vs [Newton's Law].glass: \"Glencairn glass\"; [First Fallen Leaf].glass: \"Coupe — poured by bar\"; [Last Summer Sunset].glass: \"Collins glass\""
- },
- {
-  "q": "What's the garnish on The Herbologist?",
-  "a": "Cherry & thyme",
-  "w": [
-   "Bay leaf",
-   "Star anise",
-   "Mint & lemon wedge"
-  ],
-  "why": "Cherry and a thyme sprig. The thyme gets lightly torched at the table so the guest smells it first.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 1,
-  "src": "SEASONAL[The Herbologist].garnish: \"Cherry & thyme — the thyme is lightly torched at the table\""
- },
- {
-  "q": "What garnish sits on the Glencairn-glass seasonal?",
-  "a": "A Fig Newton cookie",
-  "w": [
-   "A bay leaf",
-   "Two Luxardo cherries",
-   "A star anise"
-  ],
-  "why": "That's Newton's Law. The Fig Newton cookie ties to the fig puree in the glass.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].glass: \"Glencairn glass\"; garnish: \"A Fig Newton cookie\"; build: \"Woodford Double Oak, fig puree & toasted almond bitters.\""
- },
- {
-  "q": "What's the garnish on the Forest Blackberry Spritz?",
-  "a": "Mint bundle & lemon wedge",
-  "w": [
-   "Star anise",
-   "Dried apple & orange slice",
-   "Lemon twist"
-  ],
-  "why": "Mint bundle plus a lemon wedge. The lemon matches the citrus in the build.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Forest Blackberry Spritz].garnish: \"Mint bundle & lemon wedge\"; build: \"Juniper-infused Old Forester Rye, blackberry puree, lemon...\""
- },
- {
-  "q": "Last Summer Sunset goes in which glass?",
-  "a": "Collins glass",
-  "w": [
-   "Specialty mule mug",
-   "Wine glass, over ice",
-   "Snifter glass"
-  ],
-  "why": "It's the tall one, a Collins. In a mug or snifter, it was built wrong.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].glass: \"Collins glass\""
- },
- {
-  "q": "A guest asks what the star-shaped garnish is. Which seasonal did they order?",
-  "a": "Last Summer Sunset",
-  "w": [
-   "First Fallen Leaf",
-   "Forest Blackberry Spritz",
-   "The Herbologist"
-  ],
-  "why": "Star anise on the Last Summer Sunset. Say it reads like sweet black licorice against the apricot.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Last Summer Sunset].garnish: \"Star anise\"; note: \"Star anise reads like sweet black licorice.\""
- },
- {
-  "q": "What's the garnish on the Red Rum?",
-  "a": "Dried orange & Luxardo cherry",
-  "w": [
-   "Two Luxardo cherries",
-   "Dried apple & orange slice",
-   "Orange twist"
-  ],
-  "why": "Dried orange and one Luxardo cherry on the snifter. The orange echoes the Campari and OJ in the build.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Red Rum].garnish: \"Dried orange & Luxardo cherry\"; build: \"Zacapa Rum, Pama liqueur, Campari, Amaro Montenegro, orange juice...\""
- },
- {
-  "q": "What garnish goes in the Mystery Martini?",
-  "a": "A dropped cherry",
-  "w": [
-   "A lemon twist",
-   "An orange twist",
-   "Two Luxardo cherries"
-  ],
-  "why": "Drop one cherry in after your tableside pour. It's the finish to the show.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Mystery Martini].garnish: \"A dropped cherry\"; glass: \"Martini glass — poured tableside\""
- },
- {
-  "q": "Guest asks what Select Aperitivo is in the Last Summer Sunset. You say:",
-  "a": "A Venetian bitter — more herbaceous than Aperol, less bitter than Campari.",
-  "w": [
-   "Bitter orange peel and grapefruit, around since 1860.",
-   "A pomegranate liqueur, like the Pama in the Red Rum.",
-   "Herbal-cola and root beer with warm spice."
-  ],
-  "why": "Select sits between Aperol and Campari — the easy way to sell it to a spritz drinker.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 3,
-  "diff": 3,
-  "src": "SEASONAL[Last Summer Sunset].note: \"Select Aperitivo is a Venetian bitter (est. 1920) — more herbaceous than Aperol, less bitter than Campari.\"; wrongs from SEASONAL[Red Rum].note (Campari, Montenegro) and .build/.desc (Pama liqueur / pomegranate)"
+  "src": "SEASONAL[Mo's Bloody Mary Martini].build: \"Jalapeño-infused Tito's, pinch of sea salt, lime, olive juice, muddled cherry tomatoes, topped with fresh cracked pepper & basil oil."
  },
  {
   "q": "A Mo's Bloody Mary Martini guest wants to go big. The add-on:",
@@ -995,29 +80,14 @@
   "w": [
    "A Caviar Bump for $20",
    "A Caviar Bump for $25",
-   "Make it ala mode for $3"
+   "A Caviar Bump for $30"
   ],
   "why": "\"Add A Caviar Bump for $27\" — the savory martini is the one with the caviar upsell. Get the price right on the ticket.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "money",
   "use": 3,
   "diff": 2,
-  "src": "SEASONAL[Mo's Bloody Mary Martini].note: \"Add A Caviar Bump for $27.\"; SEASONAL[The Great Pumpkin].note: \"Make It Ala Mode (add ice cream) for $3.\""
- },
- {
-  "q": "Sweet-and-fruity guest wants the cheaper seasonal in that lane. You pitch:",
-  "a": "Mystery Martini — $14",
-  "w": [
-   "Last Summer Sunset — $15",
-   "Mo Berry — $15",
-   "At The Orchard — $13"
-  ],
-  "why": "Mystery Martini is $14 vs. Last Summer Sunset at $15. At The Orchard is cheaper but a different lane; Mo Berry is a signature, not a seasonal.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Mystery Martini].p: \"$14\"; SEASONAL[Last Summer Sunset].p: \"$15\"; COCKTAILS[Mo Berry].p: \"$15\", grp: \"signature\"; SEASONAL[At The Orchard].p: \"$13\"; DRINK_PITCH[Sweet and fruity]: \"Last Summer Sunset, Mystery Martini, Mo Berry\""
+  "src": "SEASONAL[Mo's Bloody Mary Martini].note: \"Add A Caviar Bump for $27.note: \"Make It Ala Mode (add ice cream) for $3.\""
  },
  {
   "q": "Bloody Mary Martini with the caviar bump. Total on the ticket?",
@@ -1028,101 +98,11 @@
    "$40"
   ],
   "why": "$18 martini plus the $27 caviar bump — $45 all in.",
-  "t": "seasonal",
+  "t": "cocktail",
   "kind": "money",
   "use": 3,
   "diff": 2,
   "src": "SEASONAL[Mo's Bloody Mary Martini].p: \"$18\" + .note: \"Add A Caviar Bump for $27.\" [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Which seasonal has the highest base price?",
-  "a": "Newton's Law",
-  "w": [
-   "Red Rum",
-   "Forest Blackberry Spritz",
-   "Mo's Bloody Mary Martini"
-  ],
-  "why": "Newton's Law is $20 — Woodford Double Oak in a Glencairn, the top sipper on the list.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].p: \"$20\", .build: \"Woodford Double Oak, fig puree & toasted almond bitters.\", .glass: \"Glencairn glass\" vs Red Rum \"$19\", Forest Blackberry Spritz \"$18\", Mo's Bloody Mary Martini \"$18\" [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "Guest wants the cheapest seasonal cocktail. Which is it?",
-  "a": "At The Orchard",
-  "w": [
-   "Mystery Martini",
-   "The Herbologist",
-   "The Great Pumpkin"
-  ],
-  "why": "At The Orchard (the Tito's Draft Mule) is $13 — the entry point on the seasonal list.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[At The Orchard].p: \"$13\", .note: \"Also called the Tito's Draft Mule.\" vs Mystery Martini \"$14\", The Herbologist \"$15\", The Great Pumpkin \"$15\" [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "What is The Great Pumpkin's foam cap made from?",
-  "a": "Heavy cream cold foam",
-  "w": [
-   "Vanilla cold foam",
-   "Salted vanilla cold foam",
-   "Egg-white foam"
-  ],
-  "why": "Heavy cream cold foam with allspice dust — that's why it's a dairy flag.",
-  "t": "seasonal",
-  "kind": "allergen",
-  "use": 3,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].build: \"...heavy cream (cold foam) & allspice dust.\" / .garnish: \"Cold foam and allspice dust\" (wrongs: Mo Berry \"vanilla cold foam\"; Coco Caramel Carajillo \"Salted vanilla cold foam\"; First Fallen Leaf egg white) [verified vs mos-app/index.html COCKTAILS]"
- },
- {
-  "q": "What garnishes At The Orchard?",
-  "a": "Dried apple & orange slice",
-  "w": [
-   "Dried orange & Luxardo cherry",
-   "Mint & lemon wedge",
-   "Orange twist"
-  ],
-  "why": "Dried apple and an orange slice on the mug. The apple echoes the cider in the build.",
-  "t": "seasonal",
-  "kind": "spec",
-  "use": 2,
-  "diff": 2,
-  "src": "SEASONAL[At The Orchard].garnish: \"Dried apple & orange slice\"; build: \"Tito's, apple cider...\""
- },
- {
-  "q": "Red Rum guest asks, \"What does Amaro Montenegro taste like?\" You say:",
-  "a": "Herbal-cola and root beer, warm spice, rose and cherry blossom.",
-  "w": [
-   "Bitter orange peel and grapefruit — the 1860 bitter.",
-   "Piney and woody — bright lemon and orange, peppery spice.",
-   "Sweet and minty, with hints of citrus and eucalyptus."
-  ],
-  "why": "Montenegro is the herbal-cola note; Campari is the bitter orange peel and grapefruit. Both are in the Red Rum.",
-  "t": "seasonal",
-  "kind": "spiel",
-  "use": 2,
-  "diff": 3,
-  "src": "SEASONAL[Red Rum].note: \"Campari (est. 1860): bitter orange peel and grapefruit. Amaro Montenegro (est. 1885): herbal-cola and root beer, warm spice, rose and cherry blossom.\"; wrongs from SEASONAL[Forest Blackberry Spritz].note (juniper) and SEASONAL[The Herbologist].note (cardamom)"
- },
- {
-  "q": "Which pair of seasonals are both $15?",
-  "a": "First Fallen Leaf & The Herbologist",
-  "w": [
-   "Mystery Martini & The Great Pumpkin",
-   "Red Rum & Forest Blackberry Spritz",
-   "At The Orchard & Last Summer Sunset"
-  ],
-  "why": "Four seasonals sit at $15: Last Summer Sunset, First Fallen Leaf, The Great Pumpkin and The Herbologist.",
-  "t": "seasonal",
-  "kind": "price",
-  "use": 2,
-  "diff": 3,
-  "src": "SEASONAL[First Fallen Leaf].p: \"$15\"; SEASONAL[The Herbologist].p: \"$15\"; SEASONAL[Last Summer Sunset].p: \"$15\"; SEASONAL[The Great Pumpkin].p: \"$15\" (Mystery Martini \"$14\", Red Rum \"$19\", Forest Blackberry Spritz \"$18\", At The Orchard \"$13\") [verified vs mos-app/index.html COCKTAILS]"
  },
  {
   "q": "A guest asks what the 6 oz Filet Mignon runs. Price?",
@@ -4305,51 +3285,6 @@
   "src": "ALLERGENS[Creamy Risotto]: \"Chicken stock and crispy prosciutto — not vegetarian.\" DIET[Vegetarian]: \"Risotto is NOT vegetarian — chicken stock and crispy prosciutto. Baked potato, cheddar mashed, asparagus, cauliflower, creamed corn and spinach can often be adjusted, but verify butter, stock, and bacon.\""
  },
  {
-  "q": "Which seasonal cocktail is shaken with egg white?",
-  "a": "First Fallen Leaf",
-  "w": [
-   "Last Summer Sunset",
-   "The Herbologist",
-   "Mystery Martini"
-  ],
-  "why": "Egg white shaken to a foam is what makes it round and frothy — an egg-allergy guest skips this one.",
-  "t": "allergen",
-  "kind": "allergen",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[First Fallen Leaf].build: \"El Charro Reposado tequila, butterscotch liqueur, orange juice, egg white, lemon juice & cane syrup.\" note: \"Egg white — shaken to a foam.\" No egg white in the Last Summer Sunset, Herbologist or Mystery Martini builds."
- },
- {
-  "q": "A dairy-allergic guest wants a fall cocktail. Which one is OUT because of heavy cream?",
-  "a": "The Great Pumpkin",
-  "w": [
-   "Red Rum",
-   "Newton's Law",
-   "Forest Blackberry Spritz"
-  ],
-  "why": "The cold-foam cap is heavy cream. First Fallen Leaf is the other cozy pick — but that one carries egg white.",
-  "t": "allergen",
-  "kind": "allergen",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[The Great Pumpkin].build: \"Pearl Vanilla Vodka, Licor 43 vanilla, pumpkin puree, pumpkin pie syrup, heavy cream (cold foam) & allspice dust.\" Red Rum / Newton's Law / Forest Blackberry Spritz builds contain no cream."
- },
- {
-  "q": "Which seasonal cocktail is built with toasted almond bitters?",
-  "a": "Newton's Law",
-  "w": [
-   "The Herbologist",
-   "Red Rum",
-   "Mo's Bloody Mary Martini"
-  ],
-  "why": "Woodford Double Oak, fig puree and toasted almond bitters — the one to flag for a nut allergy. Steer them to the Smoked Draft Old Fashioned instead.",
-  "t": "allergen",
-  "kind": "allergen",
-  "use": 4,
-  "diff": 2,
-  "src": "SEASONAL[Newton's Law].build: \"Woodford Double Oak, fig puree & toasted almond bitters.\" SEASONAL[The Herbologist].build: \"...cardamom bitters...\". Red Rum and Mo's Bloody Mary Martini builds list no bitters."
- },
- {
   "q": "Which starter gets its tree-nut flag from the topping?",
   "a": "Goat Cheese Spread",
   "w": [
@@ -4827,15 +3762,15 @@
   "kind": "pairing",
   "use": 5,
   "diff": 1,
-  "src": "DRINK_PITCH[Sweet and fruity]: \"Last Summer Sunset, Mystery Martini, Mo Berry\" (3-data-drinks.js:153); Mo Berry is the only grp:\"signature\" entry in that lane"
+  "src": "js:153); Mo Berry is the only grp:\"signature\" entry in that lane"
  },
  {
   "q": "Guest asks for \"a classic steakhouse drink.\" The pitch trio is:",
   "a": "Mo's Signature OF, Smoked Draft Old Fashioned, Mo's Manifest Manhattan",
   "w": [
-   "Red Rum, Mo's Manifest Manhattan, HMFIC",
-   "Newton's Law, Mo's Cosmo, Mo Berry",
-   "Mo's Cosmo, Mystery Martini, The Herbologist"
+   "The Rockefeller, Mo's Manifest Manhattan, HMFIC",
+   "Evening Ember, Mo's Cosmo, Mo Berry",
+   "Mo's Cosmo, White Christmas Cosmo, The Nutcracker Gimlet"
   ],
   "why": "Two old fashioneds and the Manhattan — offer all three, then let them pick bourbon vs. rye.",
   "t": "cocktail",
@@ -4927,7 +3862,7 @@
    "Buffalo Trace",
    "Woodford Double Oak"
   ],
-  "why": "Angel's Envy Rye. Buffalo Trace is the old fashioneds; Woodford Double Oak is Newton's Law.",
+  "why": "Angel's Envy Rye. Buffalo Trace is the old fashioneds.",
   "t": "cocktail",
   "kind": "build",
   "use": 4,
@@ -4942,7 +3877,7 @@
    "Martini glass, orange twist",
    "Snifter, dried orange & Luxardo cherry"
   ],
-  "why": "Coupe with two Luxardo cherries — a rocks glass means it's the wrong drink. Snifter with dried orange is the Red Rum.",
+  "why": "Coupe with two Luxardo cherries — a rocks glass means it's the wrong drink.",
   "t": "cocktail",
   "kind": "spec",
   "use": 4,
@@ -5058,11 +3993,11 @@
   "q": "Guest: \"What does the Coco Caramel Carajillo taste like?\" Your one-liner:",
   "a": "Caramel, coconut and coffee — rich after-dinner drink",
   "w": [
-   "Pumpkin pie in a glass under cold foam",
+   "Chai spice with a dash of cream and allspice",
    "Berry and vanilla — creamy dessert-fruit",
    "Coffee, cream and vanilla — affogato meets martini"
   ],
-  "why": "\"Caramel, coconut, coffee — a rich after-dinner drink.\" The others are the Great Pumpkin, Mo Berry and Esso Affo.",
+  "why": "\"Caramel, coconut, coffee — a rich after-dinner drink.\" The others describe The Rockefeller, Mo Berry and Esso Affo.",
   "t": "cocktail",
   "kind": "spiel",
   "use": 4,
@@ -5115,21 +4050,6 @@
   "src": "COCKTAILS_OTHER.dessert_cocktails[Espresso Martini].p: \"$17\"; [DDB Chocolate Espresso Martini].p: \"$17\", desc: \"Chocolate version of the espresso martini.\""
  },
  {
-  "q": "Guest wants a dessert drink but says \"nothing with coffee.\" You offer:",
-  "a": "The Great Pumpkin ala mode",
-  "w": [
-   "Esso Affo",
-   "Coco Caramel Carajillo",
-   "Espresso Martini"
-  ],
-  "why": "Dessert-drink lane is Carajillo, Esso Affo or Great Pumpkin ala mode — only the Great Pumpkin has no espresso. Ala mode is +$3.",
-  "t": "cocktail",
-  "kind": "pairing",
-  "use": 4,
-  "diff": 2,
-  "src": "COCKTAILS_OTHER.drink_pitch[Dessert drink]: \"Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode\"; SEASONAL[The Great Pumpkin].note: \"Make It Ala Mode (add ice cream) for $3.\" (build has no espresso)"
- },
- {
   "q": "Guest adds the +$3 smoke to a Draft Old Fashioned. Who smokes it, and where?",
   "a": "You — under the lid on your tray, lifted at the table",
   "w": [
@@ -5150,7 +4070,7 @@
   "w": [
    "Mo's Signature OF",
    "Mo's Manifest Manhattan",
-   "Newton's Law"
+   "The Rockefeller"
   ],
   "why": "Only the Smoked Draft OF carries the +$3 smoke — the bar builds it, you smoke it under the lid on your tray and lift the lid at the table.",
   "t": "cocktail",
@@ -5194,7 +4114,7 @@
   "a": "Sell the $12 Make-A-Mocktail and ask their lane: citrus, berry, tropical or herbal",
   "w": [
    "Say Bud Zero is the only option",
-   "Offer The Great Pumpkin without the vodka at $15",
+   "Offer the Yule Mule without the vodka",
    "Ring a soda with a garnish, no charge"
   ],
   "why": "It's a real $12 sale, not a comp. Garnish cleanly and match the flavor lane.",
@@ -5224,7 +4144,7 @@
   "a": "The bartender builds it; you smoke it under the lid on your tray and lift the lid at the table",
   "w": [
    "The bartender smokes it at the rail and you carry it over lidded",
-   "The back server torches it at the table like the Herbologist's thyme",
+   "The back server torches it at the table",
    "A manager runs it like the A5 show"
   ],
   "why": "You own the show: smoke it under the lid on your tray, then lift the lid at the table. Smoked Draft Old Fashioned is $17 plus $3.",
@@ -5257,7 +4177,7 @@
    "Tito's",
    "Pearl Vanilla Vodka"
   ],
-  "why": "360 Lemon Vodka. Pearl Lemon is the Mystery Martini; Pearl Vanilla is The Great Pumpkin.",
+  "why": "360 Lemon Vodka. Tito's goes in the Yule Mule and the Bloody Mary Martini.",
   "t": "cocktail",
   "kind": "build",
   "use": 3,
@@ -5272,7 +4192,7 @@
    "Hard Truth toasted coconut rum",
    "360 Lemon Vodka"
   ],
-  "why": "Diplomatico Rum. Zacapa is the Red Rum; Hard Truth coconut rum is the Carajillo.",
+  "why": "Diplomatico Rum. Hard Truth coconut rum is the Carajillo.",
   "t": "cocktail",
   "kind": "build",
   "use": 3,
@@ -5283,11 +4203,11 @@
   "q": "What sits on top of the Coco Caramel Carajillo when it lands?",
   "a": "Salted vanilla cold foam, coconut flakes",
   "w": [
-   "Cold foam and allspice dust",
+   "Allspice dusting, charred cinnamon stick",
    "Vanilla cold foam, crushed vanilla wafer",
    "Coffee sea salt"
   ],
-  "why": "Salted vanilla cold foam and coconut flakes — the coconut echoes the toasted coconut rum. Allspice is the Great Pumpkin, wafer is Mo Berry, coffee salt is Esso Affo.",
+  "why": "Salted vanilla cold foam and coconut flakes — the coconut echoes the toasted coconut rum. Allspice and the cinnamon stick are The Rockefeller, wafer is Mo Berry, coffee salt is Esso Affo.",
   "t": "cocktail",
   "kind": "spec",
   "use": 3,
@@ -5317,7 +4237,7 @@
    "Allspice dust",
    "Two Luxardo cherries"
   ],
-  "why": "Coffee sea salt. Coconut flakes are the Carajillo, allspice the Great Pumpkin, two cherries the Manifest Manhattan.",
+  "why": "Coffee sea salt. Coconut flakes are the Carajillo, allspice The Rockefeller, two cherries the Manifest Manhattan.",
   "t": "cocktail",
   "kind": "spec",
   "use": 3,
@@ -5330,9 +4250,9 @@
   "w": [
    "Angostura and orange bitters",
    "Peychaud's bitters",
-   "Toasted almond bitters"
+   "Chai bitters"
   ],
-  "why": "Draft OF = Buffalo Trace, vanilla and orange bitters, slight bubbles. Angostura + orange is Mo's Signature OF, Peychaud's is HMFIC, almond is Newton's Law.",
+  "why": "Draft OF = Buffalo Trace, vanilla and orange bitters, slight bubbles. Angostura + orange is Mo's Signature OF, Peychaud's is HMFIC, chai bitters go in The Rockefeller.",
   "t": "cocktail",
   "kind": "build",
   "use": 3,
@@ -8045,14 +6965,14 @@
   "w": [
    "Mo's Cosmo or Mo's Signature OF",
    "HMFIC or Mo's Manifest Manhattan",
-   "At The Orchard or The Herbologist"
+   "Yule Mule or Little Saint Spritz"
   ],
-  "why": "The dessert-drink lane is Carajillo, Esso Affo, or The Great Pumpkin ala mode. Carajillo is $20, Esso Affo $18.",
+  "why": "The dessert-drink lane is Carajillo or Esso Affo. Carajillo is $20, Esso Affo $18.",
   "t": "dessert",
   "kind": "pairing",
   "use": 4,
   "diff": 2,
-  "src": "DRINK_PITCH[Dessert drink]: \"Coco Caramel Carajillo, Esso Affo, or The Great Pumpkin ala mode\"; DESSERT_COCKTAILS[Coco Caramel Carajillo].price: \"$20\"; [Esso Affo].price: \"$18\""
+  "src": "price: \"$20\"; [Esso Affo].price: \"$18\""
  },
  {
   "q": "The Esso Affo is shaken at the bar. Who pours it at the table?",
@@ -10828,5 +9748,515 @@
   "use": 5,
   "diff": 2,
   "src": "House front server standards (Nov 30 floor training), manager approved wording"
+ },
+ {
+  "q": "Which winter cocktail is built on chai tea infused Four Roses Single Barrel?",
+  "a": "The Rockefeller",
+  "w": [
+   "Evening Ember",
+   "Yule Mule",
+   "Snowed In"
+  ],
+  "why": "The Rockefeller. Chai infused Four Roses Single Barrel, sweet vermouth, chai simple, a dash of cream, Angostura and chai bitters. Know every word of the build before you pitch it.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "How does The Rockefeller land at the table?",
+  "a": "Coupe glass, allspice dusting, charred cinnamon stick",
+  "w": [
+   "Rocks glass over a large cube, orange peel",
+   "Martini glass, dried lime",
+   "Coupe glass, dropped cherry and cherry juice"
+  ],
+  "why": "Coupe, a dusting of allspice and a charred cinnamon stick. If any one of those is missing, it does not leave the bar.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A guest with a dairy allergy asks for The Rockefeller. Your move?",
+  "a": "Steer them to another cocktail. The build carries a dash of cream",
+  "w": [
+   "Pour it as is. Bourbon cocktails carry no dairy",
+   "Ask the bar to hold the allspice",
+   "Swap the sweet vermouth and serve it"
+  ],
+  "why": "There is a dash of cream in The Rockefeller. You know the allergens in every drink you sell, exactly as you know the food. Ring the allergy in Toast and tell the bar.",
+  "t": "seasonal",
+  "kind": "allergen",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A guest has a tree nut allergy. Which winter cocktail do you steer them away from?",
+  "a": "The Nutcracker Gimlet",
+  "w": [
+   "Little Saint Spritz",
+   "White Christmas Cosmo",
+   "Snowed In"
+  ],
+  "why": "Pistachio syrup, a crushed pistachio rim and Frangelico, a hazelnut liqueur. Steer them off it, ring the allergy in Toast and tell the bar.",
+  "t": "seasonal",
+  "kind": "allergen",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What rim goes on The Nutcracker Gimlet?",
+  "a": "Crushed pistachio on half the coupe",
+  "w": [
+   "Crushed pistachio all the way around",
+   "Sugar on half the coupe",
+   "Celery salt on half the martini glass"
+  ],
+  "why": "A half rim of crushed pistachio on a coupe. Half, never full. The details are the drink.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "The Nutcracker Gimlet is Hendricks with pistachio syrup, lime, orange juice and which liqueur?",
+  "a": "Frangelico",
+  "w": [
+   "Grand Marnier",
+   "Luxardo liqueur",
+   "Pama liqueur"
+  ],
+  "why": "Frangelico. Hendricks, pistachio syrup, lime juice, orange juice and Frangelico. Say it the same way every time.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What finishes the White Christmas Cosmo before it leaves the bar?",
+  "a": "A drip of rosemary infused oil",
+  "w": [
+   "A dusting of allspice",
+   "A float of prosecco",
+   "A half rim of crushed pistachio"
+  ],
+  "why": "Rosemary infused oil, dripped on top, with a dried lime garnish in a martini glass. Vanilla vodka, triple sec, white cranberry and lime underneath.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What is the garnish on the White Christmas Cosmo?",
+  "a": "Dried lime",
+  "w": [
+   "Dried orange",
+   "Orange peel",
+   "Lime and cherry"
+  ],
+  "why": "Dried lime. Dried orange is the Yule Mule, orange peel is Evening Ember, lime and cherry is the Little Saint Spritz.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "How is the Little Saint Spritz served?",
+  "a": "Wine glass over ice",
+  "w": [
+   "Coupe glass",
+   "Martini glass",
+   "Specialty mule mug"
+  ],
+  "why": "A wine glass over ice, garnished with lime and cherry. Green apple liqueur, lime, cane syrup and cranberry bitters, topped with prosecco.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A guest wants something bubbly from the winter list. You pitch:",
+  "a": "Little Saint Spritz",
+  "w": [
+   "Snowed In",
+   "Evening Ember",
+   "The Rockefeller"
+  ],
+  "why": "Prosecco tops the Little Saint Spritz. It is the bubbly lane this winter, so lead with it.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What is the Yule Mule built with?",
+  "a": "Tito's, Pama liqueur, Grand Marnier and lemon, topped with ginger beer",
+  "w": [
+   "Tito's, Frangelico, triple sec and lime, topped with ginger beer",
+   "Vanilla vodka, Pama liqueur, Grand Marnier and lime, topped with prosecco",
+   "Tito's, green apple liqueur, cane syrup and lemon, topped with ginger beer"
+  ],
+  "why": "Tito's, Pama, Grand Marnier, lemon and ginger beer. Pama is a pomegranate liqueur, so that is the fruit you name for the guest.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "How does the Yule Mule go out?",
+  "a": "Specialty mule mug, dried orange",
+  "w": [
+   "Wine glass over ice, lime and cherry",
+   "Rocks glass over a large cube, orange peel",
+   "Coupe glass, charred cinnamon stick"
+  ],
+  "why": "Our specialty mule mug with a dried orange. The mug is part of the presentation, so it never goes out in anything else.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "Which winter cocktail is built on Don Fulano Añejo?",
+  "a": "Evening Ember",
+  "w": [
+   "Snowed In",
+   "The Rockefeller",
+   "Little Saint Spritz"
+  ],
+  "why": "Evening Ember. Don Fulano Añejo, dark crème de cacao, Ancho Reyes, Aztec chocolate bitters and Angostura. Snowed In is the blanco tequila drink.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "How does Evening Ember go out?",
+  "a": "Rocks glass over a large cube, orange peel",
+  "w": [
+   "Coupe glass, dropped cherry and cherry juice",
+   "Martini glass, dried lime",
+   "Specialty mule mug, dried orange"
+  ],
+  "why": "Rocks glass, one large cube, orange peel. Same glass, same cube, same peel, every time.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "Which winter cocktail carries Ancho Reyes and dark crème de cacao?",
+  "a": "Evening Ember",
+  "w": [
+   "The Rockefeller",
+   "Snowed In",
+   "Yule Mule"
+  ],
+  "why": "Evening Ember. Ancho Reyes and dark crème de cacao over Don Fulano Añejo, with Aztec chocolate and Angostura bitters.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What is Snowed In built with?",
+  "a": "LALO Blanco, Luxardo liqueur, sweet and sour, fresh mint",
+  "w": [
+   "Don Fulano Añejo, Luxardo liqueur, lime, fresh mint",
+   "LALO Blanco, Grand Marnier, sweet and sour, rosemary",
+   "LALO Blanco, Frangelico, lemon, fresh mint"
+  ],
+  "why": "LALO Blanco tequila, Luxardo liqueur, sweet and sour and fresh mint. Learn it exactly as written.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "What is the garnish on Snowed In?",
+  "a": "A dropped cherry and cherry juice",
+  "w": [
+   "Lime and cherry",
+   "A charred cinnamon stick",
+   "Dried lime"
+  ],
+  "why": "A cherry dropped into the coupe with its cherry juice. Lime and cherry is the Little Saint Spritz.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "Which three winter cocktails are served in a coupe?",
+  "a": "The Rockefeller, The Nutcracker Gimlet, Snowed In",
+  "w": [
+   "White Christmas Cosmo, Evening Ember, Yule Mule",
+   "The Rockefeller, White Christmas Cosmo, Little Saint Spritz",
+   "Snowed In, Evening Ember, The Nutcracker Gimlet"
+  ],
+  "why": "Coupe: The Rockefeller, The Nutcracker Gimlet and Snowed In. Martini glass is the White Christmas Cosmo, rocks is Evening Ember, wine glass is the Spritz, the mug is the Yule Mule.",
+  "t": "seasonal",
+  "kind": "spec",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A fun table of regulars wants something that is not on the menu. What do you offer?",
+  "a": "The Secret Santa menu, sold verbally: Gingerbread Espresso Martini, Peppermint DDB, Mistletoe Mojito",
+  "w": [
+   "Nothing. If it is not printed, we do not sell it",
+   "Whatever the guest names, rung in without checking with the bar",
+   "A printed copy of the Secret Santa list for the table"
+  ],
+  "why": "The Secret Santa menu is a verbal sell for fun guests and VIPs. You present it yourself, with confidence, and confirm any build with the bar before you describe it.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A guest on the Secret Santa menu asks what the Mistletoe Mojito is. You say:",
+  "a": "A cranberry mojito",
+  "w": [
+   "A peppermint martini",
+   "A gingerbread spritz",
+   "A pomegranate mule"
+  ],
+  "why": "The Mistletoe Mojito is a cranberry mojito. That is all the sheet gives, so that is what you say.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 3,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "Where does Mo's Bloody Mary Martini live on the menu now?",
+  "a": "Mo's Signatures",
+  "w": [
+   "Winter Cocktails",
+   "Dessert Cocktails",
+   "The Secret Santa menu"
+  ],
+  "why": "It moved to the signatures. Same build, same $18, same $27 caviar bump.",
+  "t": "cocktail",
+  "kind": "spec",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026)"
+ },
+ {
+  "q": "A guest orders the Delmonico Ribeye and wants a winter cocktail with it. Your suggestion?",
+  "a": "The Rockefeller",
+  "w": [
+   "Little Saint Spritz",
+   "White Christmas Cosmo",
+   "Snowed In"
+  ],
+  "why": "Warm chai spice and a touch of cream stand up to our most marbled cut. It is a suggested pairing, so offer it with confidence and let the guest decide.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "Oysters on the table and the guest wants a winter cocktail. You suggest:",
+  "a": "Little Saint Spritz",
+  "w": [
+   "Evening Ember",
+   "The Rockefeller",
+   "The Nutcracker Gimlet"
+  ],
+  "why": "Bubbles, green apple and lime are a clean match for a briny oyster. Save the rich sippers for the steak and dessert.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A table ordered the Goat Cheese Spread. Which winter cocktail echoes the pistachios on top?",
+  "a": "The Nutcracker Gimlet",
+  "w": [
+   "Yule Mule",
+   "Snowed In",
+   "Evening Ember"
+  ],
+  "why": "The pistachio rim meets the pistachios on the spread. Confirm there is no tree nut allergy at the table before you suggest it.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "Molten Lava Cake is coming for dessert and the guest wants a winter cocktail alongside. You suggest:",
+  "a": "Evening Ember",
+  "w": [
+   "Little Saint Spritz",
+   "White Christmas Cosmo",
+   "Yule Mule"
+  ],
+  "why": "Dark crème de cacao and chocolate bitters next to a chocolate dome. Chocolate on chocolate, sipped slowly.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "Crispy Ahi Tuna Bites to start, and the guest wants something fizzy. You suggest:",
+  "a": "Yule Mule",
+  "w": [
+   "Evening Ember",
+   "The Rockefeller",
+   "Snowed In"
+  ],
+  "why": "Ginger beer and citrus play off the ponzu and jalapeno. Easy, fruity and fizzy with a starter.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A margarita drinker orders the Wagyu Tacos and wants a winter cocktail. You suggest:",
+  "a": "Snowed In",
+  "w": [
+   "The Rockefeller",
+   "Evening Ember",
+   "Little Saint Spritz"
+  ],
+  "why": "Blanco tequila, cherry and fresh mint brighten rich seared wagyu and chimichurri. It is the winter twist on what they already love.",
+  "t": "seasonal",
+  "kind": "pairing",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A Manhattan drinker wants something new and warm for winter. You lead with:",
+  "a": "The Rockefeller",
+  "w": [
+   "Little Saint Spritz",
+   "Yule Mule",
+   "White Christmas Cosmo"
+  ],
+  "why": "Bourbon, sweet vermouth and bitters, the Manhattan family, warmed with chai and allspice. Read the guest, then lead with the drink built for them.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A tequila sipper wants something rich to end the night. You lead with:",
+  "a": "Evening Ember",
+  "w": [
+   "Snowed In",
+   "Little Saint Spritz",
+   "Yule Mule"
+  ],
+  "why": "Don Fulano Añejo with cacao and a gentle chile warmth, over one large cube. Spirit forward and only lightly sweet. Snowed In is the bright blanco drink.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A guest cannot have chile heat. Which winter cocktail do you steer them away from?",
+  "a": "Evening Ember",
+  "w": [
+   "White Christmas Cosmo",
+   "Little Saint Spritz",
+   "The Rockefeller"
+  ],
+  "why": "Ancho Reyes is an ancho chile liqueur. You flag it the same way you flag capsaicin on the food.",
+  "t": "seasonal",
+  "kind": "allergen",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "Which winter cocktail tastes bright and crisp, more tart than sweet, with an herbal lift?",
+  "a": "White Christmas Cosmo",
+  "w": [
+   "The Rockefeller",
+   "Evening Ember",
+   "Yule Mule"
+  ],
+  "why": "Tart white cranberry and fresh lime over soft vanilla, lifted by the rosemary oil. That is the language you use at the table.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 4,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "The Pama liqueur in the Yule Mule is made from which fruit?",
+  "a": "Pomegranate",
+  "w": [
+   "Cranberry",
+   "Cherry",
+   "Green apple"
+  ],
+  "why": "Pomegranate. Name the fruit when you describe the drink so the guest knows exactly what they are getting.",
+  "t": "seasonal",
+  "kind": "build",
+  "use": 3,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "Which drink is NOT on the Secret Santa menu?",
+  "a": "White Christmas Cosmo",
+  "w": [
+   "Gingerbread Espresso Martini",
+   "Peppermint DDB",
+   "Mistletoe Mojito"
+  ],
+  "why": "The White Christmas Cosmo is on the printed winter list. Secret Santa is the verbal sell: Gingerbread Espresso Martini, Peppermint DDB and the Mistletoe Mojito.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 3,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
+ },
+ {
+  "q": "A guest asks what The Rockefeller is. Your one-liner:",
+  "a": "Chai infused Four Roses Single Barrel with sweet vermouth and chai, softened with a dash of cream and finished with allspice.",
+  "w": [
+   "Vanilla vodka with triple sec, white cranberry and lime, finished with a drip of rosemary infused oil.",
+   "Tito's with Pama pomegranate liqueur, Grand Marnier and lemon, topped with ginger beer in our specialty mule mug.",
+   "Don Fulano Añejo with dark crème de cacao, Ancho Reyes and chocolate bitters, served over a large cube."
+  ],
+  "why": "Say the build in plain words: chai infused bourbon, sweet vermouth, a dash of cream, allspice. Every server says it the same way.",
+  "t": "seasonal",
+  "kind": "spiel",
+  "use": 5,
+  "diff": 2,
+  "src": "Winter Cocktail Spec Sheet (Dec 2026), pairings suggested from MENU"
  }
 ]

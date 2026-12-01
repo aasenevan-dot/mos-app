@@ -117,8 +117,15 @@ for path in _ret_src:
 for lane, picks in _drk["DRINK_PITCH"]:
     for d in re.split(r",\s*(?:or\s+)?|\s+or\s+", re.sub(r"\(.*?\)|ala mode", "", picks)):
         d = d.strip()
-        if d and d not in _live and d not in ("Bud Zero",) and not d.startswith("The Great Pumpkin"):
+        if d and d not in _live and d not in ("Bud Zero",):
             problems.append(f"DRINK_PITCH lane {lane!r} names {d!r}, which is not in COCKTAILS")
+
+# every suggested pairing on a cocktail card names a dish that is on the food menu
+_menu_names = set(names)
+for _c in _drk["COCKTAILS"]:
+    for _pr in (_c.get("pair") or []):
+        if _pr[0] not in _menu_names:
+            problems.append(f"{_c['n']} pairs with {_pr[0]!r}, which is not on the food menu")
 
 if problems:
     print(f"\nQC FAILED — {len(problems)} problem(s):")

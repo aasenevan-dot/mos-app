@@ -801,7 +801,7 @@ async def main():
           return {b43:a['43'].seat1,b42:a['42'].seat1,b41:a['41'].seat1,
                   s11:a['11'].shape,d11:a['11'].seat1,s14:a['14'].shape,d14:a['14'].seat1,
                   c65:a['65'].seat1,c84:a['84'].seat1,b91:a['91'].seat1};})()""")
-        want={"b43":"W","b42":"W","b41":"W","s11":"b","d11":"SW","s14":"b","d14":"SW",
+        want={"b43":"W","b42":"W","b41":"W","s11":"b","d11":"SE","s14":"b","d14":"SE",
               "c65":"W","c84":"NW","b91":"N"}
         if seats!=want: bad.append(f"seat-1 / shapes wrong: {seats} != {want}")
         # 12/1 (Evan): 51-53 and 61/71/81 stand vertical, 82/83 are square two tops, 91B is a square

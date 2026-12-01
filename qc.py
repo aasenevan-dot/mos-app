@@ -128,6 +128,15 @@ for _c in _drk["COCKTAILS"]:
         if _pr[0] not in _menu_names:
             problems.append(f"{_c['n']} pairs with {_pr[0]!r}, which is not on the food menu")
 
+# easy sells must name exact wines; every rotating special needs an allergen row
+_es = js("2-data-wine.js", ["EASY_SELLS"])["EASY_SELLS"]
+for _n, _why in _es:
+    if _n not in wnames: problems.append(f"EASY_SELLS names {_n!r}, which is not an exact WINES name")
+_arows = {r[0] for r in food["ALLERGENS"]}
+for _s in food["SPECIALS_ROTATION"]:
+    if _s[0] not in _arows: problems.append(f"rotating special {_s[0]!r} has no allergen row")
+
+
 if problems:
     print(f"\nQC FAILED — {len(problems)} problem(s):")
     for p in problems: print("  - " + p)

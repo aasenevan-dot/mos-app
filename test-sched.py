@@ -109,7 +109,7 @@ async def main():
         await pg.evaluate("wineFilter.v='all';wineFilter.serve='all';renderWines()")
         # ---- home before-you-walk-up grid ----
         home=await pg.evaluate("document.querySelector('#p-shift').innerHTML")
-        if "Starters" not in home or "5–12 min" not in home: bad.append("Starters tile missing")
+        if "Starters" not in home or "7–12 min" not in home: bad.append("Starters tile missing")
         if "Manager alert" in home: bad.append("Manager alert tile still on home")
         if "Bordeaux" not in home or "250" not in home: bad.append("Bordeaux fact lost")
         if "Post &amp; Beam" not in home: bad.append("wine move by-the-glass picks missing")
@@ -122,7 +122,8 @@ async def main():
         await pg.evaluate("document.querySelector('#darkT').click()")
         bg1=await pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()")
         lbl=await pg.evaluate("document.querySelector('#darkT').textContent")
-        if bg0==bg1 or lbl!="Light": bad.append(f"dark mode not flipping: {bg0}->{bg1} lbl={lbl}")
+        dk1=await pg.evaluate("document.documentElement.classList.contains('dark')")
+        if bg0==bg1 or lbl!=("Light" if dk1 else "Dark"): bad.append(f"dark mode not flipping: {bg0}->{bg1} lbl={lbl}")
         await pg.evaluate("document.querySelector('#darkT').click()")
         await pg.evaluate("document.querySelector('#szUp').click()")
         z=await pg.evaluate("document.body.style.zoom")
@@ -284,10 +285,10 @@ async def main():
         bg=await pg.evaluate("JSON.stringify(MENU['Lounge'].find(x=>x[0]==='Prime Beef Burger'))")
         if "ranch" not in bg.lower(): bad.append("burger ranch suggestion missing")
         if "ketchup" not in bg.lower(): bad.append("burger ketchup missing")
-        # 8/13: the book + training slideshow moved to Reference & Archive (How We Work slimmed to the active playbook)
-        await pg.evaluate("go('extra')")
+        # 12/1: the book + training slideshow live on the Learn tab now (#p-books, alias go('books'))
+        await pg.evaluate("go('books')")
         await pg.wait_for_timeout(300)
-        cards=await pg.evaluate("[...document.querySelectorAll('#p-extra .bkcard h3')].map(x=>x.textContent)")
+        cards=await pg.evaluate("[...document.querySelectorAll('#p-books .bkcard h3')].map(x=>x.textContent)")
         if len(cards)<2 or "Slideshow" not in cards[1]:
             bad.append(f"slideshow card is not under the book: {cards}")
         if "Built on the original" in await pg.evaluate("document.body.innerHTML"):
@@ -372,6 +373,14 @@ async def main():
         whole=await pg.evaluate("document.documentElement.innerHTML")
         for oldnum in ["5-7 min (10 max)","22-27","5 to 7 minutes, 10 minutes max","five to seven minutes with ten the max"]:
             if oldnum in whole: bad.append(f"old timing standard still taught: {oldnum}")
+        # the Home "Before you walk up" tiles carry the manual's numbers too (they slipped past
+        # the scan above once because they use an en dash)
+        await pg.evaluate("go('shift')")
+        hk=await pg.evaluate("[...document.querySelectorAll('#p-shift .kpi .v')].map(e=>e.textContent).join('|')")
+        for want in ["7–12 min","2–5 min","22 min"]:
+            if want not in hk: bad.append(f"Home timing tile missing {want}: {hk}")
+        for gone in ["5–7 min","22–27 min","5–12 min"]:
+            if gone in hk: bad.append(f"Home timing tile still shows {gone}")
 
         # events moved to the schedule tab
         await pg.evaluate("go('sched')")
@@ -613,7 +622,7 @@ async def main():
                    "nameBottle()","orderGame('greet')","orderGame('allergy')"]:
             await pg.evaluate(fn)
             await pg.wait_for_timeout(60)
-            leak=await pg.evaluate("""(function(){const s=document.querySelector('#p-study');
+            leak=await pg.evaluate("""(function(){const s=document.querySelector('#p-quiz');
               return [s.querySelectorAll('img').length, s.innerHTML.includes('data:image')];})()""")
             if leak[0] or leak[1]: bad.append(f"photo leaked into Study & Quiz after {fn}: {leak}")
         await pg.evaluate("typeof clearQTimer==='function'&&clearQTimer()")
@@ -674,7 +683,14 @@ async def main():
           openSheet(); document.querySelector('#shDark').click();
           const out=[on,document.documentElement.classList.contains('dark')];
           closeSheet();return out;})()""")
-        if not dk[0] or dk[1]: bad.append(f"More-sheet dark toggle broken: {dk}")
+        if dk[0]==dk[1]: bad.append(f"More-sheet dark toggle broken: {dk}")
+        # the Look picker: dark by default, five house colors, and a pick changes the accent
+        look=await pg.evaluate("""(function(){
+          openSheet(); const n=document.querySelectorAll('#sheetin .swatch').length;
+          document.querySelector('#sheetin .swatch[data-acc=forest]').click();
+          const g=getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();
+          setAccent('house'); closeSheet(); return [n,g];})()""")
+        if look[0]!=5 or not look[1]: bad.append(f"Look picker broken: {look}")
         await pg.set_viewport_size({"width":393,"height":852})
         await pg.wait_for_timeout(300)
 
@@ -705,9 +721,9 @@ async def main():
         titles=await pg.evaluate("BOOK.map(c=>c.t).join('|')")
         for t in ["Start Here","Day 1","Day 10","The Get List"]:
             if t not in titles: bad.append(f"BOOK missing chapter {t}")
-        await pg.evaluate("go('extra')"); await pg.wait_for_timeout(200)
-        if not await pg.evaluate("document.querySelector('#p-extra .bkcard')!==null"):
-            bad.append("book launcher card missing from Reference & Archive")
+        await pg.evaluate("go('books')"); await pg.wait_for_timeout(200)
+        if not await pg.evaluate("document.querySelector('#p-books .bkcard')!==null"):
+            bad.append("book launcher card missing from the Learn tab")
         rows=await pg.evaluate("(function(){openBook();return document.querySelectorAll('#bkWrap .bkrow').length;})()")
         if rows!=12: bad.append(f"contents shows {rows} rows, expected 12")
         hid=await pg.evaluate("document.querySelector('#houseMain').style.display==='none'")
@@ -721,9 +737,9 @@ async def main():
           return document.querySelector('#bkWrap').innerHTML;})()""")
         if "Bananas Foster" not in nxt: bad.append("next-chapter nav did not reach Day 4 content")
         if "chapter 5 of 12" not in nxt: bad.append("next-chapter nav landed on the wrong chapter")
-        back=await pg.evaluate("(function(){closeBook();return [document.querySelector('#houseMain').style.display,document.querySelector('#bkWrap').style.display,document.querySelector('#p-extra').innerHTML.includes('Private dining rooms')];})()")
+        back=await pg.evaluate("(function(){closeBook();return [document.querySelector('#houseMain').style.display,document.querySelector('#bkWrap').style.display,!!document.querySelector('#p-books .bkcard')];})()")
         if back[0]=="none" or back[1]!="none" or not back[2]:
-            bad.append(f"closeBook did not restore Reference & Archive: {back}")
+            bad.append(f"closeBook did not restore the Learn tab: {back}")
         sb=await pg.evaluate("search('points of passion').map(h=>h.w).join('|')")
         if "Mo's Book" not in sb: bad.append(f"search miss book: {sb[:90]}")
         await pg.evaluate("openBook(6)")
@@ -961,6 +977,38 @@ async def main():
             r=await pg.evaluate("q=>search(q).map(h=>h.w).slice(0,1)", q)
             if not r or not r[0].startswith(want):
                 bad.append(f"word-boundary rank: {q!r} top {r[0] if r else '(none)'}, wanted {want}")
+        # ---- 12/1 PR 26: nine tabs, Tonight, easy sells, table check, lazy Spanish, safe input ----
+        nt=await pg.evaluate("[TABS.length,document.querySelectorAll('.panel').length]")
+        if nt!=[9,9]: bad.append(f"expected 9 tabs and 9 panels, got {nt}")
+        al=await pg.evaluate("""(()=>{const o={};for(const k of ['vocab','books','pos','extra']){go(k);
+          o[k]=[TAB,!!document.querySelector('#p-'+k)];}go('shift');return o;})()""")
+        want={"vocab":["study",True],"books":["study",True],"pos":["ops",True],"extra":["house",True]}
+        if al!=want: bad.append(f"old tab names no longer route: {al}")
+        tn=await pg.evaluate("(()=>{const t=document.querySelector('#p-shift #tonight');return t?[t.innerText,TONIGHT[0].soup]:null;})()")
+        if not tn or tn[1] not in tn[0]: bad.append(f"Tonight card missing or wrong soup: {str(tn)[:120]}")
+        es=await pg.evaluate("""(()=>{go('wine');const w=document.querySelector('#p-wine');
+          return [!!w.querySelector('#sec-easy'),EASY_SELLS.every(e=>w.querySelector('#sec-easy').nextElementSibling.innerText.includes(e[0])),
+                  !!w.querySelector('#wineAZ'),/Good/.test(w.innerHTML)&&/Better/.test(w.innerHTML)&&/Best/.test(w.innerHTML)];})()""")
+        if es!=[True,True,True,True]: bad.append(f"wine tab lost easy sells, the A to Z wheel or the tiers: {es}")
+        bm=await pg.evaluate("(()=>{go('cocktails');return document.querySelector('#p-cocktails').innerText.includes('Why we kept it');})()")
+        if not bm: bad.append("Bloody Mary 'why we kept it' note missing")
+        tc=await pg.evaluate("""(()=>{go('allergens');const a=ALLERGENS.findIndex(r=>r[0]==='Wagyu Tacos'),b=ALLERGENS.findIndex(r=>r[0]==='Bourbon-Glazed Salmon');
+          TCSEL=[a,b];tcRender();const t=document.querySelector('#tcOut').innerText;TCSEL=[];tcRender();
+          return [a>=0,b>=0,/gluten/.test(t),/fin fish/.test(t),/Wagyu Tacos/.test(t),/Bourbon-Glazed Salmon/.test(t),!!document.querySelector('#allergyQ')];})()""")
+        if tc!=[True]*7: bad.append(f"table check or the allergen finder broke: {tc}")
+        ss=await pg.evaluate("SPECIALS_ROTATION.every(s=>ALLERGENS.some(r=>r[0]===s[0]))")
+        if not ss: bad.append("a rotating special has no allergen row")
+        fc=await pg.evaluate("""(()=>{const c=fpClean({m:['<img src=x onerror=1>','23+32'],p:{'31':{n:'<b>9',t:'x'.repeat(40),name:'<script>'}},w:{'0':'<i>'.repeat(40)},d:'9'});
+          return [c.m.join(','),c.p['31'].n,c.p['31'].t.length<=12,c.p['31'].name.length<=40,c.w['0'].length<=80,c.d===null||(c.d>=0&&c.d<=6)];})()""")
+        if fc!=["23+32",None,True,True,True,True]: bad.append(f"fpClean let bad floor data through: {fc}")
+        tv=await pg.evaluate("(()=>{const r=search('tomahawk')[0];return r.w;})()")
+        if tv=="Allergens": bad.append("allergen row outranks the dish card on a tie")
+        pg2=await ctx.new_page()
+        await pg2.goto(url); await pg2.wait_for_timeout(900)
+        lz=await pg2.evaluate("""(()=>{const a=[typeof ES,!!document.getElementById('es-src')];setLang('es');
+          a.push(typeof ES,!document.getElementById('es-src'),document.body.innerText.includes('Hoy')||document.body.innerText.includes('Inicio'));setLang('en');return a;})()""")
+        await pg2.close()
+        if lz[:4]!=["undefined",True,"object",True]: bad.append(f"Spanish no longer loads only when picked: {lz}")
         # merging two SEATED halves must combine, not drop the second party
         await pg.evaluate("""(()=>{FPMERGED=[];FPPARTY={'51':{n:4,t:'6:30',name:'A'},'52':{n:2,t:'7:00',name:'B'}};fpMerge('51+52');})()""")
         cw=await pg.evaluate("FPPARTY['51+52']&&FPPARTY['51+52'].n")

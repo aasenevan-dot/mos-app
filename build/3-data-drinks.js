@@ -53,7 +53,8 @@ const COCKTAILS = [
  {n:"Mo's Bloody Mary Martini",p:"$18",grp:"signature",base:"Vodka",
  build:"Jalapeño-infused Tito's, pinch of sea salt, lime, olive juice, muddled cherry tomatoes, topped with fresh cracked pepper & basil oil.",
  glass:"Martini glass, celery-salt half rim — poured by bar",garnish:"Regular olive & cherry-tomato pick",
- desc:"A savory, spicy martini take on a bloody mary — jalapeño Tito's, olive and muddled cherry tomato.",note:"Add A Caviar Bump for $27."},
+ desc:"A savory, spicy martini take on a bloody mary — jalapeño Tito's, olive and muddled cherry tomato.",note:"Add A Caviar Bump for $27.",
+ kept:"Guests loved it and called it one of the best cocktails they ever had, so it stayed on when the menu changed. Sell it with that."},
 
  {n:"Smoked Draft Old Fashioned",p:"$17",grp:"signature",base:"Bourbon",
  build:"Buffalo Trace Bourbon, vanilla & orange bitters, on draft — refreshing with slight bubbles.",

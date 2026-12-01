@@ -460,6 +460,8 @@ const ALLERGENS = [
  ["Sea Scallops","$48",["shellfish","pork","dairy","allium"],"GF. Prosciutto, mushrooms, squash puree."],
  ["Chilean Sea Bass","$46",["white fish","fin fish","dairy","alcohol","allium","nightshade"],"GF. Lemon-caper white wine butter sauce."],
  ["Blackened Creole Salmon","$42",["fin fish","egg","capsaicin","nightshade","allium","dairy"],"Blackened spice, Holy Trinity relish, remoulade."],
+ ["Bourbon-Glazed Salmon","$45",["fin fish","alcohol","dairy","allium"],"Rotating special. Buffalo Trace bourbon glaze (alcohol), served with truffle cauliflower (Alfredo, Parmesan, shallots). Confirm the rest of the plate with the chef."],
+ ["Cajun Butter Salmon","$45",["fin fish","dairy","allium","capsaicin","nightshade"],"Rotating special. Cajun butter (butter, plus the cayenne and paprika in cajun seasoning) over squash, zucchini and shallots. Confirm the seasoning with the chef."],
  ["Twin South African Lobster Tails","$100",["shellfish","dairy","allium"],"Steamed with clarified garlic butter."],
  ["Chicken Parmesan (entree)","$39",["gluten","dairy","chicken","nightshade","egg","cross-contact"],"REAL — newly added on the updated menu, Hand-breaded fried chicken, linguine, diavolo, provolone, garlic bread."],
  ["Chicken Parm Sandwich (lounge)","$24",["gluten","dairy","chicken","nightshade","egg","cross-contact"],"Fried breaded chicken out of the shared fryer, provolone, tomato diavolo, garlic toasted bun."],

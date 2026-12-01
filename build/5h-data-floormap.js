@@ -5,10 +5,11 @@
    relative layout is right, the inches are not.
 
    shape: "d" diamond (four-top, rotated square) · "b" booth (wide rectangle)
-          "bv" booth stood vertically (tall rectangle)
+          "bv" booth stood vertically (tall rectangle) · "sq" square table
           "r" round · "bar" bar stool · "banq" banquette
    seats: how many it sits. seat1: where seat 1 sits, as a compass point.
           Seat 1 usually faces the front door; number clockwise from there.
+          Tables 11 to 14 are horizontal booths: seat 1 is against the wall, left end (SW).
    ============ */
 const FLOORMAP = [
  {room:"Main", sub:"the room you are in most nights", tables:[
@@ -23,10 +24,10 @@ const FLOORMAP = [
    {t:"23", x:47, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"22", x:66, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"21", x:85, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"14", x:28, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"13", x:47, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"12", x:66, y:82, shape:"bv", seats:4, seat1:"NE"},
-   {t:"11", x:85, y:82, shape:"bv", seats:4, seat1:"NE"}
+   {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SW"},
+   {t:"11", x:85, y:82, shape:"b", seats:4, seat1:"SW"}
  ]},
  {room:"Bar / Lounge", sub:"25 seated, plus the bar top", tables:[
    {t:"404", x:24, y:11, shape:"d", seats:4, seat1:"NE"},
@@ -53,20 +54,20 @@ const FLOORMAP = [
  {room:"The Curry", sub:"semi-private — 72 seated, 125 cocktail", tables:[
    {t:"65", x:44, y:10, shape:"b", seats:4, seat1:"W"},
    {t:"84", x:62, y:10, shape:"b", seats:4, seat1:"NW"},
-   {t:"53", x:14, y:34, shape:"b", seats:4, seat1:"W"},
-   {t:"52", x:14, y:52, shape:"b", seats:4, seat1:"W"},
-   {t:"51", x:14, y:70, shape:"b", seats:4, seat1:"W"},
+   {t:"53", x:14, y:34, shape:"bv", seats:4, seat1:"W"},
+   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"W"},
+   {t:"51", x:14, y:70, shape:"bv", seats:4, seat1:"W"},
    {t:"64", x:40, y:34, shape:"d", seats:4, seat1:"NE"},
    {t:"63", x:40, y:52, shape:"d", seats:4, seat1:"NE"},
    {t:"62", x:40, y:70, shape:"d", seats:4, seat1:"NE"},
    {t:"74", x:63, y:31, shape:"d", seats:4, seat1:"NE"},
    {t:"73", x:63, y:50, shape:"d", seats:4, seat1:"NE"},
    {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
-   {t:"83", x:84, y:32, shape:"b", seats:2, seat1:"N"},
-   {t:"82", x:84, y:68, shape:"b", seats:2, seat1:"N"},
-   {t:"61", x:34, y:88, shape:"b", seats:4, seat1:"NE"},
-   {t:"71", x:53, y:88, shape:"b", seats:4, seat1:"NE"},
-   {t:"81", x:72, y:88, shape:"b", seats:4, seat1:"NE"}
+   {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
+   {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
+   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"NE"},
+   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"NE"},
+   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"NE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
    {t:"91", x:84, y:46, shape:"banq", seats:6, seat1:"N"},
@@ -78,7 +79,7 @@ const FLOORMAP = [
    {t:"94", x:35, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"93", x:52, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"92", x:69, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"91B", x:18, y:85, shape:"d", seats:4, seat1:"NE"}
+   {t:"91B", x:18, y:85, shape:"sq", seats:4, seat1:"N"}
  ]},
 ];
 

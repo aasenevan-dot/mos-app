@@ -944,7 +944,10 @@ function search(q){
     hits.push({w,t,d,tab,score,act,dh});
   };
   WINES.forEach(x=>{if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p]))add("Wine",x.n+" — "+x.p,x.pitch,"wine");});
-  COCKTAILS.forEach(x=>{if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail",x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
+  COCKTAILS.forEach(x=>{const gl=(COCKTAIL_GRPS.find(g=>g[0]===x.grp)||[])[1]||"";if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,gl,x.grp==="specialty"?"seasonal holiday christmas new":"",x.base||"",x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail"+(x.base?" · "+x.base:""),x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
+  /* drink notes (the Secret Santa verbal sells live only here) and the wine tab's easy sells */
+  DRINK_NOTES.forEach(n=>{if(matches([n[0],n[1],"drink cocktail"]))add("Drinks",n[0],n[1],"cocktails","go('cocktails','#sec-drinkmenu')");});
+  if(typeof EASY_SELLS!=="undefined")EASY_SELLS.forEach(e=>{if(matches(["easy sells sell wine",e[0],e[1]]))add("Easy sell",e[0],e[1],"wine","go('wine','#sec-easy')");});
   Object.entries(MENU).forEach(([sec,items])=>items.forEach(i=>{if(matches([sec,i[0],i[1],i[2],i[3]]))add(sec,i[0]+" — "+i[1],i[2],"menu");}));
   ENHANCE.forEach(e=>{if(matches([e[0],e[1],e[2],e[3]]))add("Enhancement",e[0]+" — "+e[1],e[2],"menu");});
   ALLERGENS.forEach(r=>{
@@ -1160,6 +1163,34 @@ function search(q){
       [["Wine of the week",e.wine],["Menu item of the week",e.item],["Soup on the latest sheet",e.soup]],
       (e.offmenu||[]).map(t=>["Off menu",t])).filter(x=>x[1]).forEach(([k,t])=>{
       if(matches(["pre-shift preshift lineup sheet emphasis",k,t]))add("Pre-shift",k,t,"house");});}
+  /* WHERE THINGS LIVE (12/1). The 12 tabs became 9, so the old tab names and the new
+     tools (Tonight card, table check, trainer program) get a row of their own that jumps
+     straight there. Indexed after everything else so a real card wins any tie. Acts use
+     single quotes only: they are dropped into a double-quoted onclick. */
+  const tn=(typeof TONIGHT!=="undefined"&&TONIGHT[0])?TONIGHT[0]:null;
+  [["Tonight card",tn?[tn.soup&&"Soup: "+tn.soup,tn.wine&&"Wine of the week: "+tn.wine,tn.item&&"Item of the week: "+tn.item].filter(Boolean).join(" · ")||"the newest pre-shift sheet":"the newest pre-shift sheet",
+     "tonight today pre-shift preshift lineup sheet board soup of the day home","go('shift','#tonight')"],
+   ["Past pre-shift sheets","every earlier sheet, newest first, in Reference & Archive",
+     "past sheets old previous history pre-shift preshift lineup","go('extra','#sec-tnpast')"],
+   ["Easy Sells","five bottles to lead with, at the top of the Wine tab","easy sells wine lead quick","go('wine','#sec-easy')"],
+   ["Table check","tap every dish the table ordered and see every allergy at once",
+     "table check allergy allergies allergen whole table ordered at once","go('allergens','#sec-tablecheck')"],
+   ["Allergen finder","tap an allergen to flag every dish that has it","allergen finder allergy allergies","go('allergens','#sec-allergy')"],
+   ["Winter Cocktails","the seven on the winter menu, with builds, garnish and pairings",
+     "winter cocktails seasonal holiday christmas new cocktail menu drinks","go('cocktails','#sec-drinkmenu');var b=document.querySelector('#drinkGrps [data-g=cocktail]');if(b)b.click()"],
+   ["The Trainer Program","the trainer manual and four-day certification checklist, on the Learn tab",
+     "trainer training program manual certification checklist sign off new server","go('study');openTrainer()"],
+   ["The Mo's Book","the whole training course, chapter by chapter, on the Learn tab","book mos training itinerary chapters read","go('study');openBook()"],
+   ["The Training Slideshow","the ten days as slides, on the Learn tab","slideshow slides deck powerpoint training","go('study');openDeck()"],
+   ["Study & Quiz","quizzes and games, now on the Learn tab","study quiz test games learn","go('study','#sec-quiz')"],
+   ["Vocabulary","the vocabulary sheets, now on the Learn tab","vocab vocabulary words terms definitions learn","go('vocab')"],
+   ["Front POS numbers","the POS numbers up front, now on the Money tab","front pos numbers toast login money","go('pos')"],
+   ["Floor plan","every table and seat 1, on the Money tab","floor plan map tables seats seat 1 sections money","go('ops','#sec-floor')"],
+   ["Checkout","sales in, your money out, on the Money tab","checkout money tips tip out","go('ops','#sec-checkout')"],
+   ["How We Work","steps of service, mise en place, captain's pad, handbook, now on the House tab","how we work house steps of service handbook","go('house')"],
+   ["Reference & Archive","past sheets, past wines, regions, private rooms, now on the House tab","reference archive old past house","go('extra')"],
+   ["Specials","everything on the board, on the Food Menu tab","specials board food menu","go('menu','#sec-specials')"]
+  ].forEach(([t,d,keys,act])=>{if(matches([t,keys])){add("Go to",t,d,"shift",act);hits[hits.length-1].score+=1;}});
   /* On a tie the dish's own card comes before its allergen row (12/1): after the tomahawk
      rename both rows carried the same name and the allergen row won on order alone. */
   return hits.sort((a,b)=>(b.score-a.score)||((a.w==="Allergens")-(b.w==="Allergens"))).slice(0,40);
@@ -2171,9 +2202,9 @@ function hbLock(){ HBOPEN=false; hbRender(); }
    SZ is each shape's footprint as a % of the stage. A diamond is a square rotated 45deg,
    so its BOUNDING box is the diagonal, not the side — using the side would draw a merged
    pair narrower than the tables it replaces. */
-var FPSZ={d:[13.4,13.4],b:[13,8],bv:[8,13],r:[9,9],bar:[5.4,5.4],banq:[8,22],vault:[12,17]};
+var FPSZ={d:[13.4,13.4],sq:[9,9.8],b:[13,8],bv:[8,13],r:[9,9],bar:[5.4,5.4],banq:[8,22],vault:[12,17]};
 var FPDIRV={N:[0,-1],NE:[.72,-.72],E:[1,0],SE:[.72,.72],S:[0,1],SW:[-.72,.72],W:[-1,0],NW:[-.72,-.72]};
-var FPRAD={d:[6.4,6.9],b:[8,5.6],bv:[6,9],r:[5.6,6.1],banq:[5,13],bar:[0,0],vault:[7.2,10.2]};
+var FPRAD={d:[6.4,6.9],sq:[5.6,6.1],b:[8,5.6],bv:[6,9],r:[5.6,6.1],banq:[5,13],bar:[0,0],vault:[7.2,10.2]};
 
 function fpMergedBoxes(room){
   return fpActiveMerges().map(m=>{

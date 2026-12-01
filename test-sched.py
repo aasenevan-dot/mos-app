@@ -796,14 +796,19 @@ async def main():
         order=await pg.evaluate("""(()=>{const h=document.querySelector('#p-ops').innerHTML;
           return [h.indexOf('id="sec-income"'),h.indexOf('id="sec-floor"')];})()""")
         if not (0<=order[0]<order[1]): bad.append(f"floor plan is not after the forecast: {order}")
-        # the seat-1 corrections Evan called out 8/11
+        # the seat-1 corrections Evan called out 8/11 (11 to 14 turned horizontal 12/1)
         seats=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return {b43:a['43'].seat1,b42:a['42'].seat1,b41:a['41'].seat1,
                   s11:a['11'].shape,d11:a['11'].seat1,s14:a['14'].shape,d14:a['14'].seat1,
                   c65:a['65'].seat1,c84:a['84'].seat1,b91:a['91'].seat1};})()""")
-        want={"b43":"W","b42":"W","b41":"W","s11":"bv","d11":"NE","s14":"bv","d14":"NE",
+        want={"b43":"W","b42":"W","b41":"W","s11":"b","d11":"SW","s14":"b","d14":"SW",
               "c65":"W","c84":"NW","b91":"N"}
         if seats!=want: bad.append(f"seat-1 / shapes wrong: {seats} != {want}")
+        # 12/1 (Evan): 51-53 and 61/71/81 stand vertical, 82/83 are square two tops, 91B is a square
+        shp=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
+          return ['51','52','53','61','71','81','82','83','91B'].map(t=>t+':'+a[t].shape+a[t].seats).join(' ');})()""")
+        wshp="51:bv4 52:bv4 53:bv4 61:bv4 71:bv4 81:bv4 82:sq2 83:sq2 91B:sq4"
+        if shp!=wshp: bad.append(f"Curry/Smockton shapes wrong:\n      {shp}\n      {wshp}")
         # an earlier block picked table 74, which leaves the plan on The Curry -- pin the
         # room rather than inheriting whatever the last assertion happened to leave selected
         await pg.evaluate("go('ops');fpRoom(0)"); await pg.wait_for_timeout(400)
@@ -977,6 +982,34 @@ async def main():
             r=await pg.evaluate("q=>search(q).map(h=>h.w).slice(0,1)", q)
             if not r or not r[0].startswith(want):
                 bad.append(f"word-boundary rank: {q!r} top {r[0] if r else '(none)'}, wanted {want}")
+        # ---- 12/1 search: everything new is findable, nothing retired comes back ----
+        for q,want,top in [("rockefeller","The Rockefeller",1),("white christmas cosmo","White Christmas Cosmo",1),
+            ("nutcracker","The Nutcracker Gimlet",1),("little saint spritz","Little Saint Spritz",1),
+            ("yule mule","Yule Mule",1),("evening ember","Evening Ember",1),("snowed in","Snowed In",1),
+            ("gin","The Nutcracker Gimlet",1),("tequila","Evening Ember",2),("ancho reyes","Evening Ember",3),
+            ("ginger beer","Yule Mule",1),("cinnamon stick","The Rockefeller",1),("frangelico","The Nutcracker Gimlet",1),
+            ("winter cocktails","Winter Cocktails",1),("secret santa","Secret Santa menu",1),
+            ("gingerbread espresso martini","Secret Santa menu",1),("bloody mary martini","Bloody Mary Martini",1),
+            ("robert craig","Affinity",1),("new york strip","New York Strip",1),("greenfield","New York Strip",1),
+            ("denver cut","Denver Cut",1),("mos tomahawk","Mo's Tomahawk",1),("caprese","Caprese",1),
+            ("steak butter","Steak Butter",1),("tonight","Tonight card",1),("past sheets","Past pre-shift sheets",1),
+            ("easy sells","Easy Sells",1),("table check","Table check",1),("trainer","The Trainer Program",1),
+            ("slideshow","Slideshow",1),("vocab","Vocabulary",1),("front pos","Front POS",1),
+            ("reference","Reference & Archive",1),("how we work","How We Work",1),("floor plan","Floor plan",1)]:
+            r=await pg.evaluate("q=>search(q).map(h=>h.w+' | '+h.t)", q)
+            if not any(want in x for x in r[:top]):
+                bad.append(f"search {q!r}: {want!r} not in top {top}, got {r[:top]}")
+        gone=await pg.evaluate("""(()=>{const o=[];
+          RETIRED_COCKTAILS.concat(['Forest Mushrooms']).forEach(n=>{
+            search(n).forEach(h=>{if(/^(Cocktail|Enhancement|Go to|Drinks)/.test(h.w)&&h.t.indexOf(n)===0)o.push(n+' -> '+h.w);});});
+          search('sea smoke').forEach(h=>{if(h.w==='Wine of the Week'&&!/last week/.test(h.t))o.push('Sea Smoke shown as current: '+h.t);});
+          return o;})()""")
+        if gone: bad.append(f"retired items still come up as current: {gone}")
+        nav=await pg.evaluate("""(()=>{const o={};for(const q of ['tonight','table check','trainer','vocab','past sheets','winter cocktails']){
+          const h=search(q).find(x=>x.w==='Go to');try{new Function(h.act)();o[q]=TAB;}catch(e){o[q]='ERR '+e.message;}
+          if(typeof closeBook==='function')closeBook();}go('shift');return o;})()""")
+        wantnav={"tonight":"shift","table check":"allergens","trainer":"study","vocab":"study","past sheets":"house","winter cocktails":"cocktails"}
+        if nav!=wantnav: bad.append(f"search Go to rows land wrong: {nav}")
         # ---- 12/1 PR 26: nine tabs, Tonight, easy sells, table check, lazy Spanish, safe input ----
         nt=await pg.evaluate("[TABS.length,document.querySelectorAll('.panel').length]")
         if nt!=[9,9]: bad.append(f"expected 9 tabs and 9 panels, got {nt}")

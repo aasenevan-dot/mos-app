@@ -1222,3 +1222,31 @@ quiz questions now name it. `TONIGHT[0]` is a partial 12/1 sheet holding ONLY th
 `tnRows()`, the past-sheet titles, search and the "This week at pre-shift" accordion all skip
 missing fields, so do not invent a soup or points for it. The 11/21 Sea Smoke sheet is history.
 Evan: Affinity is BOTTLE ONLY. The card says so and carries no glass price; do not add one.
+
+## 12/1 — Main room tables 11 to 14 are horizontal (Evan)
+
+Tables 11, 12, 13 and 14 changed from tall booths (`bv`) to horizontal booths (`b`) in
+`FLOORMAP`. Seat 1 is the guest against the wall on the left hand side, read as the map is
+drawn: the bottom wall, left end, so `seat1:"SW"` (the detail panel calls it "the far-left
+corner"). test-sched.py pins it. Evan has more floor changes coming.
+Same round: Curry 51/52/53 and 61/71/81 were drawn sideways and now stand vertical (`bv`),
+matching the printed plan; their seat 1 stays where Evan set it 8/11 (51-53 W, 61/71/81 NE).
+82 and 83 are two tops drawn as perfect squares, and 91B in Smockton is a square, not a
+diamond. New shape `sq` (CSS .fptable.sq, FPSZ/FPRAD entries, old-phone padding fallback).
+91B's seat 1 moved from the NE corner to N (the front door side), because a square has no
+corner seat. Ask Evan to confirm.
+
+## 12/1 — search knows everything new (Evan)
+
+- Cocktails match on `base` and on their group label, and the result category reads
+  "Cocktail · <base>", so "gin", "tequila", "bourbon" find the winter drinks by spirit.
+  The ES map builds "Coctel · <base>" for each at load (end of 5g).
+- `DRINK_NOTES` (the Secret Santa verbal sells live only there) and `EASY_SELLS` are indexed.
+- A "Go to" row set at the end of search() jumps to places and the old tab names after the
+  12 to 9 change: Tonight card, past sheets, Easy Sells, Table check, Allergen finder, Winter
+  Cocktails, Trainer Program, Book, Slideshow, Study & Quiz, Vocabulary, Front POS, Floor plan,
+  Checkout, How We Work, Reference & Archive, Specials. Indexed last plus one point, so it
+  beats a quiz line that only mentions the word but a real card still wins ("wine of the week"
+  has no Go to row on purpose). Acts use single quotes only (they sit in a double-quoted onclick).
+- test-sched.py checks each new item is found, that retired drinks and Forest Mushrooms never
+  come back as a card, Sea Smoke shows only as last week, and every Go to row lands on its tab.

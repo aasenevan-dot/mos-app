@@ -1236,6 +1236,12 @@ diamond. New shape `sq` (CSS .fptable.sq, FPSZ/FPRAD entries, old-phone padding 
 91B's seat 1 moved from the NE corner to N (the front door side), because a square has no
 corner seat. Ask Evan to confirm.
 
+## 12/1 — New Lounge 101 to 103 seat 1 is on the right (Evan)
+
+Evan: "101 102 103 seat 1 is on the other side". Those three horizontal booths in the New Lounge
+were `seat1:"W"` (left side) and are now `seat1:"E"` (the right side as the map is drawn).
+test-sched.py pins it.
+
 ## 12/1 — search knows everything new (Evan)
 
 - Cocktails match on `base` and on their group label, and the result category reads

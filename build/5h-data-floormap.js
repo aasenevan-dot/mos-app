@@ -9,7 +9,7 @@
           "r" round · "bar" bar stool · "banq" banquette
    seats: how many it sits. seat1: where seat 1 sits, as a compass point.
           Seat 1 usually faces the front door; number clockwise from there.
-          Tables 11 to 14 are horizontal booths: seat 1 is against the wall, left end (SW).
+          Tables 11 to 14 are horizontal booths: seat 1 is the bottom right corner (SE).
    ============ */
 const FLOORMAP = [
  {room:"Main", sub:"the room you are in most nights", tables:[
@@ -24,10 +24,10 @@ const FLOORMAP = [
    {t:"23", x:47, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"22", x:66, y:57, shape:"d", seats:4, seat1:"NE"},
    {t:"21", x:85, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SW"},
-   {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SW"},
-   {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SW"},
-   {t:"11", x:85, y:82, shape:"b", seats:4, seat1:"SW"}
+   {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SE"},
+   {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SE"},
+   {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SE"},
+   {t:"11", x:85, y:82, shape:"b", seats:4, seat1:"SE"}
  ]},
  {room:"Bar / Lounge", sub:"25 seated, plus the bar top", tables:[
    {t:"404", x:24, y:11, shape:"d", seats:4, seat1:"NE"},

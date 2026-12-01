@@ -1226,9 +1226,9 @@ Evan: Affinity is BOTTLE ONLY. The card says so and carries no glass price; do n
 ## 12/1 — Main room tables 11 to 14 are horizontal (Evan)
 
 Tables 11, 12, 13 and 14 changed from tall booths (`bv`) to horizontal booths (`b`) in
-`FLOORMAP`. Seat 1 is the guest against the wall on the left hand side, read as the map is
-drawn: the bottom wall, left end, so `seat1:"SW"` (the detail panel calls it "the far-left
-corner"). test-sched.py pins it. Evan has more floor changes coming.
+`FLOORMAP`. Seat 1 is the bottom right corner as the map is drawn, so `seat1:"SE"` (the detail panel
+calls it "the far-right corner"). Evan corrected this the same day; it was SW (bottom left)
+at first. test-sched.py pins it. Evan has more floor changes coming.
 Same round: Curry 51/52/53 and 61/71/81 were drawn sideways and now stand vertical (`bv`),
 matching the printed plan; their seat 1 stays where Evan set it 8/11 (51-53 W, 61/71/81 NE).
 82 and 83 are two tops drawn as perfect squares, and 91B in Smockton is a square, not a

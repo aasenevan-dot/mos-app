@@ -1117,3 +1117,23 @@ Mozap to learn about them. So you better make this good and detailed."
 - OPEN: which Luxardo liqueur is in Snowed In; winter prices; what pours off the second draft line;
   Secret Santa builds (and what DDB stands for).
 
+
+## 12/1 — Evan's own plate photos (first five in)
+
+Evan sent six real plate photos. Five are in the app; the sixth is held.
+- Sources live IN the repo now: `photos/plates/<slug>.jpg`, 400px squares, re-encoded so no
+  location or camera data rides along. `mkphotos.py` has a `PLATES` map for them, and when the
+  Mac photo folder is missing (cloud) it keeps the 37 binder photos already in 5d and only
+  redoes the plates. New plate photo = drop the square in photos/plates, add a PLATES line, run
+  `python3 mkphotos.py && python3 build.py`.
+- The Enhancements table shows thumbs now (`.enhimg`, 46px). qc.py and test-sched.py accept
+  ENHANCE names as photo keys. openPic() finds prices in ENHANCE and the specials too.
+- Added: **Caprese** in Starters (price "Banquets", flag "Banquet item": mostly goes out with
+  banquets, rarely sold alone) and **Steak Butter** in ENHANCE, flagged VERIFY recipe and price.
+  Evan was unsure what is in the steak butter, so the app states NO ingredients; allergen row is
+  dairy only. Do not write a recipe in until the kitchen confirms it.
+- Chicken Parm Sandwich (Lounge): grilled garlic toasted bun, comes with fries and ketchup.
+- The plate signature is a **balsamic glaze "M"** (Evan's word). Noted on the Filet Mignon card.
+- HELD: `photos/plates/australian-wagyu-plate.jpg` (steak with a small Australian flag pick).
+  It shows no tomahawk bone, so it does not match the "Australian Wagyu" 32 oz tomahawk card,
+  and it is not shaped like the Australian Wagyu Filet. Ask Evan which card it belongs to.

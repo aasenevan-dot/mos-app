@@ -1429,7 +1429,7 @@ function build(){
      sitting above the steaks the way the temperature table rides with the cuts. */
   const ENH_TBL=acc("Enhancements","what you can add to any steak",
     tbl(["Add","Price","What it is"],ENHANCE.map(e=>[
-      `<b>${esc(e[0])}</b>${e[3]&&e[3].length<=FLAGMAX?`<span class="mflag">${esc(e[3])}</span>`:""}`,
+      `${dishPic(e[0])?`<img class="dishimg enhimg" src="${dishPic(e[0])}" alt="${esc(e[0])}" loading="lazy" onclick="openPic(this.alt)">`:""}<b>${esc(e[0])}</b>${e[3]&&e[3].length<=FLAGMAX?`<span class="mflag">${esc(e[3])}</span>`:""}`,
       `<span class="mono">${esc(e[1])}</span>`,
       `<span style="color:var(--dim)">${esc(e[2])}${e[3]&&e[3].length>FLAGMAX?" "+esc(e[3]):""}</span>`])));
   const SEC_EXTRA={
@@ -2417,7 +2417,7 @@ function openFloor(name){
 function openPic(name){
   const src=dishPic(name); if(!src)return;
   let price="";
-  for(const items of Object.values(MENU)){
+  for(const items of [...Object.values(MENU),ENHANCE,SPECIALS_ON,SPECIALS_ROTATION,SPECIALS_PAST]){
     const hit=items.find(x=>x[0]===name);
     if(hit){price=hit[1];break;}
   }

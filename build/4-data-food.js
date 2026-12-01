@@ -13,6 +13,7 @@ const ENHANCE = [
   ["Brandy Peppercorn Sauce","$6","Demi-glace and brandy peppercorns.","GF"],
   ["Black Truffle Butter","$6","Truffle butter steak finish. A torch is available to melt it onto the steak at the table.","GF"],
   ["Garlic Butter","$6","Always available even though it is not on the printed enhancements list. A torch is available to melt it onto the steak at the table.",""],
+  ["Steak Butter","VERIFY","A piped rosette of our steak butter set beside the steak. Ask the kitchen what goes into it before you describe it to a guest.","VERIFY recipe and price"],
   ["Roasted Mushrooms","$8","Comes in a small soup bowl with a big spoon — confirm with the guest, then scoop it over their steak.",""],
   ["Forest Mushrooms","$14","Serving spoon; the mushrooms are distributed tableside onto the steak. The trainer manual lists this as a live enhancement — confirm whether it and the $8 Roasted Mushrooms are two things or one.","VERIFY vs Roasted Mushrooms"]
 ];
@@ -98,6 +99,7 @@ const MISE = [
  ["Colossal Carrot Cake",["Spatula"],""],
  ["Bananas Foster",["Spatula","Big spoon"],"a bowl and a spoon per person"],
  ["Prime Beef Burger",["Ketchup"],"anything with fries gets ketchup"],
+ ["Chicken Parm Sandwich",["Ketchup"],"comes with fries"],
  ["Chicken Tenders with Fries",["Ketchup"],""]
 ];
 
@@ -115,6 +117,7 @@ const MENU = {
   ["Wagyu Tacos","$25","A5 wagyu filet sliced thin and flash-seared, set in a crispy wonton shell over caramelized onions with chimichurri, microgreens, and balsamic pearls — little pearls that pop like caviar. A light balsamic vinegar glaze goes over the top; that glaze is the sauce.",""],
   ["A5 Nigiri","$35","Torched sushi rice, balsamic pearls, Asian pear wine reduction, crispy leeks. Two metal Japanese chopsticks per person.",""],
   ["King Crab Legs","MP","Served with melted butter and cocktail sauce. Setup: cocktail forks, tongs, butter warmer with clarified butter. Recently around $125 a pound — but ALWAYS quote Toast, never memory.",""],
+  ["Caprese","Banquets","Sliced tomato and fresh mozzarella with basil and a balsamic glaze drizzle. It mostly goes out with banquets and is rarely sold on its own.","Banquet item"],
   ["Iced Seafood Tower","Semi-Pro $98 / Baller $190","SEMI-PRO: 6 oysters, 3 shrimp, about a half pound of king crab legs, plus the blackened ahi tuna salad and the lobster salad on brioche. BALLER: everything doubled — 12 oysters, 6 shrimp, about a pound of crab. The tuna salad and lobster salad come with both and stay the same size. SERVICE: cocktail forks preset, butter warmer with a tealight, and clear the top tier away once it is finished to open up the table. Set a black shell bowl on the table for the shells and tower remains. On the printed menu these are the Little Tower (half platter, $98) and the Big Tower ($190) — same sizes, guest-facing names.",""],
   ["Roasted Seafood Tower","Semi-Pro $98 / Baller $190","King crab legs, scallops, lobster meat, shrimp, and mussels tossed in diavolo. Same two sizes: the Semi-Pro has half the seafood the Baller does. The seafood-butter sauce pooling at the bottom — garlic butter, lobster stock, parsley, a touch of house marinara — is the good stuff. SERVICE: stacking rack in the base, stack at the table over a black linen, cocktail forks preset, butter warmer with a tealight. HALFWAY through, clear shells and stir the pasta setup into that remaining sauce — the tableside pasta is the value moment, do NOT skip it. Set a black shell bowl on the table for the shells and tower remains. On the printed menu these are the Little Tower (half platter, $98) and the Big Tower ($190) — same sizes, guest-facing names.","Bechamel is the base sauce (Mornay-style once cheese is in). We stir our bechamel cheese-sauce pasta into the tower sauce and the house calls the result CAPAVETTI PASTA — that is exactly how we say it."]
  ],
@@ -130,7 +133,7 @@ const MENU = {
  ],
  "Entrees":[
   ["FarBuckle Filet","6 oz $63 / 10 oz $87","THE SHOW: ring at the guest's temp, bring a sizzling skillet + tongs + gloves + tray + rosemary salt + beef tallow + warm butter. Steaks in, butter while they cook, beef tallow before pulling, finish with rosemary salt, serve. You can FarBuckle ANY cut for roughly a $9 upcharge (the $63 minus $54 difference).","Help run this one"],
-  ["Filet Mignon","6 oz $54 / 10 oz $79","Center cut with almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Finished with rosemary Maldon salt. Guest wants it well done? Offer to butterfly it — cooks faster, stays juicier. Butter by default; the kitchen CAN cook any steak butter-free for a dairy allergy.",""],
+  ["Filet Mignon","6 oz $54 / 10 oz $79","Center cut with almost no marbling — you order it for pure tenderness. At medium rare it practically cuts with a fork. Finished with rosemary Maldon salt. Guest wants it well done? Offer to butterfly it — cooks faster, stays juicier. Butter by default; the kitchen CAN cook any steak butter-free for a dairy allergy. Plated with our balsamic glaze \"M\".",""],
   ["The PD — 15 oz Hand-Cut Filet","$115","On the printed menu — house calls it the PD.",""],
   ["Delmonico Ribeye","16 oz $80","Named for Delmonico's, the old New York steakhouse that made this style famous. Our most marbled prime cut — rich, buttery, beefy fat renders between the cap and the eye with every bite. If a guest wants an old-school steakhouse ribeye, this is it.",""],
   ["Australian Wagyu Filet","6 oz $95 / 10 oz $135","Australian cattle crossbred with Japanese wagyu — even one generation of crossbreeding lifts the marbling way up. Wagyu fat melts at a lower temperature, so it runs juicy even at rare. Just as tender as the prime filet with more richness — the easy level-up for a filet person. Serve rare to med-rare — nudge, don't argue.",""],
@@ -176,7 +179,7 @@ const MENU = {
   ["Carne Asada Nachos","$25","Marinated steak, cheese, pico de gallo, avocado, cilantro sour cream."],
   ["Prime Beef Burger","$23","Bacon, cheddar, lettuce, tomato, onions, aioli, French fries. Comes with ketchup — so does anything that comes with fries, chicken tenders included. Offer house ranch for the fries too; it is the move.",""],
   ["French Dip Egg Rolls","$15","Au jus marinated shaved steak, three-cheese blend, caramelized onions, creamy horseradish."],
-  ["Chicken Parm Sandwich","$24","Fried chicken breast, provolone, tomato diavolo sauce, garlic toasted bun."],
+  ["Chicken Parm Sandwich","$24","Fried chicken breast, provolone, tomato diavolo sauce, grilled garlic toasted bun. Comes with fries and a ramekin of ketchup."],
   ["Tuna Poke","$29","Sushi rice, avocado, mango, seaweed, calamari salad, spicy citrus sauce, wontons."]
  ],
  "Kids Menu":[
@@ -441,6 +444,8 @@ const ALLERGENS = [
  ["Add 2 Scallops","$14",["shellfish"],"Scallops are shellfish."],
  ["Garlic Butter","$6",["dairy","allium"],"Butter (dairy) and garlic (allium)."],
  ["Roasted Mushrooms","$8",["dairy"],"Finished in butter (dairy)."],
+ ["Steak Butter","VERIFY",["dairy"],"Butter based (dairy). The rest of the recipe is not confirmed, so ask the kitchen for any other allergy."],
+ ["Caprese","Banquets",["dairy"],"Fresh mozzarella (dairy). Balsamic glaze on top."],
  ["Crab Oscar","$14",["crab","shellfish","dairy","egg","allium"],"GF."],
  ["Horseradish-Bleu Cheese Crust","$4",["dairy","allium"],""],
  ["Add 5 oz Lobster Tail","$50",["shellfish","dairy"],"GF. Dairy if served with butter."],

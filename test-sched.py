@@ -580,7 +580,7 @@ async def main():
         # every photo key must match a real menu item, or it will never render
         orphan=await pg.evaluate("""(function(){
           const names=new Set(); Object.values(MENU).forEach(a=>a.forEach(i=>names.add(i[0])));
-          [SPECIALS_ON,SPECIALS_ROTATION,SPECIALS_PAST].forEach(a=>a.forEach(i=>names.add(i[0])));
+          [SPECIALS_ON,SPECIALS_ROTATION,SPECIALS_PAST,ENHANCE].forEach(a=>a.forEach(i=>names.add(i[0])));
           return Object.keys(PHOTOS).filter(k=>!names.has(k));})()""")
         if orphan: bad.append(f"PHOTOS keys with no menu item: {orphan}")
         shown=await pg.evaluate("document.querySelectorAll('#p-menu .dishimg').length")

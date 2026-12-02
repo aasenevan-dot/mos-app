@@ -2526,7 +2526,6 @@
  "Justin Isosceles is the Paso Robles Bordeaux-style blend — the bold red for the guest who wants something other than Napa. Groth was last week.": "Justin Isosceles es la mezcla estilo Burdeos de Paso Robles: el tinto potente para el cliente que quiere algo que no sea de Napa. Groth fue la semana pasada.",
  "Which flavor line belongs to Justin Isosceles?": "¿Qué descripción de sabor corresponde a Justin Isosceles?",
  "Dried herbs and vanilla spice are the Justin tell. Cocoa/cedar is Groth, rose petal/blood orange is Gary Farrell, mocha/sweet oak is Caymus Special Selection.": "Hierbas secas y especia de vainilla son la seña de Justin. Cacao/cedro es Groth, pétalo de rosa/naranja sanguina es Gary Farrell, moca/roble dulce es Caymus Special Selection.",
- "Which dish is NOT one of the list's pairings for Justin Isosceles?": "¿Qué plato NO está entre los maridajes de la carta para Justin Isosceles?",
  "Justin is built for the bigger steaks and the short rib — NY Strip, Short Rib Pasta, Delmonico. Stuffed Chicken wants a lighter red like Gary Farrell.": "Justin está hecho para los steaks grandes y el short rib: NY Strip, Short Rib Pasta, Delmonico. El Stuffed Chicken pide un tinto más ligero como Gary Farrell.",
  "Which bottle was LAST week's Wine of the Week?": "¿Qué botella fue el Wine of the Week de la semana PASADA?",
  "Groth Oakville Estate was last week; Justin Isosceles is this week. Guests who liked last week's pour may still ask for it.": "Groth Oakville Estate fue la semana pasada; Justin Isosceles es esta semana. Los clientes a los que les gustó el de la semana pasada todavía pueden pedirlo.",
@@ -2546,7 +2545,6 @@
  "Bold beef and a firm bite, so savory Old World reds work — Muga Rioja or the Laffitte-Laujac Medoc are the Good-tier picks.": "El dry age es sabroso y con notas a nuez, así que van bien los tintos sabrosos del Viejo Mundo: Muga Rioja o el Laffitte-Laujac Medoc son las opciones del nivel Good.",
  "Seafood Tower table wants a Good-tier still white, no bubbles. Which is on the finder?": "Una mesa con Seafood Tower quiere un blanco tranquilo del nivel Good, sin burbujas. ¿Cuál está en el finder?",
  "Chablis is unoaked and mineral — bright, not buttery, which is what raw seafood wants. Macon-Villages and Kim Crawford also qualify.": "El Chablis es sin barrica y mineral: fresco, no mantequilloso, que es lo que pide el marisco crudo. Macon-Villages y Kim Crawford también califican.",
- "Short Rib Pasta and Prime Meatballs, Better-tier bottle. Which is on the finder?": "Short Rib Pasta y Prime Meatballs, botella del nivel Better. ¿Cuál está en el finder?",
  "Savory tomato and cream sauces want acid and spice, not jam — Rhone, Rioja, Tuscany, or Shafer Relentless, not a plush Napa Cab.": "Las salsas sabrosas de tomate y crema piden acidez y especia, no mermelada: Rhone, Rioja, Toscana o Shafer Relentless, no un Cab aterciopelado de Napa.",
  "Guest says Cab is too dry and wants a Better-tier bottle. Finder pick?": "El cliente dice que el Cab es muy seco y quiere una botella del nivel Better. ¿Qué dice el finder?",
  "Those three are the Good tier. Step up to Paraduxx, Chateau Plince Pomerol, or Caymus Napa — Merlot softness with more body.": "Esos tres son del nivel Good. Sube a Paraduxx, Chateau Plince Pomerol o Caymus Napa: la suavidad del Merlot con más cuerpo.",
@@ -4054,5 +4052,12 @@
  "Robert Craig Affinity is the current feature. Sea Smoke Ten was last week's, and Justin Isosceles and Groth were earlier features.": "Robert Craig Affinity es el vino actual. Sea Smoke Ten fue el de la semana pasada, y Justin Isosceles y Groth fueron anteriores.",
  "Robert Craig Affinity is the Napa Cabernet blend: black cherry, currant, plum, cedar and dried herbs. It's the bridge between value Napa and serious Napa.": "Robert Craig Affinity es la mezcla de Cabernet de Napa: cereza negra, grosella, ciruela, cedro y hierbas secas. Es el puente entre el Napa de buen precio y el Napa serio.",
  "Bottle price on Robert Craig Affinity, the wine of the week?": "¿Precio de la botella del Robert Craig Affinity, el vino de la semana?",
- "Robert Craig Affinity is $125. Sea Smoke Ten is $250, Caymus Napa Valley is $155 and Justin Isosceles is $180.": "Robert Craig Affinity cuesta $125. Sea Smoke Ten cuesta $250, Caymus Napa Valley $155 y Justin Isosceles $180."
+ "Robert Craig Affinity is $125. Sea Smoke Ten is $250, Caymus Napa Valley is $155 and Justin Isosceles is $180.": "Robert Craig Affinity cuesta $125. Sea Smoke Ten cuesta $250, Caymus Napa Valley $155 y Justin Isosceles $180.",
+ "Justin Isosceles is the bold red for which guest?": "¿Para qué cliente es el tinto fuerte Justin Isosceles?",
+ "The guest who wants bold but not another Napa Cab": "El cliente que quiere algo fuerte pero no otro Cab de Napa",
+ "The guest who wants a light, chilled red": "El cliente que quiere un tinto ligero y frío",
+ "The guest who wants a crisp, unoaked white": "El cliente que quiere un blanco fresco sin barrica",
+ "The guest who wants a sweet dessert wine": "El cliente que quiere un vino dulce de postre",
+ "A Paso Robles Bordeaux-style blend with black cherry, cassis, dried herbs and vanilla spice. The list pairs it with the NY Strip and the Delmonico.": "Una mezcla estilo Burdeos de Paso Robles con cereza negra, cassis, hierbas secas y especia de vainilla. La carta la marida con el NY Strip y el Delmonico.",
+ "Prime Meatballs and Chicken Parm, Better-tier bottle. Which is on the finder?": "Prime Meatballs y Chicken Parm, botella del nivel Better. ¿Cuál está en el finder?"
 }

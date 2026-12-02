@@ -66,9 +66,9 @@ const FLOORMAP = [
    {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
    {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
    {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
-   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"NE"}
+   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"SE"},
+   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"SE"},
+   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"SE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
    {t:"91", x:84, y:46, shape:"banq", seats:6, seat1:"N"},

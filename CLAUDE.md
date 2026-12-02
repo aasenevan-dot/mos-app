@@ -1291,3 +1291,9 @@ is scoped to `html.dark`, so light mode did not change.
 - Audited in all five accents in dark: every text passes AA and every field edge passes 3:1.
   Light mode's faint form-field edges were already there and were left alone.
 - The two `body.dark` trainer rules were dead (the class lives on html) and were removed.
+
+## 12/2 — Curry 61, 71 and 81 seat 1 is the bottom right (Evan)
+
+Evan: on tables 61, 71 and 81, seat 1 is in the very bottom right. They were `seat1:"NE"`
+since 8/11 and are now `seat1:"SE"` (the bottom right corner as the map is drawn). This
+supersedes the 12/1 note that kept them at NE. test-sched.py pins it.

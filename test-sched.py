@@ -820,7 +820,7 @@ async def main():
             bad.append("seat-1 markers are not labelled 1")
         cur=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['61','71','81'].map(t=>a[t].seat1).join(',');})()""")
-        if cur!="NE,NE,NE": bad.append(f"Curry 61/71/81 seat 1 should be NE, got {cur}")
+        if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
         # lounge booths + Curry wall booths seat 1 on the left; the lounge rounds top-right
         rest=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['103','102','101','203','202','201','53','52','51'].map(t=>t+':'+a[t].seat1).join(' ');})()""")

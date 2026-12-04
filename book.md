@@ -302,10 +302,6 @@ Features go over **before** the full order is taken, every table, every time. Le
 
 **Blackened Creole Salmon — $42.** Faroe Island salmon — raised in cold open water with no antibiotics, richer and firmer than standard salmon. Blackened by default over sweet potato puree with Holy Trinity relish — bell pepper, onion, celery — and remoulade. The kitchen can also broil it or pan sear it plain for a guest who wants it mild.
 
-**Short Rib Pasta — $52.** Prime short rib braised twelve hours in veal demi-glace, pressed clean, laid over orecchiette in a light vermouth cream — shallot, fennel, garlic, thyme. The little pasta cups are built to hold that sauce.
-
-**Stuffed Chicken Breast — $38.** Stuffed with cream cheese, goat cheese, Parmesan, and white cheddar under a creamy herb sauce. Very sauce-driven, and the go-to for anyone skipping red meat. A halal option is noted on this one.
-
 **Twin South African Lobster Tails — $100.** Two 5 oz cold-water tails. The why: colder water means lobsters shed their shells less often, which keeps the meat more tender and sweeter. Old Bay and lemon, steamed, charred lemon on the plate. Service: light the butter warmer with the clarified garlic butter and set a cocktail fork to the right of the silverware.
 
 ## Accessories — the sides

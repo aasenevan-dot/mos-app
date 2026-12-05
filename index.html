@@ -866,7 +866,7 @@ body{overflow-wrap:break-word}
   .flip .back{display:block}
   details.acc{display:block}
   details.acc>.accbody{display:block}
-  .panel.on::after{content:"Mo's — updated 12/1/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
+  .panel.on::after{content:"Mo's — updated 12/5/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
 }
 .qprog{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:2px 0 12px}
 .qprog i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s ease}
@@ -8116,12 +8116,17 @@ const FLOOR=[
           Seat 1 usually faces the front door; number clockwise from there.
           Tables 11 to 14 are horizontal booths: seat 1 is the bottom right corner (SE).
           New Lounge 101 to 103: seat 1 is the right side (E).
+          Booths 41 to 43 and 101 to 103 seat 3: the wall side has no seat 4.
+          Lounge rounds 201 to 203 are six tops.
+          Curry 51 to 53 run out from the left wall: two seats on each long side, none on the
+          wall end, seat 1 on the top side next to the wall (NW), seat 2 to its right.
+          Smockton 91 is an eight top; 91B is a two top with seat 1 on the right (E).
    ============ */
 const FLOORMAP = [
  {room:"Main", sub:"the room you are in most nights", tables:[
-   {t:"43", x:33, y:13, shape:"b", seats:4, seat1:"W"},
-   {t:"42", x:55, y:13, shape:"b", seats:4, seat1:"W"},
-   {t:"41", x:77, y:13, shape:"b", seats:4, seat1:"W"},
+   {t:"43", x:33, y:13, shape:"b", seats:3, seat1:"W"},
+   {t:"42", x:55, y:13, shape:"b", seats:3, seat1:"W"},
+   {t:"41", x:77, y:13, shape:"b", seats:3, seat1:"W"},
    {t:"32", x:47, y:37, shape:"d", seats:4, seat1:"NE"},
    {t:"31", x:66, y:37, shape:"d", seats:4, seat1:"NE"},
    {t:"100", lbl:"Vault", x:13.5, y:57, shape:"vault", seats:15, seat1:"SE",
@@ -8150,19 +8155,19 @@ const FLOORMAP = [
    {t:"B11", x:74, y:44, shape:"bar", seats:1},
    {t:"B12", x:81, y:50, shape:"bar", seats:1},{t:"B13", x:81, y:56, shape:"bar", seats:1},
    {t:"B14", x:81, y:62, shape:"bar", seats:1},
-   {t:"203", x:26, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"202", x:44, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"201", x:62, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"103", x:28, y:84, shape:"b", seats:4, seat1:"E"},
-   {t:"102", x:48, y:84, shape:"b", seats:4, seat1:"E"},
-   {t:"101", x:68, y:84, shape:"b", seats:4, seat1:"E"}
+   {t:"203", x:26, y:63, shape:"r", seats:6, seat1:"NE"},
+   {t:"202", x:44, y:63, shape:"r", seats:6, seat1:"NE"},
+   {t:"201", x:62, y:63, shape:"r", seats:6, seat1:"NE"},
+   {t:"103", x:28, y:84, shape:"b", seats:3, seat1:"E"},
+   {t:"102", x:48, y:84, shape:"b", seats:3, seat1:"E"},
+   {t:"101", x:68, y:84, shape:"b", seats:3, seat1:"E"}
  ]},
  {room:"The Curry", sub:"semi-private — 72 seated, 125 cocktail", tables:[
    {t:"65", x:44, y:10, shape:"b", seats:4, seat1:"W"},
    {t:"84", x:62, y:10, shape:"b", seats:4, seat1:"NW"},
-   {t:"53", x:14, y:34, shape:"bv", seats:4, seat1:"W"},
-   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"W"},
-   {t:"51", x:14, y:70, shape:"bv", seats:4, seat1:"W"},
+   {t:"53", x:14, y:34, shape:"b", seats:4, seat1:"NW"},
+   {t:"52", x:14, y:52, shape:"b", seats:4, seat1:"NW"},
+   {t:"51", x:14, y:70, shape:"b", seats:4, seat1:"NW"},
    {t:"64", x:40, y:34, shape:"d", seats:4, seat1:"NE"},
    {t:"63", x:40, y:52, shape:"d", seats:4, seat1:"NE"},
    {t:"62", x:40, y:70, shape:"d", seats:4, seat1:"NE"},
@@ -8171,12 +8176,12 @@ const FLOORMAP = [
    {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
    {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
    {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
-   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"NE"}
+   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"SE"},
+   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"SE"},
+   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"SE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
-   {t:"91", x:84, y:46, shape:"banq", seats:6, seat1:"N"},
+   {t:"91", x:84, y:46, shape:"banq", seats:8, seat1:"N"},
    {t:"96", x:18, y:33, shape:"d", seats:4, seat1:"NE"},
    {t:"97", x:35, y:33, shape:"d", seats:4, seat1:"NE"},
    {t:"98", x:52, y:33, shape:"d", seats:4, seat1:"NE"},
@@ -8185,7 +8190,7 @@ const FLOORMAP = [
    {t:"94", x:35, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"93", x:52, y:60, shape:"d", seats:4, seat1:"NE"},
    {t:"92", x:69, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"91B", x:18, y:85, shape:"sq", seats:4, seat1:"N"}
+   {t:"91B", x:18, y:85, shape:"sq", seats:2, seat1:"E"}
  ]},
 ];
 
@@ -11346,7 +11351,7 @@ function build(){
       <li>The old Kristen Sundae was named for a former owner's wife.</li></ul>`)}
 
     <div class="sechead"><h2>About this app</h2><span>read once</span></div>
-    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>12/1/2026</b>.</div>
+    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>12/5/2026</b>.</div>
     </div>`;
 
   /* ---------- VOCABULARY ---------- */

@@ -804,10 +804,11 @@ async def main():
         want={"b43":"W","b42":"W","b41":"W","s11":"b","d11":"SE","s14":"b","d14":"SE",
               "c65":"W","c84":"NW","b91":"N"}
         if seats!=want: bad.append(f"seat-1 / shapes wrong: {seats} != {want}")
-        # 12/1 (Evan): 51-53 and 61/71/81 stand vertical, 82/83 are square two tops, 91B is a square
+        # 12/1 (Evan): 61/71/81 stand vertical, 82/83 are square two tops, 91B is a square
+        # 12/5 (Evan): 51-53 run out from the wall (horizontal), 91B is a two top
         shp=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['51','52','53','61','71','81','82','83','91B'].map(t=>t+':'+a[t].shape+a[t].seats).join(' ');})()""")
-        wshp="51:bv4 52:bv4 53:bv4 61:bv4 71:bv4 81:bv4 82:sq2 83:sq2 91B:sq4"
+        wshp="51:b4 52:b4 53:b4 61:bv4 71:bv4 81:bv4 82:sq2 83:sq2 91B:sq2"
         if shp!=wshp: bad.append(f"Curry/Smockton shapes wrong:\n      {shp}\n      {wshp}")
         # an earlier block picked table 74, which leaves the plan on The Curry -- pin the
         # room rather than inheriting whatever the last assertion happened to leave selected
@@ -820,11 +821,16 @@ async def main():
             bad.append("seat-1 markers are not labelled 1")
         cur=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['61','71','81'].map(t=>a[t].seat1).join(',');})()""")
-        if cur!="NE,NE,NE": bad.append(f"Curry 61/71/81 seat 1 should be NE, got {cur}")
+        if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
+        # 12/5 (Evan): booths 41-43 and 101-103 have no seat 4; lounge rounds 201-203 are six tops
+        cnt=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
+          return ['41','42','43','101','102','103','201','202','203','91','91B'].map(t=>t+':'+a[t].seats).join(' ')+' 91B:'+a['91B'].seat1;})()""")
+        wcnt="41:3 42:3 43:3 101:3 102:3 103:3 201:6 202:6 203:6 91:8 91B:2 91B:E"
+        if cnt!=wcnt: bad.append(f"booth / lounge round seat counts wrong:\n      {cnt}\n      {wcnt}")
         # lounge booths + Curry wall booths seat 1 on the left; the lounge rounds top-right
         rest=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['103','102','101','203','202','201','53','52','51'].map(t=>t+':'+a[t].seat1).join(' ');})()""")
-        want="103:E 102:E 101:E 203:NE 202:NE 201:NE 53:W 52:W 51:W"
+        want="103:E 102:E 101:E 203:NE 202:NE 201:NE 53:NW 52:NW 51:NW"
         if rest!=want: bad.append(f"lounge/Curry seat 1 wrong:\n      {rest}\n      {want}")
         if not await pg.evaluate("MERGEABLE.some(m=>m.id==='65+84')"): bad.append("65+84 not pushable")
         if not await pg.evaluate("MERGEABLE.some(m=>m.id==='51+52')"): bad.append("51+52 not pushable")

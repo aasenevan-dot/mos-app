@@ -1317,3 +1317,18 @@ booth seats on the booth's sides in 90 degree steps, so a 3 seat booth keeps its
 - **91B is a two top**, seat 1 on the right (`seats:2, seat1:"E"`). Supersedes the 12/1 N note.
 - **91 is an eight top** (`seats:8`).
 - test-sched.py pins all of it.
+
+## 12/5 later — Main and Curry table shapes (Evan)
+
+PR 34 (above) is merged. Evan's next round, all in `build/5h-data-floormap.js`:
+- **Curry 51 to 53 turned 90 degrees left** from the PR 34 drawing: `bv`, wall end at the bottom,
+  seat 1 at the bottom of the left side (`SW`), 2 above it, 3 and 4 down the right side.
+- **Curry 65 and 84 are five-tops** against one booth on the back wall. They carry a `pos` array
+  (seats in clockwise order; NW/NE/SE/SW = the two spots on a long side, E/W = an end) and a `note`.
+  65: 1 and 2 on the booth, 3 and 4 facing, 5 the left end, nobody on the right end.
+  84: 1 and 2 on the booth, 3 the booth seat on the right end, 4 and 5 facing. Our read of his
+  voice note; check with him before treating it as final.
+- **Main 21 is round**, **22 and 23 are rectangles** (`b` with `kind:"Four-top"`, two per long side,
+  seat 1 top right), **24 and Curry 73 are six-tops** (kept as diamonds), **31 and 32 are square
+  two-tops** (`sq`, seat 1 N, matching 82 and 83).
+- `kind` on a table overrides its label in the detail panel; a diamond only says "Four-top" when it seats 4.

@@ -2293,8 +2293,8 @@ function fpDetail(){
     box.innerHTML=`<div class="meta">${esc(room.sub)} &middot; ${room.tables.length} tables. Tap any table to seat it, see who has it, and find seat 1.</div>`;
     return;
   }
-  const SHAPE={d:"Four-top",b:"Booth",bv:"Booth",r:"Round",bar:"Bar seat",banq:"Banquette",vault:"Private room"};
-  const kind=f.merged?"Pushed together":(SHAPE[f.tb.shape]||f.tb.shape);
+  const SHAPE={d:"Table",sq:"Square table",b:"Booth",bv:"Booth",r:"Round",bar:"Bar seat",banq:"Banquette",vault:"Private room"};
+  const kind=f.merged?"Pushed together":(f.tb.kind||(f.tb.shape==="d"&&f.tb.seats===4?"Four-top":(SHAPE[f.tb.shape]||f.tb.shape)));
   if(!f.merged&&f.tb.lbl)f.label=f.tb.lbl;
   const sec=fpSectionOf(f.merged?f.g.a.t:f.tb.t);
   const ring=fpSeatRing({seat1:f.seat1,seats:f.seats});

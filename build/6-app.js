@@ -2106,7 +2106,7 @@ function dishPic(name){
 /* ---------- INTERACTIVE FLOOR PLAN ----------
    Rendered from FLOORMAP (positions) + SECTIONS (who has what tonight). Edit
    SECTIONS and the plan recolours — that is the daily update, no code change. */
-var FPROOM, FPSEL, FPSHOWSEC, FPMERGED, FPPARTY, FPWHO, FPDAY;
+var FPROOM, FPSEL, FPSHOWSEC, FPMERGED, FPPARTY, FPWHO, FPDAY, FPALLSEATS;
 var FPSENT, FPJOINED, FPINCOMING, FPSHAREMSG;
 var FPCOLORS=["#7A2E26","#1F6B4F","#2F5D8A","#8A5A12","#6B3E7A","#0F6E70","#9B4A2F","#4A6B1F","#7A2050","#3D5A80"];
 /* What the floor typed in tonight — merges, parties, who has which section. Kept in
@@ -2233,6 +2233,65 @@ function fpSeatDot(key,cx,cy,rx,ry,dir){
   const v=FPDIRV[dir]; if(!v)return "";
   return `<i class="fpseat1${FPSEL===key?" sel":""}" style="left:${(cx+v[0]*rx).toFixed(2)}%;top:${(cy+v[1]*ry).toFixed(2)}%" title="Seat 1" aria-label="Seat 1">1</i>`;
 }
+/* Every seat around a table, for the "Show all seat numbers" switch. Worked in stage-width
+   units (the stage is 100 wide and 92 tall), clockwise from seat 1, the same way the
+   printed plan places them. Returns [x%,y%] pairs. */
+var FPFOOT={d:[9.5,9.5],sq:[9,9],b:[13,7.36],bv:[8,11.96],r:[9,9],bar:[5.4,5.4],banq:[8,20.24],vault:[13,18.4]};
+var FPANG={E:0,SE:45,S:90,SW:135,W:180,NW:225,N:270,NE:315};
+function fpSeatSpots(tb){
+  if(!tb.seat1||tb.seats<2||tb.shape==="bar")return [];
+  const G=2.5, f=FPFOOT[tb.shape]||[9,9], w=f[0], h=f[1], cx=tb.x, cy=tb.y*0.92, out=[];
+  const T=cy-h/2-G, B=cy+h/2+G, L=cx-w/2-G, R=cx+w/2+G;
+  const pct=p=>[p[0],p[1]/0.92];
+  if(tb.shape==="vault"){
+    const segs=[[[R,B],[L,B]],[[L,B],[L,T]],[[L,T],[R,T]]];
+    const lens=segs.map(sg=>Math.hypot(sg[1][0]-sg[0][0],sg[1][1]-sg[0][1])), tot=lens.reduce((a,b)=>a+b,0);
+    for(let i=0;i<tb.seats;i++){
+      let d=tot*i/(tb.seats-1), k=0;
+      while(k<segs.length-1&&d>lens[k]){d-=lens[k];k++;}
+      const p=segs[k][0], q=segs[k][1], t=d/lens[k];
+      out.push(pct([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]));
+    }
+    return out;
+  }
+  if(tb.shape==="banq"&&tb.seats===8&&tb.seat1==="N"){
+    const ys=[-h/3.4,0,h/3.4];
+    out.push([cx,T]); ys.forEach(y=>out.push([R,cy+y])); out.push([cx,B]);
+    ys.slice().reverse().forEach(y=>out.push([L,cy+y]));
+    return out.map(pct);
+  }
+  const P=tb.shape==="b"?{NE:[cx+w/4,T],SE:[cx+w/4,B],SW:[cx-w/4,B],NW:[cx-w/4,T],E:[R,cy],W:[L,cy],N:[cx,T],S:[cx,B]}
+                        :{NE:[R,cy-h/4],SE:[R,cy+h/4],SW:[L,cy+h/4],NW:[L,cy-h/4],E:[R,cy],W:[L,cy],N:[cx,T],S:[cx,B]};
+  /* booths stand close end to end, so their end seats sit tighter to the table */
+  const g2=G-1;
+  if(tb.shape==="b"){P.E=[R-g2,cy];P.W=[L+g2,cy];} else if(tb.shape==="bv"){P.N=[cx,T+g2];P.S=[cx,B-g2];}
+  if(tb.pos&&(tb.shape==="b"||tb.shape==="bv"))return tb.pos.map(k=>pct(P[k]));
+  if((tb.shape==="b"||tb.shape==="bv")&&tb.seats===4&&tb.seat1.length===2){
+    const ord=["NE","SE","SW","NW"], k=ord.indexOf(tb.seat1);
+    for(let i=0;i<4;i++)out.push(pct(P[ord[(k+i)%4]]));
+    return out;
+  }
+  if((tb.shape==="b"||tb.shape==="bv")&&P[tb.seat1]&&tb.seat1.length===1){
+    const ord=["N","E","S","W"], k=ord.indexOf(tb.seat1), st=tb.seats===2?2:1;
+    for(let i=0;i<tb.seats;i++)out.push(pct(P[ord[(k+i*st)%4]]));
+    return out;
+  }
+  const a0=FPANG[tb.seat1]; if(a0==null)return [];
+  const rect=tb.shape==="b"||tb.shape==="bv"||tb.shape==="sq";
+  const step=rect?(tb.seats===2?180:90):360/tb.seats;
+  for(let i=0;i<tb.seats;i++){
+    const a=(a0+i*step)*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
+    let e;
+    if(tb.shape==="d")e=(w*Math.SQRT2/2)/(c+s);
+    else if(tb.shape==="r")e=w/2;
+    else e=Math.min(c>1e-9?(w/2)/c:1e9, s>1e-9?(h/2)/s:1e9);
+    out.push(pct([cx+Math.cos(a)*(e+G), cy+Math.sin(a)*(e+G)]));
+  }
+  return out;
+}
+function fpAllSeats(tb){
+  return fpSeatSpots(tb).map((p,i)=>`<i class="${i===0?"fpseat1":"fpseatn"}${FPSEL===tb.t?" sel":""}" style="left:${p[0].toFixed(2)}%;top:${p[1].toFixed(2)}%" aria-label="Seat ${i+1}">${i+1}</i>`).join("");
+}
 function fpBadge(key,cx,cy,h){
   const pt=(FPPARTY||{})[key]; if(!pt)return "";
   const label=[pt.t||"",pt.n?pt.n+" top":""].filter(Boolean).join(" · ");
@@ -2252,7 +2311,8 @@ function renderFloor(){
     const bg=sec?`background:${FPCOLORS[sec.i%FPCOLORS.length]}`:"";
     const seated=(FPPARTY||{})[tb.t]?" seated":"";
     const r=FPRAD[tb.shape];
-    const dot=(r&&tb.seats>1&&tb.shape!=="bar")?fpSeatDot(tb.t,tb.x,tb.y,r[0],r[1],tb.seat1):"";
+    const all=FPALLSEATS?fpAllSeats(tb):"";
+    const dot=all||((r&&tb.seats>1&&tb.shape!=="bar")?fpSeatDot(tb.t,tb.x,tb.y,r[0],r[1],tb.seat1):"");
     const sz=FPSZ[tb.shape]||[9,9];
     return `<div class="fptable ${tb.shape}${FPSEL===tb.t?" sel":""}${seated}" style="left:${tb.x}%;top:${tb.y}%;${bg}"
       onclick="fpPick('${tb.t}')" role="button" aria-label="Table ${esc(tb.lbl||tb.t)}"><span>${esc(tb.lbl||tb.t)}</span></div>${dot}${fpBadge(tb.t,tb.x,tb.y,sz[1])}`;
@@ -2273,6 +2333,7 @@ function renderFloor(){
     `<button class="${i===FPROOM?"on":""}" onclick="fpRoom(${i})">${esc(r.room)}</button>`).join("");
   $("#fpLegend").innerHTML=(typeof SECTIONS==="undefined")?"":
     `<button class="${FPSHOWSEC?"on":""}" onclick="fpToggleSections()">${FPSHOWSEC?"Hide sections":"Show tonight's sections"}</button>`+
+    `<button id="fpSeatsT" class="${FPALLSEATS?"on":""}" onclick="fpToggleSeats()">${FPALLSEATS?"Show seat 1 only":"Show all seat numbers"}</button>`+
     (FPSHOWSEC?SECTIONS.map((s,i)=>{const w=fpWhoOf(i);
       return `<button onclick="fpPick('${fpKey(s.tables[0])}')"><span class="sw" style="background:${FPCOLORS[i%FPCOLORS.length]}"></span>${esc(s.name||"")}${w?' <i style="font-style:normal;color:var(--dim)">'+esc(w)+'</i>':""}</button>`;}).join(""):"");
   fpDetail(); fpBook(); fpWhoBox(); fpShareBox();
@@ -2633,6 +2694,7 @@ function fpPick(t){
 }
 function fpRoom(i){ FPROOM=i; FPSEL=null; renderFloor(); }
 function fpToggleSections(){ FPSHOWSEC=!FPSHOWSEC; renderFloor(); }
+function fpToggleSeats(){ FPALLSEATS=!FPALLSEATS; renderFloor(); }
 
 function openFloor(name){
   const r=(typeof FLOOR!=="undefined"?FLOOR:[]).find(x=>x.n===name); if(!r)return;

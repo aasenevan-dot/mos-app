@@ -601,6 +601,15 @@ html.dark .fpseats i{background:rgba(var(--acc-rgb),.16);border-color:rgba(var(-
 .fpseat1.sel{background:var(--brand);border-color:var(--gold2);width:6.4%;font-size:11.5px}
 html.dark .fpseat1{background:var(--gold2);color:#20140F;border-color:var(--card)}
 html.dark .fpseat1.sel{background:var(--gold);color:#20140F;border-color:var(--txt)}
+/* every other seat, shown only when "Show all seat numbers" is on: smaller and quieter than seat 1 */
+.fpseatn{position:absolute;transform:translate(-50%,-50%);width:4.2%;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--card);color:var(--gold);border:1.5px solid var(--gold);
+  font-style:normal;font-weight:800;font-size:8.5px;line-height:1;letter-spacing:0;
+  pointer-events:none;z-index:2}
+html.dark .fpseatn{background:var(--card2);color:var(--gold2);border-color:var(--gold2)}
+.fpseatn.sel{background:var(--gold);color:#FFF8EF;border-color:var(--cream)}
+html.dark .fpseatn.sel{background:var(--gold2);color:#20140F;border-color:var(--card)}
 .fplegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .fplegend button{border:1px solid var(--line);background:var(--card);border-radius:999px;
   padding:4px 10px;font-size:11.5px;color:var(--txt);cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -1174,6 +1183,7 @@ details.wrow[open]>summary:after{transform:rotate(225deg);margin-top:11px}
 .fptable.sq{height:0;padding-bottom:9%}
 .fptable.bar{height:0;padding-bottom:5.4%}
 .fpseat1{height:0;padding-bottom:5.2%}
+.fpseatn{height:0;padding-bottom:4.2%}
 }
 /* ---------- SAFE AREAS (12/1 quality pass) ----------
    viewport-fit=cover lets the page run under the notch, the Dynamic Island and the home

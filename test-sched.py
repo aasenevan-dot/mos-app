@@ -802,7 +802,7 @@ async def main():
                   s11:a['11'].shape,d11:a['11'].seat1,s14:a['14'].shape,d14:a['14'].seat1,
                   c65:a['65'].seat1,c84:a['84'].seat1,b91:a['91'].seat1};})()""")
         want={"b43":"W","b42":"W","b41":"W","s11":"b","d11":"SE","s14":"b","d14":"SE",
-              "c65":"NW","c84":"NW","b91":"N"}
+              "c65":"W","c84":"NW","b91":"N"}
         if seats!=want: bad.append(f"seat-1 / shapes wrong: {seats} != {want}")
         # 12/1 (Evan): 61/71/81 stand vertical, 82/83 are square two tops, 91B is a square
         # 12/5 (Evan): 51-53 turned back upright with seat 1 bottom left (SW), 91B is a two top
@@ -819,6 +819,18 @@ async def main():
         # which chair, and that is the only thing anybody is looking at it for
         if not await pg.evaluate("[...document.querySelectorAll('#fpStage .fpseat1')].every(e=>e.textContent==='1')"):
             bad.append("seat-1 markers are not labelled 1")
+        # 12/5 (Evan): only seat 1 shows by default; "Show all seat numbers" draws the rest,
+        # numbered from 1 around every table, and switching it off goes back to seat 1 only
+        sv=await pg.evaluate("""(()=>{const q=s=>document.querySelectorAll('#fpStage '+s).length;
+          const off=[q('.fpseat1'),q('.fpseatn')]; fpToggleSeats(); const on=[q('.fpseat1'),q('.fpseatn')];
+          const lbl=document.getElementById('fpSeatsT').textContent;
+          const tot=FLOORMAP[0].tables.reduce((a,t)=>a+t.seats,0);
+          const n=[...document.querySelectorAll('#fpStage .fpseat1,#fpStage .fpseatn')].map(e=>+e.textContent);
+          fpToggleSeats(); return {off,on,lbl,tot,max:Math.max.apply(0,n),back:[q('.fpseat1'),q('.fpseatn')]};})()""")
+        if sv["off"]!=[14,0]: bad.append(f"seat numbers should be hidden by default, saw {sv['off']}")
+        if sv["on"][0]!=14 or sv["on"][0]+sv["on"][1]!=sv["tot"]: bad.append(f"Show all seat numbers should draw {sv['tot']} seats on Main, drew {sv['on']}")
+        if sv["max"]!=15 or sv["lbl"]!="Show seat 1 only": bad.append(f"all-seats toggle wrong: {sv}")
+        if sv["back"]!=[14,0]: bad.append(f"turning seat numbers off should leave seat 1 only, saw {sv['back']}")
         cur=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['61','71','81'].map(t=>a[t].seat1).join(',');})()""")
         if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
@@ -827,10 +839,10 @@ async def main():
           return ['41','42','43','101','102','103','201','202','203','91','91B'].map(t=>t+':'+a[t].seats).join(' ')+' 91B:'+a['91B'].seat1;})()""")
         wcnt="41:3 42:3 43:3 101:3 102:3 103:3 201:6 202:6 203:6 91:8 91B:2 91B:E"
         if cnt!=wcnt: bad.append(f"booth / lounge round seat counts wrong:\n      {cnt}\n      {wcnt}")
-        # 12/5 later (Evan): Main 21 round, 22-23 rectangles, 24 and 73 six-tops, 31-32 square two-tops, 65 and 84 five-tops
+        # 12/5 later (Evan): Main 21 and 24 round six-tops, 22-23 rectangles, 73 a round six-top, 31-32 square two-tops, 65 and 84 five-tops
         m5=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['21','22','23','24','31','32','73','65','84'].map(t=>t+':'+a[t].shape+a[t].seats).join(' ')+' 65:'+a['65'].pos.join('-')+' 84:'+a['84'].pos.join('-');})()""")
-        w5="21:r4 22:b4 23:b4 24:d6 31:sq2 32:sq2 73:d6 65:b5 84:b5 65:NW-NE-SE-SW-W 84:NW-NE-E-SE-SW"
+        w5="21:r6 22:b4 23:b4 24:r6 31:sq2 32:sq2 73:r6 65:b5 84:b5 65:W-NW-NE-SE-SW 84:NW-NE-E-SE-SW"
         if m5!=w5: bad.append(f"12/5 table shapes wrong:\n      {m5}\n      {w5}")
         # lounge booths + Curry wall booths seat 1 on the left; the lounge rounds top-right
         rest=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));

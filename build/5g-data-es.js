@@ -724,3 +724,4 @@ Object.assign(ES,{
 "We are closed Christmas Day, Friday 12/25.": "Cerramos el día de Navidad, viernes 12/25.",
 "Steve Honeycutt · 7 pm": "Steve Honeycutt · 7 pm"
 });
+Object.assign(ES,{"Show all seat numbers":"Mostrar todos los asientos","Show seat 1 only":"Mostrar solo el asiento 1"});

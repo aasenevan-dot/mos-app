@@ -17,8 +17,8 @@
           seat 1 at the bottom of the left side (SW), seat 2 above it, then 3 and 4 down the right.
           Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
           clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
-          Main 21 is round, 22 and 23 are rectangles seating two per long side, 24 and Curry 73
-          are six-tops, 31 and 32 are square two-tops. `kind` overrides the table's label.
+          Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round
+          six-top, 31 and 32 are square two-tops. `kind` overrides the table's label.
           Smockton 91 is an eight top; 91B is a two top with seat 1 on the right (E).
    ============ */
 const FLOORMAP = [
@@ -30,10 +30,10 @@ const FLOORMAP = [
    {t:"31", x:66, y:37, shape:"sq", seats:2, seat1:"N"},
    {t:"100", lbl:"Vault", x:13.5, y:57, shape:"vault", seats:15, seat1:"SE",
     note:"The private room. Seats horseshoe clockwise from seat 1 at the bottom right — the entrance side is a door, so nobody sits there."},
-   {t:"24", x:31, y:57, shape:"d", seats:6, seat1:"NE"},
+   {t:"24", x:31, y:57, shape:"r", seats:6, seat1:"NE"},
    {t:"23", x:47, y:57, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
    {t:"22", x:66, y:57, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
-   {t:"21", x:85, y:57, shape:"r", seats:4, seat1:"NE"},
+   {t:"21", x:85, y:57, shape:"r", seats:6, seat1:"NE"},
    {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SE"},
    {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SE"},
    {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SE"},
@@ -57,13 +57,13 @@ const FLOORMAP = [
    {t:"203", x:26, y:63, shape:"r", seats:6, seat1:"NE"},
    {t:"202", x:44, y:63, shape:"r", seats:6, seat1:"NE"},
    {t:"201", x:62, y:63, shape:"r", seats:6, seat1:"NE"},
-   {t:"103", x:28, y:84, shape:"b", seats:3, seat1:"E"},
+   {t:"103", x:26, y:84, shape:"b", seats:3, seat1:"E"},
    {t:"102", x:48, y:84, shape:"b", seats:3, seat1:"E"},
-   {t:"101", x:68, y:84, shape:"b", seats:3, seat1:"E"}
+   {t:"101", x:70, y:84, shape:"b", seats:3, seat1:"E"}
  ]},
  {room:"The Curry", sub:"semi-private — 72 seated, 125 cocktail", tables:[
-   {t:"65", x:44, y:10, shape:"b", seats:5, seat1:"NW", pos:["NW","NE","SE","SW","W"],
-    note:"Five-top. Seats 1 and 2 are on the booth along the back wall, 3 and 4 face them, 5 is the left end. Nobody sits at the right end."},
+   {t:"65", x:44, y:10, shape:"b", seats:5, seat1:"W", pos:["W","NW","NE","SE","SW"],
+    note:"Five-top. Seat 1 is the left end, 2 and 3 are on the booth along the back wall, 4 and 5 face them. Nobody sits at the right end."},
    {t:"84", x:62, y:10, shape:"b", seats:5, seat1:"NW", pos:["NW","NE","E","SE","SW"],
     note:"Five-top. Seats 1 and 2 are on the booth along the back wall, 3 is the booth seat on the right end, 4 and 5 face the wall."},
    {t:"53", x:14, y:34, shape:"bv", seats:4, seat1:"SW"},
@@ -73,7 +73,7 @@ const FLOORMAP = [
    {t:"63", x:40, y:52, shape:"d", seats:4, seat1:"NE"},
    {t:"62", x:40, y:70, shape:"d", seats:4, seat1:"NE"},
    {t:"74", x:63, y:31, shape:"d", seats:4, seat1:"NE"},
-   {t:"73", x:63, y:50, shape:"d", seats:6, seat1:"NE"},
+   {t:"73", x:63, y:50, shape:"r", seats:6, seat1:"NE"},
    {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
    {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
    {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
@@ -82,7 +82,7 @@ const FLOORMAP = [
    {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"SE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
-   {t:"91", x:84, y:46, shape:"banq", seats:8, seat1:"N"},
+   {t:"91", x:87, y:46, shape:"banq", seats:8, seat1:"N"},
    {t:"96", x:18, y:33, shape:"d", seats:4, seat1:"NE"},
    {t:"97", x:35, y:33, shape:"d", seats:4, seat1:"NE"},
    {t:"98", x:52, y:33, shape:"d", seats:4, seat1:"NE"},

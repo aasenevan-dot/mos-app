@@ -30,7 +30,7 @@ const FLOORMAP = [
    {t:"31", x:66, y:37, shape:"sq", seats:2, seat1:"N"},
    {t:"100", lbl:"Vault", x:13.5, y:57, shape:"vault", seats:15, seat1:"SE",
     note:"The private room. Seats horseshoe clockwise from seat 1 at the bottom right — the entrance side is a door, so nobody sits there."},
-   {t:"24", x:28, y:57, shape:"d", seats:6, seat1:"NE"},
+   {t:"24", x:31, y:57, shape:"d", seats:6, seat1:"NE"},
    {t:"23", x:47, y:57, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
    {t:"22", x:66, y:57, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
    {t:"21", x:85, y:57, shape:"r", seats:4, seat1:"NE"},

@@ -1297,3 +1297,23 @@ is scoped to `html.dark`, so light mode did not change.
 Evan: on tables 61, 71 and 81, seat 1 is in the very bottom right. They were `seat1:"NE"`
 since 8/11 and are now `seat1:"SE"` (the bottom right corner as the map is drawn). This
 supersedes the 12/1 note that kept them at NE. test-sched.py pins it.
+
+## 12/5 — booth seat counts and the lounge six tops (Evan)
+
+Main booths 41, 42, 43 and New Lounge booths 101, 102, 103 have no seat 4 (the wall side), so
+they are `seats:3`. Seat 1 is unchanged (W on 41 to 43, E on 101 to 103) and the three seats run
+clockwise from it. Lounge rounds 201, 202, 203 are six tops now (`seats:6`, Evan: "typically five
+or six", make them six). test-sched.py pins all nine counts. The printable floor plan PDF places
+booth seats on the booth's sides in 90 degree steps, so a 3 seat booth keeps its seats where the
+4 seat one had them and just drops the wall seat.
+
+## 12/5 — Curry 51 to 53, Smockton 91 and 91B (Evan)
+
+- **51, 52, 53 run out from the left wall now** (`shape:"b"`, horizontal). There is a wall behind
+  seat 1, so nobody sits on the wall end. Two seats on each long side: seat 1 on the top side
+  next to the wall (`seat1:"NW"`), seat 2 to its right, then 3 and 4 on the bottom side going
+  clockwise. This supersedes the 12/1 note that stood them vertical with seat 1 on the W side.
+  It is our read of Evan's voice note; he may correct it.
+- **91B is a two top**, seat 1 on the right (`seats:2, seat1:"E"`). Supersedes the 12/1 N note.
+- **91 is an eight top** (`seats:8`).
+- test-sched.py pins all of it.

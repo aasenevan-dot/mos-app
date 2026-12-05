@@ -1353,3 +1353,8 @@ PR 34 (above) is merged. Evan's next round, all in `build/5h-data-floormap.js`:
   53 level with 101, the walk up by 51 to 53, and the entryway between the Smockton and the
   Curry's back wall (behind 65 and 84). The door on the right as you walk in leads to the
   Smockton. Which wall the front door is on is our read; ask Evan.
+- **No "most nights" line on Main** (Evan 12/5). The Main room's subtitle is "the main dining room"
+  in both floor files, mkfloor.py and the Spanish map. test-sched.py fails if it comes back.
+- **Print PDF** (Evan 12/5, for work): room pages carry only the room name, seat total and the map,
+  as big as the page allows. Front of House has rooms and tables only, no entryway, door or
+  directions text. Saved as 2026-12-05-mos-floor-plan-print-v2.pdf next to mkfloorpdf.js.

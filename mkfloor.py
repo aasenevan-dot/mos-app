@@ -10,7 +10,7 @@ from PIL import Image, ImageOps
 
 SRC = pathlib.Path("/private/tmp/claude-501/-Users-evanaasen-Desktop-Claude-Cowork/9793b677-1c60-48b5-ab52-a376d8af98f7/scratchpad/floor")
 ROOMS = [
-    ("Main", "IMG_5977", "the dining room you are on most nights",
+    ("Main", "IMG_5977", "the main dining room",
      [("Booths along the back wall", ["41","42","43"]),
       ("Four-tops, middle row",      ["31","32"]),
       ("Four-tops, front row",       ["21","22","23","24"]),

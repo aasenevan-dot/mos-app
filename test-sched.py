@@ -819,6 +819,9 @@ async def main():
         # which chair, and that is the only thing anybody is looking at it for
         if not await pg.evaluate("[...document.querySelectorAll('#fpStage .fpseat1')].every(e=>e.textContent==='1')"):
             bad.append("seat-1 markers are not labelled 1")
+        # 12/5 (Evan): no "most nights" line on any room in the app
+        if await pg.evaluate("document.documentElement.innerHTML.includes('most nights') && /room you are (in|on) most nights/.test(document.documentElement.innerHTML)"):
+            bad.append("a room still says it is the room you are in most nights")
         # 12/5 (Evan): only seat 1 shows by default; "Show all seat numbers" draws the rest,
         # numbered from 1 around every table, and switching it off goes back to seat 1 only
         sv=await pg.evaluate("""(()=>{const q=s=>document.querySelectorAll('#fpStage '+s).length;

@@ -22,7 +22,7 @@
           Smockton 91 is an eight top; 91B is a two top with seat 1 on the right (E).
    ============ */
 const FLOORMAP = [
- {room:"Main", sub:"the room you are in most nights", tables:[
+ {room:"Main", sub:"the main dining room", tables:[
    {t:"43", x:33, y:13, shape:"b", seats:3, seat1:"W"},
    {t:"42", x:55, y:13, shape:"b", seats:3, seat1:"W"},
    {t:"41", x:77, y:13, shape:"b", seats:3, seat1:"W"},

@@ -409,8 +409,21 @@ async def main():
             if(s.has(t.t))d.push(t.t); s.add(t.t);}));return d;})(),
           offGrid:FLOORMAP.flatMap(r=>r.tables.filter(t=>t.x<3||t.x>97||t.y<3||t.y>97).map(t=>t.t))
         }))()""")
-        # 4 since the Vault stopped being a room of its own and moved onto the Main plan
-        if fp["rooms"]!=4: bad.append(f"floor plan shows {fp['rooms']} rooms, expected 4")
+        # 12/6 (Evan): "Whole floor" (the host sheet layout) comes first, then the 4 rooms
+        if fp["rooms"]!=5: bad.append(f"floor plan shows {fp['rooms']} room buttons, expected 5 (Whole floor + 4)")
+        wh=await pg.evaluate("""(()=>{const a=new Set(),b=new Set();FLOORMAP.forEach(r=>r.tables.forEach(t=>a.add(t.t)));
+          FLOOR_WHOLE.tables.forEach(t=>b.add(t[0]));
+          return {first:document.querySelector('#fpRooms button').textContent,
+            missing:[...a].filter(t=>!b.has(t)),extra:[...b].filter(t=>!a.has(t)),
+            gone:['100','301','302'].filter(t=>a.has(t)),
+            vault:['501','502','503','504'].every(t=>a.has(t)),neu:['405','93B'].every(t=>a.has(t))};})()""")
+        if wh["first"]!="Whole floor": bad.append(f"first floor button should be Whole floor, got {wh['first']}")
+        if wh["missing"] or wh["extra"]: bad.append(f"whole floor and rooms disagree: missing {wh['missing']} extra {wh['extra']}")
+        if wh["gone"]: bad.append(f"tables that left the sheet are back: {wh['gone']}")
+        if not (wh["vault"] and wh["neu"]): bad.append(f"Dec 6 sheet tables missing: {wh}")
+        await pg.evaluate("go('ops');fpRoom(-1)"); await pg.wait_for_timeout(300)
+        wn=await pg.evaluate("[document.querySelectorAll('#fpStage.whole .fptable').length,document.querySelectorAll('#fpStage .fpseat1').length]")
+        if wn[0]<69 or wn[1]!=0: bad.append(f"whole floor should draw every table and no seat dots: {wn}")
         if fp["dupes"]: bad.append(f"a table number appears twice on the plan: {fp['dupes']}")
         if fp["offGrid"]: bad.append(f"tables plotted off the stage: {fp['offGrid']}")
         if fp["total"]<64: bad.append(f"floor plan only has {fp['total']} tables")
@@ -814,7 +827,8 @@ async def main():
         # room rather than inheriting whatever the last assertion happened to leave selected
         await pg.evaluate("go('ops');fpRoom(0)"); await pg.wait_for_timeout(400)
         dots=await pg.evaluate("document.querySelectorAll('#fpStage .fpseat1').length")
-        if dots!=14: bad.append(f"Main should draw 14 seat-1 dots (13 tables + the Vault), drew {dots}")
+        # 13 tables with a confirmed seat 1; the Vault's 501 to 504 have none yet
+        if dots!=13: bad.append(f"Main should draw 13 seat-1 dots, drew {dots}")
         # the marker is a numeral, not a bare dot -- a dot says a chair is there, a "1" says
         # which chair, and that is the only thing anybody is looking at it for
         if not await pg.evaluate("[...document.querySelectorAll('#fpStage .fpseat1')].every(e=>e.textContent==='1')"):
@@ -827,13 +841,13 @@ async def main():
         sv=await pg.evaluate("""(()=>{const q=s=>document.querySelectorAll('#fpStage '+s).length;
           const off=[q('.fpseat1'),q('.fpseatn')]; fpToggleSeats(); const on=[q('.fpseat1'),q('.fpseatn')];
           const lbl=document.getElementById('fpSeatsT').textContent;
-          const tot=FLOORMAP[0].tables.reduce((a,t)=>a+t.seats,0);
+          const tot=FLOORMAP[0].tables.filter(t=>t.seat1).reduce((a,t)=>a+t.seats,0);
           const n=[...document.querySelectorAll('#fpStage .fpseat1,#fpStage .fpseatn')].map(e=>+e.textContent);
           fpToggleSeats(); return {off,on,lbl,tot,max:Math.max.apply(0,n),back:[q('.fpseat1'),q('.fpseatn')]};})()""")
-        if sv["off"]!=[14,0]: bad.append(f"seat numbers should be hidden by default, saw {sv['off']}")
-        if sv["on"][0]!=14 or sv["on"][0]+sv["on"][1]!=sv["tot"]: bad.append(f"Show all seat numbers should draw {sv['tot']} seats on Main, drew {sv['on']}")
-        if sv["max"]!=15 or sv["lbl"]!="Show seat 1 only": bad.append(f"all-seats toggle wrong: {sv}")
-        if sv["back"]!=[14,0]: bad.append(f"turning seat numbers off should leave seat 1 only, saw {sv['back']}")
+        if sv["off"]!=[13,0]: bad.append(f"seat numbers should be hidden by default, saw {sv['off']}")
+        if sv["on"][0]!=13 or sv["on"][0]+sv["on"][1]!=sv["tot"]: bad.append(f"Show all seat numbers should draw {sv['tot']} seats on Main, drew {sv['on']}")
+        if sv["max"]!=6 or sv["lbl"]!="Show seat 1 only": bad.append(f"all-seats toggle wrong: {sv}")
+        if sv["back"]!=[13,0]: bad.append(f"turning seat numbers off should leave seat 1 only, saw {sv['back']}")
         cur=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['61','71','81'].map(t=>a[t].seat1).join(',');})()""")
         if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
@@ -854,12 +868,11 @@ async def main():
         if rest!=want: bad.append(f"lounge/Curry seat 1 wrong:\n      {rest}\n      {want}")
         if not await pg.evaluate("MERGEABLE.some(m=>m.id==='65+84')"): bad.append("65+84 not pushable")
         if not await pg.evaluate("MERGEABLE.some(m=>m.id==='51+52')"): bad.append("51+52 not pushable")
-        # the Vault moved onto the Main plan, left of 24, seat 1 bottom-right
-        v=await pg.evaluate("""(()=>{const m=FLOORMAP.find(r=>r.room==='Main');
-          const t=m&&m.tables.find(x=>x.t==='100'); const t24=m&&m.tables.find(x=>x.t==='24');
-          return t?{lbl:t.lbl,seat1:t.seat1,seats:t.seats,leftOf24:t.x<t24.x}:null;})()""")
-        if v!={"lbl":"Vault","seat1":"SE","seats":15,"leftOf24":True}:
-            bad.append(f"Vault not placed on Main correctly: {v}")
+        # 12/6 sheet: the Vault is four tables, 501 to 504, on the Main plan left of 24
+        v=await pg.evaluate("""(()=>{const m=FLOORMAP.find(r=>r.room==='Main');const t24=m.tables.find(x=>x.t==='24');
+          return ['501','502','503','504'].map(n=>{const t=m.tables.find(x=>x.t===n);
+            return t?n+':'+t.seats+(t.x<t24.x?'L':'R'):n+':none';}).join(' ');})()""")
+        if v!="501:4L 502:4L 503:4L 504:4L": bad.append(f"Vault tables not placed on Main correctly: {v}")
         # the plan should sit evenly in its box -- the Vault once pushed it hard left
         mg=await pg.evaluate("""(()=>{const st=document.querySelector('#fpStage').getBoundingClientRect();
           let L=1e9,R=-1e9;[...document.querySelectorAll('#fpStage .fptable,#fpStage .fpseat1')]
@@ -880,7 +893,7 @@ async def main():
         if secs["orphans"]: bad.append(f"tables with no section: {secs['orphans']}")
         if secs["ghosts"]: bad.append(f"sections name a table that does not exist: {secs['ghosts']}")
         if not secs["named"]: bad.append("a section has no name")
-        if await pg.evaluate("SECTIONS.find(s=>s.name==='Back of Main').tables.indexOf('100')<0"):
+        if await pg.evaluate("SECTIONS.find(s=>s.name==='Back of Main').tables.indexOf('501')<0"):
             bad.append("the Vault is not in Back of Main")
         # merge -> one element replaces two, party rides across, split puts it back
         await pg.evaluate("FPMERGED=[];FPPARTY={};fpPick('23');fpMerge('23+32')")

@@ -1975,7 +1975,7 @@ function build(){
     <div class="sechead" id="sec-floor"><h2>Floor plan</h2><span>${FLOORMAP.reduce((n,r)=>n+r.tables.length,0)} tables across ${FLOORMAP.length} rooms</span></div>
     <p class="sub" style="margin:0 0 8px">Seat 1 usually faces the front door. Number clockwise from there unless it is a booth. Tap a table to plot a party on it.</p>
     <div class="fproom" id="fpRooms"></div>
-    <div class="fpstage" id="fpStage"></div>
+    <div class="fpscroll" id="fpScroll"><div class="fpstage" id="fpStage"></div></div>
     <div class="fplegend" id="fpLegend"></div>
     <div class="fpdetail" id="fpDetail"></div>
     <div class="sechead"><h2>Tonight's book</h2><span>what you have plotted</span></div>
@@ -2298,10 +2298,40 @@ function fpBadge(key,cx,cy,h){
   if(!label)return "";
   return `<b class="fppty" style="left:${cx}%;top:${(cy+h/2+0.6).toFixed(2)}%">${esc(label)}</b>`;
 }
+/* The whole floor, drawn like the printed host sheet (FLOOR_WHOLE). Same tables, same
+   taps, sections and seating as the room views; no seat dots, because the sheet's icons
+   are too small to ring and seat 1 lives on the room views. A pushed-together pair is
+   drawn as its two halves, both outlined, because the sheet never moves a table. */
+function fpWholeOn(){ return FPROOM===-1&&typeof FLOOR_WHOLE!=="undefined"; }
+function renderWhole(wrap){
+  const W=FLOOR_WHOLE, px=v=>(v/W.w*100).toFixed(2), py=v=>(v/W.h*100).toFixed(2);
+  const known={}; FLOORMAP.forEach(r=>r.tables.forEach(tb=>known[tb.t]=1));
+  const art=W.art.map(a=>`<i class="fpart ${a[0]}" style="left:${px(a[1])}%;top:${py(a[2])}%;width:${px(a[3])}%;height:${py(a[4])}%"></i>`).join("");
+  const lbl=W.labels.map(l=>`<b class="fplbl" style="left:${px(l[1])}%;top:${py(l[2])}%">${esc(l[0])}</b>`).join("");
+  const badged={};
+  const tbs=W.tables.filter(t=>known[t[0]]).map(t=>{
+    const key=fpKey(t[0]), merged=key!==t[0];
+    const sec=FPSHOWSEC?fpSectionOf(t[0]):null;
+    const bg=sec?`background:${FPCOLORS[sec.i%FPCOLORS.length]};`:"";
+    const seated=(FPPARTY||{})[key]?" seated":"";
+    const rot=t[6]?`transform:translate(-50%,-50%) rotate(${t[6]}deg);`:"";
+    const sp=t[6]?` style="transform:rotate(${-t[6]}deg)"`:"";
+    let badge="";
+    if(!badged[key]){ badged[key]=1; badge=fpBadge(key,px(t[1]),+py(t[2]),+py(t[5])); }
+    return `<div class="fptable fw ${t[3]}${FPSEL===key?" sel":""}${seated}${merged?" mergedw":""}" style="left:${px(t[1])}%;top:${py(t[2])}%;width:${px(t[4])}%;height:${py(t[5])}%;${rot}${bg}"
+      onclick="fpPick('${key}')" role="button" aria-label="Table ${esc(t[0])}"><span${sp}>${esc(t[0])}</span></div>${badge}`;
+  }).join("");
+  wrap.innerHTML=art+lbl+tbs;
+}
 function renderFloor(){
   const wrap=$("#fpStage"); if(!wrap||typeof FLOORMAP==="undefined")return;
-  if(FPROOM==null)FPROOM=0;
+  if(FPROOM==null)FPROOM=(typeof FLOOR_WHOLE!=="undefined")?-1:0;
+  if(FPROOM===-1&&typeof FLOOR_WHOLE==="undefined")FPROOM=0;
   if(!FPMERGED)fpLoad();
+  const whole=fpWholeOn();
+  wrap.classList.toggle("whole",whole);
+  const scr=$("#fpScroll"); if(scr)scr.classList.toggle("on",whole);
+  if(whole){ renderWhole(wrap); fpChrome(); return; }
   const room=FLOORMAP[FPROOM];
   const boxes=fpMergedBoxes(room);
   const hidden={}; boxes.forEach(g=>{hidden[g.a.t]=1;hidden[g.b.t]=1;});
@@ -2329,17 +2359,30 @@ function renderFloor(){
   }).join("");
 
   wrap.innerHTML=singles+groups;
-  $("#fpRooms").innerHTML=FLOORMAP.map((r,i)=>
+  fpChrome();
+}
+/* The room buttons, the legend and the panels under the plan, shared by both views. */
+function fpChrome(){
+  const whole=fpWholeOn();
+  $("#fpRooms").innerHTML=((typeof FLOOR_WHOLE!=="undefined")?
+    `<button class="${whole?"on":""}" onclick="fpRoom(-1)">Whole floor</button>`:"")+FLOORMAP.map((r,i)=>
     `<button class="${i===FPROOM?"on":""}" onclick="fpRoom(${i})">${esc(r.room)}</button>`).join("");
   $("#fpLegend").innerHTML=(typeof SECTIONS==="undefined")?"":
     `<button class="${FPSHOWSEC?"on":""}" onclick="fpToggleSections()">${FPSHOWSEC?"Hide sections":"Show tonight's sections"}</button>`+
-    `<button id="fpSeatsT" class="${FPALLSEATS?"on":""}" onclick="fpToggleSeats()">${FPALLSEATS?"Show seat 1 only":"Show all seat numbers"}</button>`+
+    (whole?"":`<button id="fpSeatsT" class="${FPALLSEATS?"on":""}" onclick="fpToggleSeats()">${FPALLSEATS?"Show seat 1 only":"Show all seat numbers"}</button>`)+
     (FPSHOWSEC?SECTIONS.map((s,i)=>{const w=fpWhoOf(i);
       return `<button onclick="fpPick('${fpKey(s.tables[0])}')"><span class="sw" style="background:${FPCOLORS[i%FPCOLORS.length]}"></span>${esc(s.name||"")}${w?' <i style="font-style:normal;color:var(--dim)">'+esc(w)+'</i>':""}</button>`;}).join(""):"");
   fpDetail(); fpBook(); fpWhoBox(); fpShareBox();
 }
 function fpFind(key){
-  const room=FLOORMAP[FPROOM];
+  if(FPROOM===-1){
+    for(let i=0;i<FLOORMAP.length;i++){ const f=fpFindIn(FLOORMAP[i],key); if(f)return f; }
+    return null;
+  }
+  return fpFindIn(FLOORMAP[FPROOM],key);
+}
+function fpFindIn(room,key){
+  if(!room)return null;
   const g=fpMergedBoxes(room).find(x=>x.id===key);
   if(g)return {merged:true,g:g,seats:g.seats,seat1:g.seat1,label:"Tables "+g.id,room:room};
   const tb=room.tables.find(x=>x.t===key);
@@ -2348,12 +2391,17 @@ function fpFind(key){
 }
 function fpDetail(){
   const box=$("#fpDetail"); if(!box)return;
-  const room=FLOORMAP[FPROOM];
   const f=FPSEL?fpFind(FPSEL):null;
   if(!f){
+    if(FPROOM===-1){
+      box.innerHTML=`<div class="meta">The whole floor, laid out like the host sheet. Tap any table to seat it and see who has it. Open a room for seat 1. On a phone, swipe the map sideways for the Curry.</div>`;
+      return;
+    }
+    const room=FLOORMAP[FPROOM];
     box.innerHTML=`<div class="meta">${esc(room.sub)} &middot; ${room.tables.length} tables. Tap any table to seat it, see who has it, and find seat 1.</div>`;
     return;
   }
+  const room=f.room;
   const SHAPE={d:"Table",sq:"Square table",b:"Booth",bv:"Booth",r:"Round",bar:"Bar seat",banq:"Banquette",vault:"Private room"};
   const kind=f.merged?"Pushed together":(f.tb.kind||(f.tb.shape==="d"&&f.tb.seats===4?"Four-top":(SHAPE[f.tb.shape]||f.tb.shape)));
   if(!f.merged&&f.tb.lbl)f.label=f.tb.lbl;
@@ -2685,7 +2733,7 @@ function fpSyncStart(){
   });
 }
 function fpPick(t){
-  if(!FLOORMAP[FPROOM]||!fpFind(t)){
+  if(FPROOM!==-1&&(!FLOORMAP[FPROOM]||!fpFind(t))){
     const ri=FLOORMAP.findIndex(r=>r.tables.some(x=>x.t===t)||fpMergedBoxes(r).some(g=>g.id===t));
     if(ri>=0)FPROOM=ri;
   }

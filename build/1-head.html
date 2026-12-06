@@ -583,6 +583,26 @@ html.dark .fppty{background:var(--gold2);color:#20140f;border-color:rgba(255,255
 .fptable.bar{width:5.4%;aspect-ratio:1;border-radius:50%;font-size:8px}
 .fptable.bar::after{content:"";position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px}
 .fptable.banq{width:8%;height:22%;border-radius:8px}
+/* THE WHOLE FLOOR (12/6): the printed host sheet, redrawn. Every size and spot comes from
+   the renderer as a % of the stage, so nothing here sets a width. On a phone the stage
+   keeps a readable width and the box scrolls sideways instead of shrinking the tables. */
+.fpscroll.on{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 2px;border-radius:14px}
+.fpscroll.on .fpstage{margin:0}
+.fpstage.whole{aspect-ratio:1/1.201;min-width:560px;container-type:inline-size}
+.fpstage.whole .fptable{font-size:9px;font-size:1.55cqw;aspect-ratio:auto;border-width:1.5px}
+.fpstage.whole .fptable.bar{font-size:7px;font-size:1.15cqw;letter-spacing:-.04em}
+.fpstage.whole .fptable.d{border-radius:3px}
+.fpstage.whole .fptable.sq{border-radius:3px}
+.fpstage.whole .fptable.mergedw{border-style:dashed;border-color:var(--gold)}
+.fpart{position:absolute;display:block;pointer-events:none}
+.fpart.wall{background:var(--dim);opacity:.55;border-radius:1px}
+.fpart.booth,.fpart.part{background:rgba(var(--acc-rgb),.13);border-radius:3px}
+.fpart.band{background:rgba(var(--acc-rgb),.07);border-radius:4px}
+.fpart.counter{background:rgba(var(--acc-rgb),.30);border-radius:2px}
+.fpart.arcR{background:rgba(var(--acc-rgb),.13);border-radius:0 999px 999px 0}
+.fpart.arcT{background:rgba(var(--acc-rgb),.13);border-radius:999px 999px 0 0}
+.fplbl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+  font-size:9px;font-size:1.35cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .fpdetail{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 15px}
 .fpdetail .n{font-family:Georgia,serif;font-size:22px;font-weight:800;color:var(--gold);line-height:1}
 .fpdetail .meta{color:var(--dim);font-size:12.5px;margin-top:4px}
@@ -1184,6 +1204,8 @@ details.wrow[open]>summary:after{transform:rotate(225deg);margin-top:11px}
 .fptable.bar{height:0;padding-bottom:5.4%}
 .fpseat1{height:0;padding-bottom:5.2%}
 .fpseatn{height:0;padding-bottom:4.2%}
+.fpstage.whole{padding-bottom:120.1%}
+.fpstage.whole .fptable{padding-bottom:0}
 }
 /* ---------- SAFE AREAS (12/1 quality pass) ----------
    viewport-fit=cover lets the page run under the notch, the Dynamic Island and the home

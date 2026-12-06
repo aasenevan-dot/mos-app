@@ -725,3 +725,4 @@ Object.assign(ES,{
 "Steve Honeycutt · 7 pm": "Steve Honeycutt · 7 pm"
 });
 Object.assign(ES,{"Show all seat numbers":"Mostrar todos los asientos","Show seat 1 only":"Mostrar solo el asiento 1"});
+Object.assign(ES,{"Whole floor":"Todo el piso","The whole floor, laid out like the host sheet. Tap any table to seat it and see who has it. Open a room for seat 1. On a phone, swipe the map sideways for the Curry.":"Todo el piso, como la hoja de la hostess. Toca una mesa para sentarla y ver quién la tiene. Abre un salón para ver el asiento 1. En el teléfono, desliza el mapa de lado para ver el Curry.","In the Vault, the private room off Main.":"En el Vault, el salón privado junto a Main."});

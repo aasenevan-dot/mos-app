@@ -1358,3 +1358,23 @@ PR 34 (above) is merged. Evan's next round, all in `build/5h-data-floormap.js`:
 - **Print PDF** (Evan 12/5, for work): room pages carry only the room name, seat total and the map,
   as big as the page allows. Front of House has rooms and tables only, no entryway, door or
   directions text. Saved as 2026-12-05-mos-floor-plan-print-v2.pdf next to mkfloorpdf.js.
+
+## 12/6 — the floor map follows the printed host sheet (Evan)
+
+Evan sent the Dec 6 host sheet: "Model the floor plan like this on the full page version here
+is the map perfectly". Two drawings now live in `build/5h-data-floormap.js`:
+- **`FLOOR_WHOLE`** is the sheet itself, in the photo's own frame (945 x 1135): every table's
+  centre, the sheet's icon shape (diamond, round, square), walls, booths, the bar and the two
+  curved booths. It is the **Whole floor** view, the first button and the default on the
+  floor tab (`FPROOM === -1`, `renderWhole()` in 6-app.js). No seat dots there; open a room for
+  seat 1. On a phone it scrolls sideways (`.fpscroll.on`, min-width 560px).
+- **The room views** keep Evan's dictated shapes and seat 1 (the 12/1 to 12/5 notes). Where the
+  sheet's icon differs (it draws most Main and Curry tables as diamonds), the room view wins.
+- Off the sheet: the Vault is four tables, **501 to 504** (no seat 1 yet), in Back of Main.
+  Vault 100, and lounge 301 and 302, are gone. **405** and **93B** are new; **403** is round.
+  Seat 1 for 501 to 504, 405 and 93B is not confirmed, so they draw no seat dots.
+- The handwritten sections and reservation marks on a sheet are tonight only. Never bake them
+  into the data. test-sched.py checks FLOOR_WHOLE and FLOORMAP hold the same tables.
+- New sheet = re-plot FLOOR_WHOLE from the photo, then match FLOORMAP's table set.
+- Print PDF: `/mnt/project-files/mos-app/mkfloorpdf.js` draws its Front of House page from
+  FLOOR_WHOLE now. Latest output 2026-12-06-mos-floor-plan-print.pdf.

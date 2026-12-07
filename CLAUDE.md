@@ -1378,3 +1378,23 @@ is the map perfectly". Two drawings now live in `build/5h-data-floormap.js`:
 - New sheet = re-plot FLOOR_WHOLE from the photo, then match FLOORMAP's table set.
 - Print PDF: `/mnt/project-files/mos-app/mkfloorpdf.js` draws its Front of House page from
   FLOOR_WHOLE now. Latest output 2026-12-06-mos-floor-plan-print.pdf.
+
+## 12/7 — every wine names grape, region, producer and year (Evan)
+
+Evan: "Grape, region, producer, and year every time, no matter what", fast pitches included.
+- `WINE_ID` in 2-data-wine.js (right after WINES) holds, for every exact WINES name:
+  `g` grape, `r` region, `p` producer, `y` year, `say` (one opening sentence naming all four)
+  and `chk` (what is not confirmed, shown on the card as "Check the label").
+- Every wine card shows a Grape / Region / Producer / Year row, and its pitch is spoken as
+  `say` + the old pitch (`wineSay()`). The Wine of the Week cards show the row through their
+  `wine` field. WINE_MOVE, EASY_SELLS and the WOTW short lines were rewritten to say all four.
+- The "Name that bottle" game still reads only `w.pitch`, so the answer is not given away.
+- WINES names were NOT renamed (that ripples into PAIRINGS, the quiz and WINE_V). Correct names
+  and spellings show in the facts row instead.
+- qc.py fails if a wine has no WINE_ID, a field is empty, or (with no `chk`) the opening line
+  leaves out the year, "non vintage", or an aged tawny's "years old".
+- Spanish: the opening sentence stays in English (names and years); the rest of the pitch is
+  translated. Those combined keys are in the last Object.assign block of 5g. A new wine needs
+  a WINE_ID entry, and its combined Spanish key, or its pitch shows in English.
+- Cloud check: Playwright browsers cannot download here, so this round was checked in jsdom.
+  Run test.py and test-sched.py on the Mac.

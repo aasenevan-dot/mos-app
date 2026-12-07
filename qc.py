@@ -223,6 +223,29 @@ for m in _reG.finditer(r'\["([^"]+)","[^"]*",\[([^\]]*)\],"[^"]*"\]', _food):
         problems.append(f"{dish!r} is tagged GF on the menu but its allergen flags include gluten")
 
 
+# Evan 12/7: every wine names its grape, region, producer and year, every time.
+# WINE_ID carries the four facts and the opening line the pitch is said with.
+_wid = js("2-data-wine.js", ["WINES","WINE_ID"])
+_wn = {w["n"] for w in _wid["WINES"]}
+for _w in _wid["WINES"]:
+    _d = _wid["WINE_ID"].get(_w["n"])
+    if not _d:
+        problems.append(f"{_w['n']!r} has no WINE_ID entry (grape, region, producer, year)"); continue
+    for _k in ("g","r","p","y","say"):
+        if not (_d.get(_k) or "").strip():
+            problems.append(f"{_w['n']!r} WINE_ID is missing {_k}")
+    _yr = re.findall(r"(?:19|20)\d\d", _d.get("y",""))
+    _say = _d.get("say","").lower()
+    if not _d.get("chk"):
+        if _yr and not any(y in _say for y in _yr):
+            problems.append(f"{_w['n']!r} opening line does not say the year")
+        # an aged tawny has no vintage; its age statement ("ten years old") is the year
+        if not _yr and "non vintage" not in _say and "nonvintage" not in _say and "years old" not in _say:
+            problems.append(f"{_w['n']!r} opening line does not say the year or non vintage")
+for _n in _wid["WINE_ID"]:
+    if _n not in _wn:
+        problems.append(f"WINE_ID names {_n!r}, which is not an exact WINES name")
+
 if problems:
     print(f"\nQC FAILED — {len(problems)} problem(s):")
     for p in problems: print("  - " + p)

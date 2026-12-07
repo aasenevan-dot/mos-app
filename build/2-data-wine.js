@@ -95,7 +95,7 @@ W("Veuve Clicquot","champ","Better","$180","Champagne, France","Yellow apple, pe
 /* ---- BY THE GLASS: RED ---- */
 W("Cloudline Pinot Noir","gred","Good","$16 / $60","Willamette Valley, OR","Raspberry, cherry, strawberry, light earth","Low-Med","Med-High","Med","Fresh, smooth, cooler-climate Pinot","Filet, salmon, stuffed chicken","Lighter Oregon Pinot; great with filet if they do not want a heavy red."),
 W("Belle Glos \"Las Alturas\" Pinot Noir","gred","Better","$18 / $62","Central Coast, CA","Dark cherry, plum, berry compote, baking spice","Low-Med","Med","Med-Full","Plush, smooth, richer Pinot","Filet, ribeye guest wanting softer red","Pinot Noir, but richer and fuller than Oregon Pinot."),
-W("Hilt Estate Pinot Noir","gred","Best","$25 / $95","Sta. Rita Hills, CA — Andy Erickson (Screaming Eagle / Leviathan)","Red cherry, raspberry, cranberry, spice, subtle earth","Low-Med","Med-High","Med","Elegant, premium Pinot finish","Filet, A5 Wagyu, special Pinot guest","Premium Pinot with serious pedigree; Andy Erickson is tied to Screaming Eagle and Leviathan."),
+W("Hilt Estate Pinot Noir","gred","Best","$25 / $95","Sta. Rita Hills, CA — same owner as Screaming Eagle","Red cherry, raspberry, cranberry, spice, subtle earth","Low-Med","Med-High","Med","Elegant, premium Pinot finish","Filet, A5 Wagyu, special Pinot guest","Premium Pinot with serious pedigree; The Hilt has the same owner as Screaming Eagle."),
 W("Conundrum Red Blend","gred","Good","$16 / $50","California","Blackberry, cherry, vanilla, sweet spice","Med","Med","Med-Full","Smooth, fruit-forward, easy","Prime Meatballs, Short Rib Pasta, mixed steak table","Safe, smooth red blend for someone who wants easy red without full Cabernet."),
 W("Turning Point Red Blend","gred","Good","$14 / $53","Sonoma, CA — by Goldschmidt Vineyards","Black cherry, plum, cocoa, soft spice","Med","Med","Med-Full","Smooth Sonoma value","Apps, filet, steak table on value","Good-value red blend: easy with steak or appetizers."),
 W("The Critic Cabernet Sauvignon","gred","Good","$17 / $62","Napa","Bing cherry, currant, caramel, spice","Med-High","Med","Full","Approachable Napa Cabernet","Ribeye, NY Strip, Steak 47","Approachable Napa Cabernet by the glass; dark fruit and spice without being too aggressive."),
@@ -119,19 +119,124 @@ W("Mionetto Rose","gwhite","Good","$14 gl — verify bottle","Italy — pink bub
 W("Post & Beam Chardonnay","gwhite","Better","$20 / $78","Napa, CA — by Far Niente","Golden apple, pear, lemon curd, vanilla, polished oak","None","Med","Med-Full","Polished premium Napa Chardonnay","Lobster, scallops, sea bass, chicken","By Far Niente; the premium polished Chardonnay by the glass.")
 ];
 
+/* THE FOUR FACTS (12/6, Evan): "Grape, region, producer, and year every time, no matter
+   what." Every wine on the list carries them here, keyed by the EXACT WINES name (qc.py
+   checks every wine has all four). `say` is the one sentence to open the pitch with at the
+   table: it names all four, and the card puts it in front of the pitch. `chk` is set when one
+   of the four is not on our printed list (most by-the-glass years) or is not confirmed: the
+   card shows it so the server reads that fact off the label before saying it. Facts were
+   checked against the producers' own pages first, then importers and major retailers. */
+const I=(g,r,p,y,say,chk)=>({g,r,p,y,say,chk:chk||""});
+const WINE_ID={
+"Quinta do Noval Black Reserve Port":I("Touriga Nacional led Port blend","Douro, Portugal","Quinta do Noval","Non vintage","Quinta do Noval Black Reserve, a non vintage Port led by Touriga Nacional from the Douro in Portugal."),
+"Smith Woodhouse 10yr Tawny Port":I("Touriga Nacional and Touriga Franca Port blend","Douro, Portugal","Smith Woodhouse","10 year old tawny, no single vintage","Smith Woodhouse 10 Year Tawny, a Touriga Nacional and Touriga Franca Port from the Douro, a blend that averages ten years old."),
+"Quinta do Noval 20yr Tawny Port":I("Touriga Nacional led Port blend","Douro, Portugal","Quinta do Noval","20 year old tawny, no single vintage","Quinta do Noval 20 Year Tawny, a Touriga Nacional led Port from the Douro, a blend that averages twenty years old."),
+"Buehler Estate Cabernet 2021":I("Cabernet Sauvignon","Napa Valley","Buehler Vineyards","2021","The 2021 Buehler Estate Cabernet Sauvignon from Napa Valley."),
+"Cade Estate Howell Mountain 2022":I("Cabernet Sauvignon (94%)","Howell Mountain, Napa Valley","CADE Estate","2022","The 2022 CADE Estate Cabernet Sauvignon from Howell Mountain in Napa Valley."),
+"Cain 5 \"Spring Mountain\" 2012":I("Cabernet Sauvignon led blend of all five Bordeaux grapes","Spring Mountain District, Napa Valley","Cain Vineyard & Winery (Cain Five)","2012","The 2012 Cain Five, a Cabernet Sauvignon led blend of all five Bordeaux grapes from Spring Mountain in Napa Valley."),
+"Cain 5 \"Spring Mountain\" 2013":I("Cabernet Sauvignon led blend of all five Bordeaux grapes","Spring Mountain District, Napa Valley","Cain Vineyard & Winery (Cain Five)","2013","The 2013 Cain Five, a Cabernet Sauvignon led blend of all five Bordeaux grapes from Spring Mountain in Napa Valley."),
+"Cain 5 \"Spring Mountain\" 2014":I("Cabernet Sauvignon led blend of all five Bordeaux grapes","Spring Mountain District, Napa Valley","Cain Vineyard & Winery (Cain Five)","2014","The 2014 Cain Five, a Cabernet Sauvignon led blend of all five Bordeaux grapes from Spring Mountain in Napa Valley."),
+"Cakebread Cellars 2021":I("Cabernet Sauvignon (88%)","Napa Valley","Cakebread Cellars","2021","The 2021 Cakebread Cellars Cabernet Sauvignon from Napa Valley."),
+"Caymus \"California\" 2022":I("Cabernet Sauvignon","California (Paso Robles, Lake, San Benito and Monterey fruit), not Napa","Caymus Vineyards, the Wagner family","2022","The 2022 Caymus California Cabernet Sauvignon, made by the Wagner family of Caymus from vineyards across California like Paso Robles."),
+"Caymus Napa Valley 2023":I("Cabernet Sauvignon","Napa Valley","Caymus Vineyards, the Wagner family","2023","The 2023 Caymus Napa Valley Cabernet Sauvignon from the Wagner family."),
+"Caymus Special Select 2019":I("Cabernet Sauvignon","Napa Valley","Caymus Vineyards (the bottle reads Special Selection)","2019","The 2019 Caymus Special Selection Cabernet Sauvignon from Napa Valley."),
+"Caymus \"Suisun Grand Durif\" 2021":I("Petite Sirah (Durif)","Suisun Valley, California","Caymus Suisun, the Wagner family","2021","The 2021 Caymus Suisun Grand Durif, a Petite Sirah from Suisun Valley in California."),
+"Far Niente \"Bella Union\" 2021/2023":I("Cabernet Sauvignon","Napa Valley (Rutherford fruit)","Bella Union, from the Far Niente family","2021 or 2023, check the label","Bella Union from the Far Niente family, a Napa Valley Cabernet Sauvignon from Rutherford fruit, the 2021 or the 2023.","Our list shows two years. Read the year off the label."),
+"Far Niente Napa Valley 2022":I("Cabernet Sauvignon (about 92%)","Oakville, Napa Valley","Far Niente","2022","The 2022 Far Niente Cabernet Sauvignon from Oakville in Napa Valley."),
+"Faust Napa Valley 2022":I("Cabernet Sauvignon (86%) with Merlot","Napa Valley","Faust","2022","The 2022 Faust Cabernet Sauvignon from Napa Valley."),
+"Groth Oakville Estate 2022":I("Cabernet Sauvignon (87%)","Oakville, Napa Valley","Groth Vineyards & Winery","2022","The 2022 Groth Oakville Estate Cabernet Sauvignon from Oakville in Napa Valley."),
+"\"Halo\" Trefethen 2015":I("Cabernet Sauvignon","Oak Knoll District, Napa Valley","Trefethen Family Vineyards (the bottle reads HaLo)","2015","The 2015 Trefethen HaLo Cabernet Sauvignon from the Oak Knoll District of Napa Valley."),
+"\"Halo\" Trefethen 2017":I("Cabernet Sauvignon","Oak Knoll District, Napa Valley","Trefethen Family Vineyards (the bottle reads HaLo)","2017","The 2017 Trefethen HaLo Cabernet Sauvignon from the Oak Knoll District of Napa Valley."),
+"Justin \"Isosceles\" 2021":I("Cabernet Sauvignon led blend with Cabernet Franc and Merlot","Paso Robles, California","JUSTIN Vineyards & Winery","2021","The 2021 Justin Isosceles, a Cabernet Sauvignon led blend with Cabernet Franc and Merlot from Paso Robles."),
+"Mt. Veeder Napa Valley 2022":I("Cabernet Sauvignon (82%) with Merlot","Napa Valley, grown on Mount Veeder","Mount Veeder Winery","2022","The 2022 Mount Veeder Winery Cabernet Sauvignon from Napa Valley, grown up on Mount Veeder.","Two wineries make a Mt. Veeder Cabernet. Check the label for the producer."),
+"Opus \"Overture\" NV/2021":I("Cabernet Sauvignon led Bordeaux blend","Oakville, Napa Valley","Opus One Winery","2021 or non vintage, check the label","Overture from Opus One, a Cabernet Sauvignon led Bordeaux blend from Oakville in Napa Valley, the 2021 or the older non vintage bottling.","Our list shows NV and 2021. Read the label."),
+"Opus One Napa Valley 2021":I("Cabernet Sauvignon led Bordeaux blend (93% Cabernet)","Oakville, Napa Valley","Opus One Winery","2021","The 2021 Opus One, a Cabernet Sauvignon led Bordeaux blend from Oakville in Napa Valley."),
+"Orin Swift \"8 Years in the Desert\" 2023":I("Zinfandel led blend with Petite Sirah and Syrah","California","Orin Swift Cellars","2023","The 2023 Orin Swift 8 Years in the Desert, a Zinfandel led blend with Petite Sirah from California."),
+"Orin Swift \"Palermo\" 2022":I("Cabernet Sauvignon led blend with Merlot and Syrah","Napa Valley","Orin Swift Cellars","2022","The 2022 Orin Swift Palermo, a Cabernet Sauvignon led blend with Merlot and Syrah from Napa Valley."),
+"Patrimony by Daou":I("Cabernet Sauvignon","Adelaida District, Paso Robles","Patrimony, from Daniel and Georges Daou","2022 (not on our list)","The 2022 Patrimony from the Daou brothers, a Cabernet Sauvignon from the Adelaida District of Paso Robles.","Our list has no year. 2022 is the current release. Check the label."),
+"PlumpJack Oakville Estate 2019":I("Cabernet Sauvignon (89%)","Oakville, Napa Valley","PlumpJack Estate Winery","2019","The 2019 PlumpJack Oakville Estate Cabernet Sauvignon from Oakville in Napa Valley."),
+"Quintessa Napa Valley 2022":I("Cabernet Sauvignon led Bordeaux blend (93% Cabernet)","Rutherford, Napa Valley","Quintessa, the Huneeus family","2022","The 2022 Quintessa, a Cabernet Sauvignon led blend from one estate in Rutherford, Napa Valley."),
+"Robert Craig \"Affinity\" 2021":I("Cabernet Sauvignon led Bordeaux blend (75% Cabernet)","Napa Valley","Robert Craig Winery","2021","The 2021 Robert Craig Affinity, a Cabernet Sauvignon led Bordeaux blend from Napa Valley."),
+"Shafer \"Relentless\"":I("Syrah with a little Petite Sirah","Napa Valley","Shafer Vineyards","2022 (not on our list)","The 2022 Shafer Relentless, a Syrah with a little Petite Sirah from Napa Valley.","Our list has no year. 2022 is the current release. Check the label."),
+"Silver Oak \"Timeless\" 2021":I("Cabernet Sauvignon led Bordeaux blend","Napa Valley","Timeless, from the Duncan family of Silver Oak","2021","The 2021 Timeless from the Duncan family of Silver Oak, a Cabernet Sauvignon led blend from Napa Valley."),
+"Silver Oak Napa Valley 2019":I("Cabernet Sauvignon (77%)","Napa Valley","Silver Oak Cellars","2019","The 2019 Silver Oak Napa Valley Cabernet Sauvignon."),
+"Silver Oak Alexander Valley 2020":I("Cabernet Sauvignon (95%)","Alexander Valley, Sonoma County","Silver Oak Cellars","2020","The 2020 Silver Oak Alexander Valley Cabernet Sauvignon from Sonoma County."),
+"The Prisoner California 2023":I("Zinfandel led red blend with Petite Sirah, Syrah and Cabernet","California","The Prisoner Wine Company","2023","The 2023 Prisoner, a Zinfandel led red blend with Petite Sirah and Syrah from California."),
+"Advice From John, Orin Swift":I("Merlot led, with Petite Sirah and Grenache","California","Orin Swift Cellars","2024 (not on our list)","The 2024 Orin Swift Advice From John, a Merlot led red from California.","Our list has no year. 2024 is the current release. Check the label."),
+"Duckhorn Merlot 2022":I("Merlot (85%)","Napa Valley","Duckhorn Vineyards","2022","The 2022 Duckhorn Merlot from Napa Valley."),
+"Duckhorn Paraduxx 2021":I("Cabernet Sauvignon led blend with Zinfandel (51% Cabernet)","Napa Valley","Paraduxx, from the Duckhorn family","2021","The 2021 Paraduxx from Duckhorn, a Cabernet Sauvignon led blend with Zinfandel from Napa Valley."),
+"Emmolo Napa Valley Merlot 2022":I("Merlot","Napa Valley","Emmolo, Jenny Wagner of the Caymus family","2022","The 2022 Emmolo Merlot from Napa Valley, made by Jenny Wagner of the Caymus family."),
+"Belle Glos \"Dairyman\" 2023":I("Pinot Noir","Russian River Valley, Sonoma County","Belle Glos, Joe Wagner","2023","The 2023 Belle Glos Dairyman Pinot Noir from the Russian River Valley in Sonoma."),
+"Domaine Drouhin \"Dundee Hills\" 2023":I("Pinot Noir","Dundee Hills, Willamette Valley, Oregon","Domaine Drouhin Oregon, the Drouhin family of Burgundy","2023","The 2023 Domaine Drouhin Dundee Hills Pinot Noir from the Willamette Valley in Oregon."),
+"Gary Farrell Russian River Valley 2022":I("Pinot Noir","Russian River Valley, Sonoma County","Gary Farrell Vineyards & Winery","2022","The 2022 Gary Farrell Russian River Valley Pinot Noir from Sonoma."),
+"Landmark \"Overlook\" Pinot Noir 2021":I("Pinot Noir","California (Sonoma, Monterey and Santa Barbara fruit)","Landmark Vineyards","2021","The 2021 Landmark Overlook Pinot Noir from California, mostly Sonoma and Monterey fruit."),
+"Roco \"Gravel Road\" 2022":I("Pinot Noir","Willamette Valley, Oregon","ROCO Winery","2022","The 2022 ROCO Gravel Road Pinot Noir from the Willamette Valley in Oregon."),
+"Sea Smoke Estate \"TEN\" 2023":I("Pinot Noir (ten estate clones)","Sta. Rita Hills, Santa Barbara County","Sea Smoke Cellars","2023","The 2023 Sea Smoke TEN Pinot Noir from the Sta. Rita Hills in Santa Barbara County."),
+"Bodegas Muga Reserva Rioja":I("Tempranillo led, with Garnacha, Mazuelo and Graciano","Rioja, Spain (Haro, Rioja Alta)","Bodegas Muga","2022 (not on our list)","The 2022 Muga Reserva, a Tempranillo led Rioja from Haro in Spain.","Our list has no year. 2022 is the current release. Check the label."),
+"Bodegas Penafiel Ribera del Duero Crianza":I("Tempranillo (Tinto Fino)","Ribera del Duero, Spain","Bodegas Peñafiel (the bottle reads Miros de Ribera)","2020 (not on our list)","The 2020 Bodegas Peñafiel Crianza, a Tempranillo from Ribera del Duero in Spain.","Our list has no year. 2020 is the latest the importer lists. Check the label."),
+"Borsao Garnacha":I("Garnacha (Grenache)","Campo de Borja, Spain","Bodegas Borsao","2024 (not on our list)","The 2024 Borsao Garnacha from Campo de Borja in Spain.","Our list has no year. 2024 is the current release. Check the label."),
+"Ca'marcanda Tuscany 2023":I("Merlot led blend with Syrah and Sangiovese","Tuscany (Toscana IGT)","Ca'Marcanda, the Gaja family","2023","The 2023 Ca'Marcanda Promis from the Gaja family, a Merlot led blend with Syrah and Sangiovese from Tuscany.","At $125 this is most likely the Promis bottling. Check the label."),
+"Chateau Laffitte-Laujac Medoc":I("Cabernet Sauvignon and Merlot blend with Petit Verdot","Médoc, Bordeaux, France","Château Laffitte Laujac","2020 (not on our list)","The 2020 Château Laffitte Laujac, a Cabernet Sauvignon and Merlot blend from the Médoc in Bordeaux.","Our list has no year. 2020 is the current release. Check the label."),
+"Chateau Larose-Trintaudon Haut-Medoc":I("Merlot and Cabernet Sauvignon blend with Petit Verdot","Haut Médoc, Bordeaux, France","Château Larose Trintaudon","2020 (not on our list)","The 2020 Château Larose Trintaudon, a Merlot and Cabernet Sauvignon blend from the Haut Médoc in Bordeaux.","Our list has no year. 2020 is the current release. Check the label."),
+"Chateau L'eyzer Pomerol 2022":I("Merlot led blend with Cabernet Franc","Pomerol, Bordeaux, France","Not confirmed. No Château L'eyzer exists, likely Château Mazeyres","2022","The 2022 Pomerol on our list, a Merlot led Bordeaux blend, read the château name off the label.","No château by this name exists. Most likely Château Mazeyres. Read the producer off the label."),
+"Chateau Plince Pomerol":I("Merlot led blend with Cabernet Franc","Pomerol, Bordeaux, France","Château Plince, the Moreau family","2022 (not on our list)","The 2022 Château Plince, a Merlot led blend with Cabernet Franc from Pomerol in Bordeaux.","Our list has no year. 2022 is the current release. Check the label."),
+"Crocus L'Atier Malbec de Cahors":I("Malbec","Cahors, southwest France","Crocus, Paul Hobbs with Bertrand Vigouroux (the bottle reads L'Atelier)","2021 (not on our list)","The 2021 Crocus L'Atelier Malbec from Cahors in France, Paul Hobbs' project there.","Our list has no year. 2021 is the current release. Check the label."),
+"Domaine Michel Magnien Bourgogne Rouge":I("Pinot Noir","Bourgogne, Burgundy, France","Domaine Michel Magnien","2023 (not on our list)","The 2023 Domaine Michel Magnien Bourgogne Rouge, a Pinot Noir from Burgundy.","Our list has no year. 2023 is the current release. Check the label."),
+"Domaine du Pegau Chateauneuf-du-Pape":I("Grenache led blend with Syrah and Mourvèdre","Châteauneuf-du-Pape, southern Rhône, France","Domaine du Pegau, the Féraud family","2022 (not on our list)","The 2022 Domaine du Pegau Châteauneuf-du-Pape, a Grenache led blend from the southern Rhône.","Our list has no year. 2022 is the likely current release. Check the label."),
+"Domaine de la Solitude Cotes du Rhone":I("Grenache and Syrah with Mourvèdre","Côtes du Rhône, France","Domaine de la Solitude, the Lançon family","2024 (not on our list)","The 2024 Domaine de la Solitude Côtes du Rhône, Grenache and Syrah from the Rhône Valley.","Our list has no year. 2024 is the current release. Check the label."),
+"Drouhin-Vaudon Chablis":I("Chardonnay","Chablis, Burgundy, France","Joseph Drouhin (Domaine Drouhin Vaudon)","2023 (not on our list)","The 2023 Joseph Drouhin Vaudon Chablis, an unoaked Chardonnay from Chablis in Burgundy.","Our list has no year. 2023 is the current release. Check the label."),
+"El Coto Rioja Crianza":I("Tempranillo","Rioja, Spain","El Coto de Rioja","2021 (not on our list)","The 2021 El Coto Crianza, a Tempranillo from Rioja in Spain.","Our list has no year. 2021 is the current release. Check the label."),
+"Guigal Gigondas":I("Grenache led blend with Syrah and Mourvèdre","Gigondas, southern Rhône, France","E. Guigal","2022 (not on our list)","The 2022 Guigal Gigondas, a Grenache led blend from the southern Rhône.","Our list has no year. 2022 is the current release. Check the label."),
+"Joseph Drouhin Gevry-Chambertin":I("Pinot Noir","Gevrey-Chambertin, Côte de Nuits, Burgundy","Joseph Drouhin","2023 (not on our list)","The 2023 Joseph Drouhin Gevrey-Chambertin, a Pinot Noir from the Côte de Nuits in Burgundy.","Our list has no year. 2023 is the current release. Check the label."),
+"Joseph Drouhin Macon-Villages":I("Chardonnay","Mâcon Villages, southern Burgundy, France","Joseph Drouhin","2024 (not on our list)","The 2024 Joseph Drouhin Mâcon Villages, an unoaked Chardonnay from southern Burgundy.","Our list has no year. 2024 is the current release. Check the label."),
+"L'Ecole \"Apogee\" 2020":I("Cabernet Sauvignon led blend with Merlot and Malbec","Walla Walla Valley, Washington","L'Ecole No 41","2020","The 2020 L'Ecole No 41 Apogee, a Cabernet Sauvignon led blend from Walla Walla in Washington."),
+"Le Serre Nuove \"Ornellaia\" 3L 2022":I("Merlot led blend with Cabernet Sauvignon and Cabernet Franc","Bolgheri, Tuscany, Italy","Tenuta dell'Ornellaia","2022","The 2022 Le Serre Nuove from Ornellaia in a three liter bottle, a Merlot led blend from Bolgheri in Tuscany."),
+"Marquis de Riscal Reserva Rioja":I("Tempranillo, with a little Graciano","Rioja, Spain (Rioja Alavesa)","Marqués de Riscal","2021 (not on our list)","The 2021 Marqués de Riscal Reserva, a Tempranillo from Rioja in Spain.","Our list has no year. 2021 is the current release. Check the label."),
+"Ornellaia Super Tuscan 2022":I("Cabernet Sauvignon led blend with Merlot, Cabernet Franc and Petit Verdot","Bolgheri, Tuscany, Italy","Tenuta dell'Ornellaia","2022","The 2022 Ornellaia, a Cabernet Sauvignon led blend from Bolgheri in Tuscany."),
+"Possessioni \"Sergio Alighieri\" 2018":I("Corvina led blend with Sangiovese and Molinara","Veneto, Italy","Serego Alighieri, with Masi","2018","The 2018 Possessioni Rosso from Serego Alighieri and Masi, a Corvina led blend from the Veneto in Italy.","2020 is the winery's current release. Make sure the bottle still reads 2018."),
+"Tenute \"Lucente\" Tuscany 2022/2023":I("Merlot and Sangiovese blend","Tuscany (Toscana IGT)","Tenuta Luce, the Frescobaldi family","2022 or 2023, check the label","Lucente from Tenuta Luce, a Merlot and Sangiovese blend from Tuscany, the 2022 or the 2023.","Our list shows two years. Read the year off the label."),
+"Louis Roederer Cristal":I("Pinot Noir led Champagne with Chardonnay","Champagne, France","Louis Roederer","2018 (not on our list)","The 2018 Louis Roederer Cristal, a Pinot Noir led vintage Champagne from France.","Cristal is always vintage dated. Our list has no year. 2018 is the current release, but we may hold an older bottle. Check the label."),
+"Moet Imperial Brut":I("Pinot Noir, Meunier and Chardonnay","Champagne, France","Moët & Chandon","Non vintage","Moët & Chandon Impérial Brut, a non vintage Champagne of Pinot Noir, Meunier and Chardonnay."),
+"Taittinger Brut":I("Chardonnay led, with Pinot Noir and Meunier","Champagne, France","Champagne Taittinger","Non vintage","Taittinger Brut, a non vintage Champagne led by Chardonnay with Pinot Noir and Meunier."),
+"Beau Joie":I("Pinot Noir and Chardonnay","Champagne, France","Beau Joie Champagne","Non vintage","Beau Joie Brut, a non vintage Champagne of Pinot Noir and Chardonnay."),
+"Veuve Clicquot":I("Pinot Noir led, with Chardonnay and Meunier","Champagne, France","Veuve Clicquot","Non vintage","Veuve Clicquot Yellow Label, a non vintage Champagne led by Pinot Noir."),
+"Cloudline Pinot Noir":I("Pinot Noir","Willamette Valley, Oregon","Cloudline Cellars","2024 (not on our list)","The 2024 Cloudline Pinot Noir from the Willamette Valley in Oregon.","The glass list has no year. 2024 is the current release. Check the bottle."),
+"Belle Glos \"Las Alturas\" Pinot Noir":I("Pinot Noir","Santa Lucia Highlands, Monterey County","Belle Glos, Joe Wagner","2024 (not on our list)","The 2024 Belle Glos Las Alturas Pinot Noir from the Santa Lucia Highlands in Monterey.","The glass list has no year. 2024 is the current release. Check the bottle."),
+"Hilt Estate Pinot Noir":I("Pinot Noir","Sta. Rita Hills, Santa Barbara County","The Hilt","2023 (not on our list)","The 2023 Hilt Estate Pinot Noir from the Sta. Rita Hills in Santa Barbara County.","The glass list has no year. 2023 is the current release. Check the bottle."),
+"Conundrum Red Blend":I("Petite Sirah and Zinfandel led red blend","California","Conundrum, the Wagner family of Caymus","2023 (not on our list)","The 2023 Conundrum Red from the Wagner family of Caymus, a Petite Sirah and Zinfandel blend from California.","The glass list has no year. 2023 is the current release. Check the bottle."),
+"Turning Point Red Blend":I("Red blend, grapes not published","Alexander Valley, Sonoma County","Turning Point, Nick Goldschmidt","2021 (not on our list)","The 2021 Turning Point red blend from Alexander Valley in Sonoma, by Nick Goldschmidt.","The grapes are not published and the glass list has no year. Check the back label for both."),
+"The Critic Cabernet Sauvignon":I("Cabernet Sauvignon (about 90%)","Napa Valley","The Critic","2024 (not on our list)","The 2024 Critic Cabernet Sauvignon from Napa Valley.","The glass list has no year. 2024 is the current release. Check the bottle."),
+"Caymus Cabernet Sauvignon":I("Cabernet Sauvignon","Napa Valley","Caymus Vineyards, the Wagner family","2023 (not on our list)","The 2023 Caymus Napa Valley Cabernet Sauvignon from the Wagner family.","The glass list has no year. 2023 is the current Napa release. Check the bottle."),
+"Advice From John Merlot":I("Merlot led, with some Petite Sirah","California","Orin Swift Cellars","2024 (not on our list)","The 2024 Orin Swift Advice From John, a Merlot led red from California.","The glass list has no year. 2024 is the current release. Check the bottle."),
+"Ghost Pines Cabernet Sauvignon":I("Cabernet Sauvignon (about 92%)","North Coast, California","Ghost Pines, from Louis M. Martini","2023 (not on our list)","The 2023 Ghost Pines Cabernet Sauvignon from California's North Coast, by Louis M. Martini.","The glass list has no year. 2023 is the current release. Check the bottle."),
+"Pessimist Red Blend":I("Petite Sirah led blend with Syrah and Zinfandel","Paso Robles, California","Pessimist, created by Daou","2023 (not on our list)","The 2023 Pessimist, a Petite Sirah led blend with Syrah and Zinfandel from Paso Robles.","The glass list has no year. 2023 is the current release. Check the bottle."),
+"Dona Paula Malbec":I("Malbec","Uco Valley, Mendoza, Argentina","Doña Paula","2022 (not on our list)","The 2022 Doña Paula Malbec from the Uco Valley in Mendoza, Argentina.","The glass list has no year. 2022 is the latest one seen. Check the bottle."),
+"Ruffino Moscato d'Asti":I("Moscato Bianco","Moscato d'Asti, Piedmont, Italy","Ruffino","Vintage dated, year not on our list","Ruffino Moscato d'Asti, a lightly sparkling Moscato from Piedmont in Italy, from the current vintage on the label.","Moscato d'Asti always carries a year. Read it off the bottle."),
+"Dr. L Riesling":I("Riesling","Mosel, Germany","Dr. Loosen","2025 (not on our list)","The 2025 Dr. Loosen Dr. L Riesling from the Mosel in Germany.","The glass list has no year. 2025 is the current release. Check the bottle."),
+"Chateau de Campuget Rose":I("Syrah based rosé","Costières de Nîmes, southern France","Château de Campuget","2024 (not on our list)","The 2024 Château de Campuget rosé, Syrah based, from Costières de Nîmes in southern France.","The glass list has no year, and Campuget makes two rosés. Check the bottle for the year and the cuvée."),
+"Beviamo Pinot Grigio":I("Pinot Grigio","Veneto, Italy","Beviamo","2023 (not on our list)","The 2023 Beviamo Pinot Grigio from the Veneto in Italy.","The glass list has no year. 2023 is the latest one seen. Check the bottle."),
+"Kim Crawford Sauvignon Blanc":I("Sauvignon Blanc","Marlborough, New Zealand","Kim Crawford","2025 (not on our list)","The 2025 Kim Crawford Sauvignon Blanc from Marlborough in New Zealand.","The glass list has no year. 2025 is the current release. Check the bottle."),
+"Auntsfield Single Vineyard Sauvignon Blanc":I("Sauvignon Blanc","Southern Valleys, Marlborough, New Zealand","Auntsfield Estate","2024 (not on our list)","The 2024 Auntsfield Single Vineyard Sauvignon Blanc from Marlborough in New Zealand.","The glass list has no year. 2024 is the current release. Check the bottle."),
+"Buehler Chardonnay":I("Chardonnay","Russian River Valley, Sonoma County","Buehler Vineyards","2023 (not on our list)","The 2023 Buehler Chardonnay from the Russian River Valley in Sonoma.","The glass list has no year. 2023 is the current release. Check the bottle."),
+"Freixenet Cava Blanc de Blanc":I("Macabeo, Xarel·lo and Parellada","Catalonia, Spain (Cava)","Freixenet","Non vintage","Freixenet Blanc de Blancs, a non vintage Cava of Macabeo, Xarel·lo and Parellada from Catalonia in Spain.","The grapes are Freixenet's usual three. Confirm on the back label."),
+"La Marca Prosecco":I("Glera","Prosecco, Veneto, Italy","La Marca","Non vintage","La Marca Prosecco, a non vintage sparkling Glera from the Veneto in Italy."),
+"Mionetto Rose":I("Glera with a little Pinot Noir","Prosecco Rosé, Veneto, Italy","Mionetto","Vintage dated, year not on our list","Mionetto Prosecco Rosé, Glera with a little Pinot Noir from the Veneto in Italy, from the vintage on the label.","Prosecco Rosé always carries a year. Read it off the bottle."),
+"Post & Beam Chardonnay":I("Chardonnay","Carneros, Napa Valley","Post & Beam, from Far Niente","2023 (not on our list)","The 2023 Post & Beam Chardonnay from Carneros, made by the Far Niente family.","The glass list has no year. 2023 is the current release. Check the bottle.")
+};
+
 /* THE WINE MOVE — the short list you read on the way to a table. Three by-the-glass pours
    that cover the whole room, then the bottles to step them up to. Popular, mainstream
    names in our Better lane, so nobody has to sell something nobody has heard of. */
 const WINE_MOVE = {
  glass:[
-  ["Post & Beam Chardonnay","$20 glass / $78 bottle","Golden apple and lemon curd over vanilla and polished oak — Far Niente's Napa Chardonnay, and it tastes like the address."],
-  ["Belle Glos “Las Alturas” Pinot Noir","$18 / $62","Dark cherry, plum and baking spice with a plush, velvet middle — a Pinot with real weight to it, not a thin one."],
-  ["Caymus Cabernet Sauvignon","$32 / $155","Blackberry jam, chocolate and vanilla, rich and soft from the very first sip — the Napa Cabernet everybody already trusts."]
+  ["Post & Beam Chardonnay","$20 glass / $78 bottle","The 2023 Post & Beam Chardonnay from Carneros in Napa Valley. Golden apple and lemon curd over vanilla and polished oak — Far Niente's Napa Chardonnay, and it tastes like the address."],
+  ["Belle Glos “Las Alturas” Pinot Noir","$18 / $62","The 2024 Belle Glos Las Alturas Pinot Noir from the Santa Lucia Highlands in Monterey. Dark cherry, plum and baking spice with a plush, velvet middle — a Pinot with real weight to it, not a thin one."],
+  ["Caymus Cabernet Sauvignon","$32 / $155","The 2023 Caymus Napa Valley Cabernet Sauvignon from the Wagner family. Blackberry jam, chocolate and vanilla, rich and soft from the very first sip — the Napa Cabernet everybody already trusts."]
  ],
  bottle:[
-  ["Caymus Napa Valley","the Cabernet everyone recognizes","$155"],
-  ["Gary Farrell Russian River Pinot Noir","silky, works with fish or filet","$120"],
-  ["Auntsfield Single Vineyard Sauvignon Blanc","the step up from Kim Crawford — crisp, for a seafood table","$53"]
+  ["Caymus Napa Valley 2023","Wagner family Cabernet Sauvignon from Napa Valley, the one everyone recognizes","$155"],
+  ["Gary Farrell Russian River Valley Pinot Noir 2022","Sonoma Pinot Noir, silky, works with fish or filet","$120"],
+  ["Auntsfield Single Vineyard Sauvignon Blanc 2024","Marlborough, New Zealand, the step up from Kim Crawford — crisp, for a seafood table","$53"]
  ]
 };
 
@@ -141,11 +246,11 @@ const WINE_MOVE = {
    The wine of the week leads the row; the next three are the step-up bottles from WINE_MOVE,
    in the same words. */
 const EASY_SELLS = [
- ["Robert Craig \"Affinity\" 2021","wine of the week, mountain Napa Cabernet blend for the ribeye or strip"],
- ["Caymus Napa Valley 2023","the Cabernet everyone recognizes"],
- ["Gary Farrell Russian River Valley 2022","silky Pinot, works with fish or filet"],
- ["Auntsfield Single Vineyard Sauvignon Blanc","the step up from Kim Crawford, crisp, for a seafood table"],
- ["Caymus \"California\" 2022","the Caymus name for a guest who wants it under $155"]
+ ["Robert Craig \"Affinity\" 2021","wine of the week, a Napa Valley Cabernet Sauvignon led blend for the ribeye or strip"],
+ ["Caymus Napa Valley 2023","Napa Valley Cabernet Sauvignon from the Wagner family, the one everyone recognizes"],
+ ["Gary Farrell Russian River Valley 2022","silky Russian River Valley Pinot Noir from Sonoma, works with fish or filet"],
+ ["Auntsfield Single Vineyard Sauvignon Blanc","the 2024 Marlborough Sauvignon Blanc, the step up from Kim Crawford, crisp, for a seafood table"],
+ ["Caymus \"California\" 2022","Wagner family Cabernet Sauvignon from across California, the Caymus name under $155"]
 ];
 
 const WINE_CATS = [
@@ -227,7 +332,7 @@ const WOTW = {
  why:"Better-tier bottle on our list. It’s the bridge between value Napa and serious Napa.",
  pair:"The ribeye and the New York strip first, and it works with the filet and Steak 47 too.",
  pitch:"If you’re looking for a substantial Napa Valley red to go with your steak, I’d recommend the 2021 Robert Craig Affinity. It’s Cabernet Sauvignon-led, with mountain-grown fruit that gives it extra depth and structure. You’ll find dark cassis, spice, lavender and a touch of tobacco and graphite. It’s especially good with our ribeye or New York strip.",
- short:"Our wine of the week is the Robert Craig Affinity, a mountain Napa Cabernet blend, and it’s great with the ribeye or the strip.",
+ short:"Our wine of the week is the 2021 Robert Craig Affinity, a Cabernet Sauvignon led blend from mountain vineyards in Napa Valley, and it’s great with the ribeye or the strip.",
  qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Can I get it by the glass?","No, it’s bottle only, $125."],["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
  last:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"LAST WEEK",
  what:"Sta. Rita Hills Pinot Noir from the Santa Barbara coast. A more powerful, structured style of California Pinot \u2014 named for the ten Pinot Noir clones planted on the estate.",
@@ -235,8 +340,8 @@ const WOTW = {
  structure:"Full for a Pinot, medium tannin, medium acid. Long, plush, velvety finish.",
  why:"Best-tier bottle on our list \u2014 the special Pinot for the guest who wants Pinot with more depth and presence.",
  pair:"Filet, the strip, the ribeye and the wagyu \u2014 enough structure for a steak without overpowering it.",
- pitch:"If you like Pinot Noir, our wine of the week is a special one. It’s the Sea Smoke Ten from the Sta. Rita Hills, just north of Santa Barbara. Every evening a marine fog the winery calls sea smoke rolls in from the Pacific and cools the vines. Ten is for the ten different Pinot Noir clones planted on the estate, all in one bottle. It’s their deepest, most structured Pinot, with dark berries, a little spice and a long, velvety finish. It’s beautiful with our 22 ounce bone-in ribeye.",
- short:"Our wine of the week is the Sea Smoke Ten, a deeper, bolder Pinot Noir from the Sta. Rita Hills, and it’s great with the bone-in ribeye.",
+ pitch:"If you like Pinot Noir, our wine of the week is a special one. It’s the 2023 Sea Smoke Ten Pinot Noir from the Sta. Rita Hills, just north of Santa Barbara. Every evening a marine fog the winery calls sea smoke rolls in from the Pacific and cools the vines. Ten is for the ten different Pinot Noir clones planted on the estate, all in one bottle. It’s their deepest, most structured Pinot, with dark berries, a little spice and a long, velvety finish. It’s beautiful with our 22 ounce bone-in ribeye.",
+ short:"Our wine of the week is the 2023 Sea Smoke Ten, a deeper, bolder Pinot Noir from the Sta. Rita Hills, and it’s great with the bone-in ribeye.",
  qa:[["What makes it special?","It’s named for the ten Pinot Noir clones on the estate, and it’s the winery’s deepest, most structured Pinot. Cool fog off the Pacific keeps it fresh while the fruit gets ripe."],["Isn’t Pinot usually light?","A lot of Pinot is. This one is fuller on purpose. You still get Pinot’s smoothness, with more depth and grip."],["What should I eat with it?","The 22 ounce bone-in ribeye. The marbling softens the tannins. It also works with the filet or the strip."],["How much is it?","$250 a bottle. A manager opens and pours it, in Bordeaux glasses."]]},
  contrast:[
  ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Mountain Napa blend, black cherry, currant, cedar."],
@@ -244,40 +349,40 @@ const WOTW = {
  ["Pinot drinker who wants more weight","Sea Smoke Ten","Last week\u2019s feature, full for a Pinot."]
  ],
  past:[{title:"Justin Isosceles and Groth Oakville Estate",
- a:{n:"Justin \u201cIsosceles\u201d 2021",p:"$180",tag:"EARLIER",
+ a:{n:"Justin \u201cIsosceles\u201d 2021",wine:"Justin \"Isosceles\" 2021",p:"$180",tag:"EARLIER",
  what:"Paso Robles Bordeaux-style California blend \u2014 warm, bold, and ripe. Structured and dark without being another standard Napa Cab.",
  flavor:"Black cherry, cassis, plum, dried herbs, vanilla spice.",
  structure:"Full body, medium-plus tannin, medium acid. A structured Bordeaux-style finish with dark fruit.",
  why:"Better-tier bottle on our list \u2014 the bold red for the guest who wants something other than Napa.",
  pair:"Delmonico Ribeye and the bigger steaks \u2014 our list pairs it with NY strip, short rib, and the Delmonico.",
- pitch:"If you want something bold that isn\u2019t another Napa Cab, Justin Isosceles is the one \u2014 a Paso Robles Bordeaux-style blend with black cherry, cassis, dried herbs, and vanilla spice, and enough structure to stand up to the Delmonico."},
- b:{n:"Groth Oakville Estate 2022",p:"$150",tag:"EARLIER",
+ pitch:"If you want something bold that isn\u2019t another Napa Cab, the 2021 Justin Isosceles is the one \u2014 a Cabernet Sauvignon led blend with Cabernet Franc and Merlot from Paso Robles, with black cherry, cassis, dried herbs, and vanilla spice, and enough structure to stand up to the Delmonico."},
+ b:{n:"Groth Oakville Estate 2022",wine:"Groth Oakville Estate 2022",p:"$150",tag:"EARLIER",
  what:"Oakville, Napa \u2014 classic Cabernet power.",
  flavor:"Blackberry, cassis, dark plum, cocoa, cedar, baking spice.",
  structure:"Full body, high tannin, medium acid. Structured, classic Oakville steak finish.",
  why:"Better-tier Oakville Cabernet \u2014 the classic steakhouse Napa bottle.",
  pair:"Ribeye, Mo's Tomahawk, and the dry-aged cuts \u2014 the tannin is built for marbling.",
- pitch:"Classic Oakville Cabernet: dark fruit, cocoa, cedar, and tannin for marbling. Power with polish \u2014 Oakville depth that stays smooth and approachable."},
+ pitch:"The 2022 Groth Oakville Estate Cabernet Sauvignon from Oakville in Napa Valley. Dark fruit, cocoa, cedar, and tannin for marbling. Power with polish \u2014 Oakville depth that stays smooth and approachable."},
  contrast:[
  ["Bold red, but not another Napa Cab","Justin Isosceles","Paso Robles Bordeaux-style blend \u2014 black cherry, dried herbs, vanilla spice."],
  ["Classic Napa steakhouse Cab","Groth Oakville Estate","Oakville dark fruit, cocoa, cedar, and tannin for marbling."],
  ["Ribeye or Mo's Tomahawk","Groth Oakville Estate","High tannin cuts through the fat."]
  ]},
  {title:"Power vs Precision",
- a:{n:"Caymus Special Selection Cabernet 2019",p:"$525",tag:"POWER",
+ a:{n:"Caymus Special Selection Cabernet 2019",wine:"Caymus Special Select 2019",p:"$525",tag:"POWER",
  what:"Napa Valley Cabernet. The flagship from Caymus and the top expression of the Wagner family style. Only made when vineyard lots meet the winery's highest standards.",
  flavor:"Blackberry, cassis, dark cherry, cocoa, rich Napa fruit. With age it picks up cedar, tobacco, graphite, and baking spice.",
  structure:"Full-bodied, rich, plush texture, polished tannins, long finish. Power without harshness.",
  why:"Flagship status, limited production, vineyard and barrel selection, aging potential, brand prestige. It is the only wine ever named Wine Spectator's Wine of the Year twice.",
  pair:"Filet, ribeye, Miso Seabass, mushroom dishes, steak enhancements.",
- pitch:"If you want the bigger, richer side of the feature, Caymus Special Selection is the power bottle. It is plush, concentrated, and polished, with dark fruit, cocoa, soft tannin, and a long finish."},
- b:{n:"Gary Farrell Russian River Valley Pinot Noir 2022",p:"$120",tag:"PRECISION",
+ pitch:"If you want the bigger, richer side of the feature, the 2019 Caymus Special Selection is the power bottle, a Napa Valley Cabernet Sauvignon from the Wagner family. It is plush, concentrated, and polished, with dark fruit, cocoa, soft tannin, and a long finish."},
+ b:{n:"Gary Farrell Russian River Valley Pinot Noir 2022",wine:"Gary Farrell Russian River Valley 2022",p:"$120",tag:"PRECISION",
  what:"Russian River Valley Pinot Noir. A benchmark name for cool-climate Russian River Pinot. The sell is balance, elegance, and vineyard expression, not size.",
  flavor:"Layered red fruit, bright aromatics, freshness, subtle earthy detail.",
  structure:"Medium-bodied, silky, vibrant acidity, elegant structure, long finish. Refined and detailed instead of heavy.",
  why:"Russian River terroir, cool-climate farming, craftsmanship, balance. Morning fog from the Pacific slows ripening and extends the growing season, so the fruit keeps acidity while building flavor.",
  pair:"Seabass, salmon, meatballs, mushroom dishes, filet mignon.",
- pitch:"If you want the more elegant side of the feature, Gary Farrell is the precision bottle. It is silky, bright, aromatic, and food friendly, with more finesse than weight."},
+ pitch:"If you want the more elegant side of the feature, the 2022 Gary Farrell Russian River Valley Pinot Noir from Sonoma is the precision bottle. It is silky, bright, aromatic, and food friendly, with more finesse than weight."},
  contrast:[
  ["Big, rich, luxury red","Caymus Special Selection","Full body, plush fruit, polished tannin, prestige."],
  ["Steakhouse statement bottle","Caymus Special Selection","Flagship Napa Cab with ageability and collectability."],

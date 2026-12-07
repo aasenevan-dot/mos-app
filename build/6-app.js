@@ -188,10 +188,22 @@ function wineCard(w,open,noid){
     <summary class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.r)}</div></div>
       <div class="wright"><span class="cprice">${esc(w.p)}</span><span class="tag ${w.t.toLowerCase()}">${w.t}</span></div></summary>
     <div class="cbody"><b>Tastes like:</b> ${esc(w.f)}<br><b>Structure:</b> tannin ${esc(w.T)} &middot; acid ${esc(w.A)} &middot; body ${esc(w.B)}<br><b>Finish:</b> ${esc(w.fin)}<br><b>Pair with:</b> ${esc(w.pair)}</div>
-    <div class="pitch">&ldquo;${esc(w.pitch)}&rdquo;</div>
+    ${wineFour(w.n)}
+    <div class="pitch">&ldquo;${esc(wineSay(w.n,w.pitch))}&rdquo;</div>
     ${wineGuideIdx(w.n)>=0?`<button type="button" class="wglink" onclick="openWineGuide(${wineGuideIdx(w.n)})">Read the full server guide &rsaquo;</button>`:""}
     <div class="tags"><span class="tag ${w.t.toLowerCase()}">${w.t}</span><span class="tag">${(WINE_TYPES.find(c=>c[0]===w.v)||[,w.v])[1]}</span>${w.btg?`<span class="tag good">BY THE GLASS</span>`:""}${w.c==="old"?`<span class="tag">Old World</span>`:""}</div>
   </details>`;
+}
+/* The four facts (12/6, Evan): grape, region, producer and year on every wine, every time.
+   WINE_ID (2-data-wine.js) holds them; the pitch opens with its `say` line. A wine whose
+   fact is not on our list or not confirmed shows a "check the label" line. */
+function wineFour(n){
+  const d=typeof WINE_ID!=="undefined"&&WINE_ID[n]; if(!d)return "";
+  return `<div class="w4"><div><span>Grape</span>${esc(d.g)}</div><div><span>Region</span>${esc(d.r)}</div><div><span>Producer</span>${esc(d.p)}</div><div><span>Year</span>${esc(d.y)}</div></div>${d.chk?`<div class="w4chk"><b>Check the label:</b> ${esc(d.chk)}</div>`:""}`;
+}
+function wineSay(n,rest){
+  const d=typeof WINE_ID!=="undefined"&&WINE_ID[n];
+  return d?(rest?d.say+" "+rest:d.say):(rest||"");
 }
 /* Easy sells sit above everything. A tap jumps to that wine in the list and opens it. */
 function easySells(){
@@ -943,7 +955,7 @@ function search(q){
     score += toks.filter(x=>!wordHit(x)&&x.length>=4&&nameWords.some(wd=>nearWord(wd,x))).length;
     hits.push({w,t,d,tab,score,act,dh});
   };
-  WINES.forEach(x=>{if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p]))add("Wine",x.n+" — "+x.p,x.pitch,"wine");});
+  WINES.forEach(x=>{const d=(typeof WINE_ID!=="undefined"&&WINE_ID[x.n])||{};if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p,d.g,d.r,d.p,d.y,d.say]))add("Wine",x.n+" — "+x.p,wineSay(x.n,x.pitch),"wine");});
   COCKTAILS.forEach(x=>{const gl=(COCKTAIL_GRPS.find(g=>g[0]===x.grp)||[])[1]||"";if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,gl,x.grp==="specialty"?"seasonal holiday christmas new":"",x.base||"",x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail"+(x.base?" · "+x.base:""),x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
   /* drink notes (the Secret Santa verbal sells live only here) and the wine tab's easy sells */
   DRINK_NOTES.forEach(n=>{if(matches([n[0],n[1],"drink cocktail"]))add("Drinks",n[0],n[1],"cocktails","go('cocktails','#sec-drinkmenu')");});
@@ -1975,7 +1987,7 @@ function build(){
     <div class="sechead" id="sec-floor"><h2>Floor plan</h2><span>${FLOORMAP.reduce((n,r)=>n+r.tables.length,0)} tables across ${FLOORMAP.length} rooms</span></div>
     <p class="sub" style="margin:0 0 8px">Seat 1 usually faces the front door. Number clockwise from there unless it is a booth. Tap a table to plot a party on it.</p>
     <div class="fproom" id="fpRooms"></div>
-    <div class="fpstage" id="fpStage"></div>
+    <div class="fpscroll" id="fpScroll"><div class="fpstage" id="fpStage"></div></div>
     <div class="fplegend" id="fpLegend"></div>
     <div class="fpdetail" id="fpDetail"></div>
     <div class="sechead"><h2>Tonight's book</h2><span>what you have plotted</span></div>
@@ -2106,7 +2118,7 @@ function dishPic(name){
 /* ---------- INTERACTIVE FLOOR PLAN ----------
    Rendered from FLOORMAP (positions) + SECTIONS (who has what tonight). Edit
    SECTIONS and the plan recolours — that is the daily update, no code change. */
-var FPROOM, FPSEL, FPSHOWSEC, FPMERGED, FPPARTY, FPWHO, FPDAY;
+var FPROOM, FPSEL, FPSHOWSEC, FPMERGED, FPPARTY, FPWHO, FPDAY, FPALLSEATS;
 var FPSENT, FPJOINED, FPINCOMING, FPSHAREMSG;
 var FPCOLORS=["#7A2E26","#1F6B4F","#2F5D8A","#8A5A12","#6B3E7A","#0F6E70","#9B4A2F","#4A6B1F","#7A2050","#3D5A80"];
 /* What the floor typed in tonight — merges, parties, who has which section. Kept in
@@ -2233,16 +2245,105 @@ function fpSeatDot(key,cx,cy,rx,ry,dir){
   const v=FPDIRV[dir]; if(!v)return "";
   return `<i class="fpseat1${FPSEL===key?" sel":""}" style="left:${(cx+v[0]*rx).toFixed(2)}%;top:${(cy+v[1]*ry).toFixed(2)}%" title="Seat 1" aria-label="Seat 1">1</i>`;
 }
+/* Every seat around a table, for the "Show all seat numbers" switch. Worked in stage-width
+   units (the stage is 100 wide and 92 tall), clockwise from seat 1, the same way the
+   printed plan places them. Returns [x%,y%] pairs. */
+var FPFOOT={d:[9.5,9.5],sq:[9,9],b:[13,7.36],bv:[8,11.96],r:[9,9],bar:[5.4,5.4],banq:[8,20.24],vault:[13,18.4]};
+var FPANG={E:0,SE:45,S:90,SW:135,W:180,NW:225,N:270,NE:315};
+function fpSeatSpots(tb){
+  if(!tb.seat1||tb.seats<2||tb.shape==="bar")return [];
+  const G=2.5, f=FPFOOT[tb.shape]||[9,9], w=f[0], h=f[1], cx=tb.x, cy=tb.y*0.92, out=[];
+  const T=cy-h/2-G, B=cy+h/2+G, L=cx-w/2-G, R=cx+w/2+G;
+  const pct=p=>[p[0],p[1]/0.92];
+  if(tb.shape==="vault"){
+    const segs=[[[R,B],[L,B]],[[L,B],[L,T]],[[L,T],[R,T]]];
+    const lens=segs.map(sg=>Math.hypot(sg[1][0]-sg[0][0],sg[1][1]-sg[0][1])), tot=lens.reduce((a,b)=>a+b,0);
+    for(let i=0;i<tb.seats;i++){
+      let d=tot*i/(tb.seats-1), k=0;
+      while(k<segs.length-1&&d>lens[k]){d-=lens[k];k++;}
+      const p=segs[k][0], q=segs[k][1], t=d/lens[k];
+      out.push(pct([p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t]));
+    }
+    return out;
+  }
+  if(tb.shape==="banq"&&tb.seats===8&&tb.seat1==="N"){
+    const ys=[-h/3.4,0,h/3.4];
+    out.push([cx,T]); ys.forEach(y=>out.push([R,cy+y])); out.push([cx,B]);
+    ys.slice().reverse().forEach(y=>out.push([L,cy+y]));
+    return out.map(pct);
+  }
+  const P=tb.shape==="b"?{NE:[cx+w/4,T],SE:[cx+w/4,B],SW:[cx-w/4,B],NW:[cx-w/4,T],E:[R,cy],W:[L,cy],N:[cx,T],S:[cx,B]}
+                        :{NE:[R,cy-h/4],SE:[R,cy+h/4],SW:[L,cy+h/4],NW:[L,cy-h/4],E:[R,cy],W:[L,cy],N:[cx,T],S:[cx,B]};
+  /* booths stand close end to end, so their end seats sit tighter to the table */
+  const g2=G-1;
+  if(tb.shape==="b"){P.E=[R-g2,cy];P.W=[L+g2,cy];} else if(tb.shape==="bv"){P.N=[cx,T+g2];P.S=[cx,B-g2];}
+  if(tb.pos&&(tb.shape==="b"||tb.shape==="bv"))return tb.pos.map(k=>pct(P[k]));
+  if((tb.shape==="b"||tb.shape==="bv")&&tb.seats===4&&tb.seat1.length===2){
+    const ord=["NE","SE","SW","NW"], k=ord.indexOf(tb.seat1);
+    for(let i=0;i<4;i++)out.push(pct(P[ord[(k+i)%4]]));
+    return out;
+  }
+  if((tb.shape==="b"||tb.shape==="bv")&&P[tb.seat1]&&tb.seat1.length===1){
+    const ord=["N","E","S","W"], k=ord.indexOf(tb.seat1), st=tb.seats===2?2:1;
+    for(let i=0;i<tb.seats;i++)out.push(pct(P[ord[(k+i*st)%4]]));
+    return out;
+  }
+  const a0=FPANG[tb.seat1]; if(a0==null)return [];
+  const rect=tb.shape==="b"||tb.shape==="bv"||tb.shape==="sq";
+  const step=rect?(tb.seats===2?180:90):360/tb.seats;
+  for(let i=0;i<tb.seats;i++){
+    const a=(a0+i*step)*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
+    let e;
+    if(tb.shape==="d")e=(w*Math.SQRT2/2)/(c+s);
+    else if(tb.shape==="r")e=w/2;
+    else e=Math.min(c>1e-9?(w/2)/c:1e9, s>1e-9?(h/2)/s:1e9);
+    out.push(pct([cx+Math.cos(a)*(e+G), cy+Math.sin(a)*(e+G)]));
+  }
+  return out;
+}
+function fpAllSeats(tb){
+  return fpSeatSpots(tb).map((p,i)=>`<i class="${i===0?"fpseat1":"fpseatn"}${FPSEL===tb.t?" sel":""}" style="left:${p[0].toFixed(2)}%;top:${p[1].toFixed(2)}%" aria-label="Seat ${i+1}">${i+1}</i>`).join("");
+}
 function fpBadge(key,cx,cy,h){
   const pt=(FPPARTY||{})[key]; if(!pt)return "";
   const label=[pt.t||"",pt.n?pt.n+" top":""].filter(Boolean).join(" · ");
   if(!label)return "";
   return `<b class="fppty" style="left:${cx}%;top:${(cy+h/2+0.6).toFixed(2)}%">${esc(label)}</b>`;
 }
+/* The whole floor, drawn like the printed host sheet (FLOOR_WHOLE). Same tables, same
+   taps, sections and seating as the room views; no seat dots, because the sheet's icons
+   are too small to ring and seat 1 lives on the room views. A pushed-together pair is
+   drawn as its two halves, both outlined, because the sheet never moves a table. */
+function fpWholeOn(){ return FPROOM===-1&&typeof FLOOR_WHOLE!=="undefined"; }
+function renderWhole(wrap){
+  const W=FLOOR_WHOLE, px=v=>(v/W.w*100).toFixed(2), py=v=>(v/W.h*100).toFixed(2);
+  const known={}; FLOORMAP.forEach(r=>r.tables.forEach(tb=>known[tb.t]=1));
+  const art=W.art.map(a=>`<i class="fpart ${a[0]}" style="left:${px(a[1])}%;top:${py(a[2])}%;width:${px(a[3])}%;height:${py(a[4])}%"></i>`).join("");
+  const lbl=W.labels.map(l=>`<b class="fplbl" style="left:${px(l[1])}%;top:${py(l[2])}%">${esc(l[0])}</b>`).join("");
+  const badged={};
+  const tbs=W.tables.filter(t=>known[t[0]]).map(t=>{
+    const key=fpKey(t[0]), merged=key!==t[0];
+    const sec=FPSHOWSEC?fpSectionOf(t[0]):null;
+    const bg=sec?`background:${FPCOLORS[sec.i%FPCOLORS.length]};`:"";
+    const seated=(FPPARTY||{})[key]?" seated":"";
+    const rot=t[6]?`transform:translate(-50%,-50%) rotate(${t[6]}deg);`:"";
+    const sp=t[6]?` style="transform:rotate(${-t[6]}deg)"`:"";
+    let badge="";
+    if(!badged[key]){ badged[key]=1; badge=fpBadge(key,px(t[1]),+py(t[2]),+py(t[5])); }
+    return `<div class="fptable fw ${t[3]}${FPSEL===key?" sel":""}${seated}${merged?" mergedw":""}" style="left:${px(t[1])}%;top:${py(t[2])}%;width:${px(t[4])}%;height:${py(t[5])}%;${rot}${bg}"
+      onclick="fpPick('${key}')" role="button" aria-label="Table ${esc(t[0])}"><span${sp}>${esc(t[0])}</span></div>${badge}`;
+  }).join("");
+  wrap.innerHTML=art+lbl+tbs;
+}
 function renderFloor(){
   const wrap=$("#fpStage"); if(!wrap||typeof FLOORMAP==="undefined")return;
-  if(FPROOM==null)FPROOM=0;
+  if(FPROOM==null)FPROOM=(typeof FLOOR_WHOLE!=="undefined")?-1:0;
+  if(FPROOM===-1&&typeof FLOOR_WHOLE==="undefined")FPROOM=0;
   if(!FPMERGED)fpLoad();
+  const whole=fpWholeOn();
+  wrap.classList.toggle("whole",whole);
+  const scr=$("#fpScroll"); if(scr)scr.classList.toggle("on",whole);
+  if(whole){ renderWhole(wrap); fpChrome(); return; }
   const room=FLOORMAP[FPROOM];
   const boxes=fpMergedBoxes(room);
   const hidden={}; boxes.forEach(g=>{hidden[g.a.t]=1;hidden[g.b.t]=1;});
@@ -2252,7 +2353,8 @@ function renderFloor(){
     const bg=sec?`background:${FPCOLORS[sec.i%FPCOLORS.length]}`:"";
     const seated=(FPPARTY||{})[tb.t]?" seated":"";
     const r=FPRAD[tb.shape];
-    const dot=(r&&tb.seats>1&&tb.shape!=="bar")?fpSeatDot(tb.t,tb.x,tb.y,r[0],r[1],tb.seat1):"";
+    const all=FPALLSEATS?fpAllSeats(tb):"";
+    const dot=all||((r&&tb.seats>1&&tb.shape!=="bar")?fpSeatDot(tb.t,tb.x,tb.y,r[0],r[1],tb.seat1):"");
     const sz=FPSZ[tb.shape]||[9,9];
     return `<div class="fptable ${tb.shape}${FPSEL===tb.t?" sel":""}${seated}" style="left:${tb.x}%;top:${tb.y}%;${bg}"
       onclick="fpPick('${tb.t}')" role="button" aria-label="Table ${esc(tb.lbl||tb.t)}"><span>${esc(tb.lbl||tb.t)}</span></div>${dot}${fpBadge(tb.t,tb.x,tb.y,sz[1])}`;
@@ -2269,16 +2371,30 @@ function renderFloor(){
   }).join("");
 
   wrap.innerHTML=singles+groups;
-  $("#fpRooms").innerHTML=FLOORMAP.map((r,i)=>
+  fpChrome();
+}
+/* The room buttons, the legend and the panels under the plan, shared by both views. */
+function fpChrome(){
+  const whole=fpWholeOn();
+  $("#fpRooms").innerHTML=((typeof FLOOR_WHOLE!=="undefined")?
+    `<button class="${whole?"on":""}" onclick="fpRoom(-1)">Whole floor</button>`:"")+FLOORMAP.map((r,i)=>
     `<button class="${i===FPROOM?"on":""}" onclick="fpRoom(${i})">${esc(r.room)}</button>`).join("");
   $("#fpLegend").innerHTML=(typeof SECTIONS==="undefined")?"":
     `<button class="${FPSHOWSEC?"on":""}" onclick="fpToggleSections()">${FPSHOWSEC?"Hide sections":"Show tonight's sections"}</button>`+
+    (whole?"":`<button id="fpSeatsT" class="${FPALLSEATS?"on":""}" onclick="fpToggleSeats()">${FPALLSEATS?"Show seat 1 only":"Show all seat numbers"}</button>`)+
     (FPSHOWSEC?SECTIONS.map((s,i)=>{const w=fpWhoOf(i);
       return `<button onclick="fpPick('${fpKey(s.tables[0])}')"><span class="sw" style="background:${FPCOLORS[i%FPCOLORS.length]}"></span>${esc(s.name||"")}${w?' <i style="font-style:normal;color:var(--dim)">'+esc(w)+'</i>':""}</button>`;}).join(""):"");
   fpDetail(); fpBook(); fpWhoBox(); fpShareBox();
 }
 function fpFind(key){
-  const room=FLOORMAP[FPROOM];
+  if(FPROOM===-1){
+    for(let i=0;i<FLOORMAP.length;i++){ const f=fpFindIn(FLOORMAP[i],key); if(f)return f; }
+    return null;
+  }
+  return fpFindIn(FLOORMAP[FPROOM],key);
+}
+function fpFindIn(room,key){
+  if(!room)return null;
   const g=fpMergedBoxes(room).find(x=>x.id===key);
   if(g)return {merged:true,g:g,seats:g.seats,seat1:g.seat1,label:"Tables "+g.id,room:room};
   const tb=room.tables.find(x=>x.t===key);
@@ -2287,14 +2403,19 @@ function fpFind(key){
 }
 function fpDetail(){
   const box=$("#fpDetail"); if(!box)return;
-  const room=FLOORMAP[FPROOM];
   const f=FPSEL?fpFind(FPSEL):null;
   if(!f){
+    if(FPROOM===-1){
+      box.innerHTML=`<div class="meta">The whole floor, laid out like the host sheet. Tap any table to seat it and see who has it. Open a room for seat 1. On a phone, swipe the map sideways for the Curry.</div>`;
+      return;
+    }
+    const room=FLOORMAP[FPROOM];
     box.innerHTML=`<div class="meta">${esc(room.sub)} &middot; ${room.tables.length} tables. Tap any table to seat it, see who has it, and find seat 1.</div>`;
     return;
   }
-  const SHAPE={d:"Four-top",b:"Booth",bv:"Booth",r:"Round",bar:"Bar seat",banq:"Banquette",vault:"Private room"};
-  const kind=f.merged?"Pushed together":(SHAPE[f.tb.shape]||f.tb.shape);
+  const room=f.room;
+  const SHAPE={d:"Table",sq:"Square table",b:"Booth",bv:"Booth",r:"Round",bar:"Bar seat",banq:"Banquette",vault:"Private room"};
+  const kind=f.merged?"Pushed together":(f.tb.kind||(f.tb.shape==="d"&&f.tb.seats===4?"Four-top":(SHAPE[f.tb.shape]||f.tb.shape)));
   if(!f.merged&&f.tb.lbl)f.label=f.tb.lbl;
   const sec=fpSectionOf(f.merged?f.g.a.t:f.tb.t);
   const ring=fpSeatRing({seat1:f.seat1,seats:f.seats});
@@ -2624,7 +2745,7 @@ function fpSyncStart(){
   });
 }
 function fpPick(t){
-  if(!FLOORMAP[FPROOM]||!fpFind(t)){
+  if(FPROOM!==-1&&(!FLOORMAP[FPROOM]||!fpFind(t))){
     const ri=FLOORMAP.findIndex(r=>r.tables.some(x=>x.t===t)||fpMergedBoxes(r).some(g=>g.id===t));
     if(ri>=0)FPROOM=ri;
   }
@@ -2633,6 +2754,7 @@ function fpPick(t){
 }
 function fpRoom(i){ FPROOM=i; FPSEL=null; renderFloor(); }
 function fpToggleSections(){ FPSHOWSEC=!FPSHOWSEC; renderFloor(); }
+function fpToggleSeats(){ FPALLSEATS=!FPALLSEATS; renderFloor(); }
 
 function openFloor(name){
   const r=(typeof FLOOR!=="undefined"?FLOOR:[]).find(x=>x.n===name); if(!r)return;
@@ -3190,6 +3312,7 @@ function wotwCard(w,extra){
   return `<div class="card hl">
     <div class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.tag||"")}</div></div><div class="cprice">${esc(w.p)}</div></div>
     <div class="cbody">${rows}${extra||""}</div>
+    ${w.wine?wineFour(w.wine):""}
     ${w.pitch?`<div class="pitch">&ldquo;${esc(w.pitch)}&rdquo;</div>`:""}
     ${w.short?`<div class="cbody" style="margin-top:8px"><b>Short version:</b> &ldquo;${esc(w.short)}&rdquo;</div>`:""}
     ${w.qa&&w.qa.length?`<div class="cbody" style="margin-top:8px"><b>If they ask</b><ul class="steps">${w.qa.map(q=>`<li><b class="inl">${esc(q[0])}</b> ${esc(q[1])}</li>`).join("")}</ul></div>`:""}

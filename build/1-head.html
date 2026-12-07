@@ -583,6 +583,26 @@ html.dark .fppty{background:var(--gold2);color:#20140f;border-color:rgba(255,255
 .fptable.bar{width:5.4%;aspect-ratio:1;border-radius:50%;font-size:8px}
 .fptable.bar::after{content:"";position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px}
 .fptable.banq{width:8%;height:22%;border-radius:8px}
+/* THE WHOLE FLOOR (12/6): the printed host sheet, redrawn. Every size and spot comes from
+   the renderer as a % of the stage, so nothing here sets a width. On a phone the stage
+   keeps a readable width and the box scrolls sideways instead of shrinking the tables. */
+.fpscroll.on{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 2px;border-radius:14px}
+.fpscroll.on .fpstage{margin:0}
+.fpstage.whole{aspect-ratio:1/1.201;min-width:560px;container-type:inline-size}
+.fpstage.whole .fptable{font-size:9px;font-size:1.55cqw;aspect-ratio:auto;border-width:1.5px}
+.fpstage.whole .fptable.bar{font-size:7px;font-size:1.15cqw;letter-spacing:-.04em}
+.fpstage.whole .fptable.d{border-radius:3px}
+.fpstage.whole .fptable.sq{border-radius:3px}
+.fpstage.whole .fptable.mergedw{border-style:dashed;border-color:var(--gold)}
+.fpart{position:absolute;display:block;pointer-events:none}
+.fpart.wall{background:var(--dim);opacity:.55;border-radius:1px}
+.fpart.booth,.fpart.part{background:rgba(var(--acc-rgb),.13);border-radius:3px}
+.fpart.band{background:rgba(var(--acc-rgb),.07);border-radius:4px}
+.fpart.counter{background:rgba(var(--acc-rgb),.30);border-radius:2px}
+.fpart.arcR{background:rgba(var(--acc-rgb),.13);border-radius:0 999px 999px 0}
+.fpart.arcT{background:rgba(var(--acc-rgb),.13);border-radius:999px 999px 0 0}
+.fplbl{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+  font-size:9px;font-size:1.35cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .fpdetail{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 15px}
 .fpdetail .n{font-family:Georgia,serif;font-size:22px;font-weight:800;color:var(--gold);line-height:1}
 .fpdetail .meta{color:var(--dim);font-size:12.5px;margin-top:4px}
@@ -601,6 +621,15 @@ html.dark .fpseats i{background:rgba(var(--acc-rgb),.16);border-color:rgba(var(-
 .fpseat1.sel{background:var(--brand);border-color:var(--gold2);width:6.4%;font-size:11.5px}
 html.dark .fpseat1{background:var(--gold2);color:#20140F;border-color:var(--card)}
 html.dark .fpseat1.sel{background:var(--gold);color:#20140F;border-color:var(--txt)}
+/* every other seat, shown only when "Show all seat numbers" is on: smaller and quieter than seat 1 */
+.fpseatn{position:absolute;transform:translate(-50%,-50%);width:4.2%;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--card);color:var(--gold);border:1.5px solid var(--gold);
+  font-style:normal;font-weight:800;font-size:8.5px;line-height:1;letter-spacing:0;
+  pointer-events:none;z-index:2}
+html.dark .fpseatn{background:var(--card2);color:var(--gold2);border-color:var(--gold2)}
+.fpseatn.sel{background:var(--gold);color:#FFF8EF;border-color:var(--cream)}
+html.dark .fpseatn.sel{background:var(--gold2);color:#20140F;border-color:var(--card)}
 .fplegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .fplegend button{border:1px solid var(--line);background:var(--card);border-radius:999px;
   padding:4px 10px;font-size:11.5px;color:var(--txt);cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -739,6 +768,9 @@ details.acc>.accbody .sechead{margin-top:18px}
 /* Bottle guides on the Wine tab: small section labels inside the accordion, and the link on a wine card */
 .wgh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:18px 0 6px}
 .wgh:first-child{margin-top:6px}
+.w4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;margin-top:10px;font-size:13px;line-height:1.35}
+.w4 span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.w4chk{margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--dim);border-left:3px solid var(--gold);padding:2px 0 2px 8px}
 .wglink{display:inline-block;margin-top:10px;background:none;border:1px solid var(--line2);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
 .totop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--cream);border:0;font-size:17px;font-weight:800;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(41,37,37,.35)}
 .totop.show{display:block}
@@ -1174,6 +1206,9 @@ details.wrow[open]>summary:after{transform:rotate(225deg);margin-top:11px}
 .fptable.sq{height:0;padding-bottom:9%}
 .fptable.bar{height:0;padding-bottom:5.4%}
 .fpseat1{height:0;padding-bottom:5.2%}
+.fpseatn{height:0;padding-bottom:4.2%}
+.fpstage.whole{padding-bottom:120.1%}
+.fpstage.whole .fptable{padding-bottom:0}
 }
 /* ---------- SAFE AREAS (12/1 quality pass) ----------
    viewport-fit=cover lets the page run under the notch, the Dynamic Island and the home

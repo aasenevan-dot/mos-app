@@ -1,102 +1,164 @@
-/* ============ FLOOR MAP — hand-plotted from the printed plans ============
-   Positions are percentages on a 100x100 grid per room, read off the photographed
-   plans (Main, Curry, Smockton, Bar) and cross-checked against the marked-up
-   whole-restaurant sheet. They are a faithful arrangement, not a survey — the
-   relative layout is right, the inches are not.
+/* ============ FLOOR MAP ============
+   Re-plotted 12/6 from the printed host sheet (Evan: "here is the map perfectly").
+   Two drawings share one set of table numbers:
+   - FLOOR_WHOLE is the whole floor exactly as the sheet draws it: every table where the
+     sheet puts it, in the sheet's own shapes, with the walls, booths and the bar. It is the
+     "Whole floor" view and the first thing the plan shows.
+   - FLOORMAP is the room by room view. Positions follow the sheet. Shapes and seat counts
+     follow what Evan dictated, which is more exact than the sheet's icons (the sheet draws
+     21 to 24 and 31 to 32 as diamonds and 11 to 14 standing up).
+   Positions are percentages of each room's stage. They are a faithful arrangement, not a
+   survey.
 
-   shape: "d" diamond (four-top, rotated square) · "b" booth (wide rectangle)
+   shape: "d" diamond (rotated square) · "b" booth (wide rectangle)
           "bv" booth stood vertically (tall rectangle) · "sq" square table
           "r" round · "bar" bar stool · "banq" banquette
    seats: how many it sits. seat1: where seat 1 sits, as a compass point.
           Seat 1 usually faces the front door; number clockwise from there.
           Tables 11 to 14 are horizontal booths: seat 1 is the bottom right corner (SE).
           New Lounge 101 to 103: seat 1 is the right side (E).
+          Booths 41 to 43 and 101 to 103 seat 3: the wall side has no seat 4.
+          Lounge rounds 201 to 203 are six tops. 403 is round on the sheet.
+          Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side,
+          seat 1 at the bottom of the left side (SW), seat 2 above it, then 3 and 4 down the right.
+          Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
+          clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
+          Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round
+          six-top, 31 and 32 are square two-tops. `kind` overrides the table's label.
+          Smockton 91 is an eight top; 91B is a two top with seat 1 on the right (E).
+          A table with no seat1 has not had its seat 1 confirmed yet (501 to 504, 405, 93B).
    ============ */
 const FLOORMAP = [
- {room:"Main", sub:"the room you are in most nights", tables:[
-   {t:"43", x:33, y:13, shape:"b", seats:4, seat1:"W"},
-   {t:"42", x:55, y:13, shape:"b", seats:4, seat1:"W"},
-   {t:"41", x:77, y:13, shape:"b", seats:4, seat1:"W"},
-   {t:"32", x:47, y:37, shape:"d", seats:4, seat1:"NE"},
-   {t:"31", x:66, y:37, shape:"d", seats:4, seat1:"NE"},
-   {t:"100", lbl:"Vault", x:13.5, y:57, shape:"vault", seats:15, seat1:"SE",
-    note:"The private room. Seats horseshoe clockwise from seat 1 at the bottom right — the entrance side is a door, so nobody sits there."},
-   {t:"24", x:28, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"23", x:47, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"22", x:66, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"21", x:85, y:57, shape:"d", seats:4, seat1:"NE"},
-   {t:"14", x:28, y:82, shape:"b", seats:4, seat1:"SE"},
-   {t:"13", x:47, y:82, shape:"b", seats:4, seat1:"SE"},
-   {t:"12", x:66, y:82, shape:"b", seats:4, seat1:"SE"},
-   {t:"11", x:85, y:82, shape:"b", seats:4, seat1:"SE"}
+ {room:"Main", sub:"the main dining room and the Vault", tables:[
+   {t:"43", x:41, y:12, shape:"b", seats:3, seat1:"W"},
+   {t:"42", x:61, y:12, shape:"b", seats:3, seat1:"W"},
+   {t:"41", x:80, y:12, shape:"b", seats:3, seat1:"W"},
+   {t:"501", x:10, y:27, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
+   {t:"502", x:23, y:27, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
+   {t:"32", x:55, y:37, shape:"sq", seats:2, seat1:"N"},
+   {t:"31", x:72, y:37, shape:"sq", seats:2, seat1:"N"},
+   {t:"24", x:39, y:49, shape:"r", seats:6, seat1:"NE"},
+   {t:"21", x:89, y:49, shape:"r", seats:6, seat1:"NE"},
+   {t:"23", x:55, y:58, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
+   {t:"22", x:72, y:58, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
+   {t:"503", x:10, y:60, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
+   {t:"504", x:23, y:60, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
+   {t:"14", x:37, y:87, shape:"b", seats:4, seat1:"SE"},
+   {t:"13", x:52, y:87, shape:"b", seats:4, seat1:"SE"},
+   {t:"12", x:72, y:87, shape:"b", seats:4, seat1:"SE"},
+   {t:"11", x:87, y:87, shape:"b", seats:4, seat1:"SE"}
  ]},
- {room:"Bar / Lounge", sub:"25 seated, plus the bar top", tables:[
-   {t:"404", x:24, y:11, shape:"d", seats:4, seat1:"NE"},
-   {t:"403", x:42, y:11, shape:"d", seats:4, seat1:"NE"},
-   {t:"402", x:60, y:11, shape:"d", seats:4, seat1:"NE"},
-   {t:"401", x:78, y:11, shape:"d", seats:4, seat1:"NE"},
-   {t:"302", x:38, y:27, shape:"d", seats:4, seat1:"NE"},
-   {t:"301", x:56, y:27, shape:"d", seats:4, seat1:"NE"},
-   {t:"B1", x:14, y:44, shape:"bar", seats:1},{t:"B2", x:20, y:44, shape:"bar", seats:1},
-   {t:"B3", x:26, y:44, shape:"bar", seats:1},{t:"B4", x:32, y:44, shape:"bar", seats:1},
-   {t:"B5", x:38, y:44, shape:"bar", seats:1},{t:"B6", x:44, y:44, shape:"bar", seats:1},
-   {t:"B7", x:50, y:44, shape:"bar", seats:1},{t:"B8", x:56, y:44, shape:"bar", seats:1},
-   {t:"B9", x:62, y:44, shape:"bar", seats:1},{t:"B10", x:68, y:44, shape:"bar", seats:1},
-   {t:"B11", x:74, y:44, shape:"bar", seats:1},
-   {t:"B12", x:81, y:50, shape:"bar", seats:1},{t:"B13", x:81, y:56, shape:"bar", seats:1},
-   {t:"B14", x:81, y:62, shape:"bar", seats:1},
-   {t:"203", x:26, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"202", x:44, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"201", x:62, y:63, shape:"r", seats:2, seat1:"NE"},
-   {t:"103", x:28, y:84, shape:"b", seats:4, seat1:"E"},
-   {t:"102", x:48, y:84, shape:"b", seats:4, seat1:"E"},
-   {t:"101", x:68, y:84, shape:"b", seats:4, seat1:"E"}
+ {room:"Bar / Lounge", sub:"the lounge, the bar top and the New Lounge", tables:[
+   {t:"405", x:25, y:10, shape:"d", seats:4},
+   {t:"401", x:86, y:14, shape:"d", seats:4, seat1:"NE"},
+   {t:"404", x:25, y:28, shape:"d", seats:4, seat1:"NE"},
+   {t:"403", x:47, y:28, shape:"r", seats:4, seat1:"NE"},
+   {t:"402", x:68, y:28, shape:"d", seats:4, seat1:"NE"},
+   {t:"B1", x:10, y:44, shape:"bar", seats:1},{t:"B2", x:16.7, y:44, shape:"bar", seats:1},{t:"B3", x:22.9, y:44, shape:"bar", seats:1},{t:"B4", x:29.2, y:44, shape:"bar", seats:1},
+   {t:"B5", x:35.4, y:44, shape:"bar", seats:1},{t:"B6", x:41.9, y:44, shape:"bar", seats:1},{t:"B7", x:48.2, y:44, shape:"bar", seats:1},{t:"B8", x:54.4, y:44, shape:"bar", seats:1},
+   {t:"B9", x:60.9, y:44, shape:"bar", seats:1},{t:"B10", x:67.1, y:44, shape:"bar", seats:1},{t:"B11", x:73.4, y:44, shape:"bar", seats:1},
+   {t:"B12", x:84, y:50, shape:"bar", seats:1},{t:"B13", x:84, y:56, shape:"bar", seats:1},
+   {t:"B14", x:84, y:62, shape:"bar", seats:1},
+   {t:"203", x:13, y:71, shape:"r", seats:6, seat1:"NE"},
+   {t:"202", x:38, y:71, shape:"r", seats:6, seat1:"NE"},
+   {t:"201", x:59, y:71, shape:"r", seats:6, seat1:"NE"},
+   {t:"103", x:16, y:88, shape:"b", seats:3, seat1:"E"},
+   {t:"102", x:40, y:88, shape:"b", seats:3, seat1:"E"},
+   {t:"101", x:62, y:88, shape:"b", seats:3, seat1:"E"}
  ]},
  {room:"The Curry", sub:"semi-private — 72 seated, 125 cocktail", tables:[
-   {t:"65", x:44, y:10, shape:"b", seats:4, seat1:"W"},
-   {t:"84", x:62, y:10, shape:"b", seats:4, seat1:"NW"},
-   {t:"53", x:14, y:34, shape:"bv", seats:4, seat1:"W"},
-   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"W"},
-   {t:"51", x:14, y:70, shape:"bv", seats:4, seat1:"W"},
-   {t:"64", x:40, y:34, shape:"d", seats:4, seat1:"NE"},
-   {t:"63", x:40, y:52, shape:"d", seats:4, seat1:"NE"},
-   {t:"62", x:40, y:70, shape:"d", seats:4, seat1:"NE"},
-   {t:"74", x:63, y:31, shape:"d", seats:4, seat1:"NE"},
-   {t:"73", x:63, y:50, shape:"d", seats:4, seat1:"NE"},
-   {t:"72", x:63, y:69, shape:"d", seats:4, seat1:"NE"},
-   {t:"83", x:84, y:32, shape:"sq", seats:2, seat1:"N"},
-   {t:"82", x:84, y:68, shape:"sq", seats:2, seat1:"N"},
-   {t:"61", x:34, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"71", x:53, y:86, shape:"bv", seats:4, seat1:"NE"},
-   {t:"81", x:72, y:86, shape:"bv", seats:4, seat1:"NE"}
+   {t:"65", x:50, y:10, shape:"b", seats:5, seat1:"W", pos:["W","NW","NE","SE","SW"],
+    note:"Five-top. Seat 1 is the left end, 2 and 3 are on the booth along the back wall, 4 and 5 face them. Nobody sits at the right end."},
+   {t:"84", x:71, y:10, shape:"b", seats:5, seat1:"NW", pos:["NW","NE","E","SE","SW"],
+    note:"Five-top. Seats 1 and 2 are on the booth along the back wall, 3 is the booth seat on the right end, 4 and 5 face the wall."},
+   {t:"74", x:63, y:28, shape:"d", seats:4, seat1:"NE"},
+   {t:"83", x:86, y:32, shape:"sq", seats:2, seat1:"N"},
+   {t:"64", x:41, y:35, shape:"d", seats:4, seat1:"NE"},
+   {t:"53", x:14, y:36, shape:"bv", seats:4, seat1:"SW"},
+   {t:"73", x:66, y:46, shape:"r", seats:6, seat1:"NE"},
+   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"SW"},
+   {t:"63", x:41, y:52, shape:"d", seats:4, seat1:"NE"},
+   {t:"72", x:67, y:63, shape:"d", seats:4, seat1:"NE"},
+   {t:"51", x:14, y:68, shape:"bv", seats:4, seat1:"SW"},
+   {t:"82", x:86, y:68, shape:"sq", seats:2, seat1:"N"},
+   {t:"62", x:41, y:71, shape:"d", seats:4, seat1:"NE"},
+   {t:"61", x:33, y:88, shape:"bv", seats:4, seat1:"SE"},
+   {t:"71", x:54, y:88, shape:"bv", seats:4, seat1:"SE"},
+   {t:"81", x:76, y:88, shape:"bv", seats:4, seat1:"SE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
-   {t:"91", x:84, y:46, shape:"banq", seats:6, seat1:"N"},
-   {t:"96", x:18, y:33, shape:"d", seats:4, seat1:"NE"},
-   {t:"97", x:35, y:33, shape:"d", seats:4, seat1:"NE"},
-   {t:"98", x:52, y:33, shape:"d", seats:4, seat1:"NE"},
-   {t:"99", x:69, y:33, shape:"d", seats:4, seat1:"NE"},
-   {t:"95", x:18, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"94", x:35, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"93", x:52, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"92", x:69, y:60, shape:"d", seats:4, seat1:"NE"},
-   {t:"91B", x:18, y:85, shape:"sq", seats:4, seat1:"N"}
+   {t:"96", x:16, y:24, shape:"d", seats:4, seat1:"NE"},
+   {t:"97", x:33, y:24, shape:"d", seats:4, seat1:"NE"},
+   {t:"98", x:51, y:24, shape:"d", seats:4, seat1:"NE"},
+   {t:"99", x:71, y:24, shape:"d", seats:4, seat1:"NE"},
+   {t:"91", x:87, y:48, shape:"banq", seats:8, seat1:"N"},
+   {t:"95", x:16, y:51, shape:"d", seats:4, seat1:"NE"},
+   {t:"94", x:32, y:51, shape:"d", seats:4, seat1:"NE"},
+   {t:"93", x:51, y:51, shape:"d", seats:4, seat1:"NE"},
+   {t:"92", x:69, y:51, shape:"d", seats:4, seat1:"NE"},
+   {t:"91B", x:26, y:81, shape:"sq", seats:2, seat1:"E"},
+   {t:"93B", x:56, y:84, shape:"sq", seats:2}
  ]},
 ];
 
+/* THE WHOLE FLOOR, drawn like the printed host sheet. Every number is in the sheet's own
+   frame, 945 wide by 1135 tall (the photo, cropped to the plan), so a new sheet can be
+   re-plotted straight off a photo.
+   tables: [table, centre x, centre y, shape, width, height, tilt in degrees]
+           shape is the sheet's icon: d diamond, r round, sq square or rectangle, bar stool.
+   art:    [kind, left, top, width, height]. wall = a drawn line, booth = a booth seat,
+           counter = the bar, part = a partition, band = the booth line along Main,
+           arcR / arcT = the curved booths around 91 and around 65 and 84.
+   labels: [room name, centre x, centre y]. The sheet itself has no room names. */
+const FLOOR_WHOLE = {w:945, h:1135,
+ tables:[
+  ["96",276,52,"d",42,42],["97",348,49,"d",42,42],["98",428,48,"d",42,42],["99",515,48,"d",42,42],
+  ["95",276,120,"d",42,42],["94",346,120,"d",42,42],["93",428,120,"d",42,42],["92",505,120,"d",42,42],
+  ["91",580,112,"sq",40,72],["91B",318,196,"sq",30,30],["93B",447,203,"sq",30,30],["405",287,265,"d",42,42],
+  ["401",591,297,"d",42,42],["404",285,353,"d",42,42],["403",392,353,"r",44,44],["402",497,353,"d",42,42],
+  ["B1",217,446,"bar",27,27],["B2",249,446,"bar",27,27],["B3",279,446,"bar",27,27],["B4",309,446,"bar",27,27],
+  ["B5",339,446,"bar",27,27],["B6",370,446,"bar",27,27],["B7",400,446,"bar",27,27],["B8",430,446,"bar",27,27],
+  ["B9",461,446,"bar",27,27],["B10",491,446,"bar",27,27],["B11",521,446,"bar",27,27],["B12",570,488,"bar",27,27],
+  ["B13",570,522,"bar",27,27],["B14",570,558,"bar",27,27],["203",230,618,"r",40,40],["202",350,618,"r",40,40],
+  ["201",452,618,"r",40,40],["103",243,718,"sq",38,38],["102",363,725,"sq",38,38],["101",467,725,"sq",38,38],
+  ["43",240,805,"sq",38,38],["42",355,807,"sq",38,38],["41",465,807,"sq",38,38],["501",57,853,"sq",54,54,12],
+  ["502",128,857,"sq",54,54,12],["503",54,967,"sq",54,54,-10],["504",127,972,"sq",54,54,-10],["32",320,893,"d",42,42],
+  ["31",415,893,"d",42,42],["24",226,930,"d",42,42],["23",318,960,"d",42,42],["22",418,960,"d",42,42],
+  ["21",517,930,"d",42,42],["14",213,1065,"sq",30,62],["13",297,1065,"sq",30,62],["12",418,1065,"sq",30,62],
+  ["11",507,1065,"sq",30,62],["65",770,632,"sq",46,46],["84",848,632,"sq",46,46],["53",636,778,"sq",34,76],
+  ["52",636,862,"sq",34,76],["51",636,950,"sq",34,76],["64",736,771,"d",42,42],["63",736,865,"d",42,42],
+  ["62",738,970,"d",42,42],["74",818,732,"d",42,42],["73",830,830,"r",44,44],["72",832,927,"d",42,42],
+  ["83",900,755,"sq",28,28],["82",902,956,"sq",28,28],["61",706,1063,"sq",34,70],["71",785,1063,"sq",34,70],
+  ["81",865,1063,"sq",34,70]
+ ],
+ art:[
+  ["arcR",565,50,70,130],["wall",632,10,3,245],["wall",262,228,216,3],["wall",530,228,18,3],
+  ["wall",232,190,33,3],["wall",262,190,3,40],["part",350,218,75,10],["wall",120,240,3,75],
+  ["wall",120,313,25,3],["wall",200,285,3,30],["wall",200,313,15,3],["wall",100,380,2,395],
+  ["counter",183,415,11,300],["counter",185,468,368,14],["counter",540,468,13,105],["wall",195,571,358,2],
+  ["booth",195,703,98,54],["booth",313,705,97,52],["booth",425,705,90,52],["booth",190,767,100,53],
+  ["booth",303,767,102,53],["booth",418,767,92,53],["band",160,1030,385,67],["wall",17,813,160,3],
+  ["wall",17,813,3,200],["arcT",705,583,210,70],["wall",555,645,145,3],["wall",916,583,3,545],
+  ["booth",578,730,32,265],["wall",555,728,82,5],["wall",555,995,82,5]
+ ],
+ labels:[
+  ["Smockton",150,85],["Lounge",440,280],["Bar",370,522],["New Lounge",340,668],["Main",110,1065],["Vault",92,912],["Curry",700,695]
+ ]
+};
+
 /* THE SECTIONS, as the floor actually splits. `name` is the section itself and does not
    change; `who` is whoever has it tonight and is what the Money tab lets you retype.
-   Main always runs as two teams. The Vault belongs to the back. */
+   Main always runs as two teams. The Vault (501 to 504) belongs to the back. */
 const SECTIONS = [
- {name:"Back of Main",  who:"", tables:["100","43","32","24","23","14","13"]},
+ {name:"Back of Main",  who:"", tables:["501","502","503","504","43","32","24","23","14","13"]},
  {name:"Front of Main", who:"", tables:["42","41","31","22","21","12","11"]},
  {name:"Smockton",      who:"", tables:["91","99","98","97","96","95"]},
- {name:"Smockton cocktail", who:"", tables:["94","93","92","91B"]},
+ {name:"Smockton cocktail", who:"", tables:["94","93","92","91B","93B"]},
  {name:"Curry — 65/84", who:"", tables:["65","84","53","64","74","83"]},
  {name:"Curry — 51/52", who:"", tables:["51","52","61","62","63"]},
  {name:"Curry — 71/81", who:"", tables:["81","71","72","73","82"]},
  {name:"New Lounge",    who:"", tables:["203","202","201","103","102","101"]},
- {name:"Lounge",        who:"", tables:["404","403","402","401","302","301"]},
+ {name:"Lounge",        who:"", tables:["405","404","403","402","401"]},
  {name:"Bar",           who:"", tables:["B1","B2","B3","B4","B5","B6","B7","B8","B9","B10","B11","B12","B13","B14"]}
 ];
 

@@ -1291,3 +1291,110 @@ is scoped to `html.dark`, so light mode did not change.
 - Audited in all five accents in dark: every text passes AA and every field edge passes 3:1.
   Light mode's faint form-field edges were already there and were left alone.
 - The two `body.dark` trainer rules were dead (the class lives on html) and were removed.
+
+## 12/2 — Curry 61, 71 and 81 seat 1 is the bottom right (Evan)
+
+Evan: on tables 61, 71 and 81, seat 1 is in the very bottom right. They were `seat1:"NE"`
+since 8/11 and are now `seat1:"SE"` (the bottom right corner as the map is drawn). This
+supersedes the 12/1 note that kept them at NE. test-sched.py pins it.
+
+## 12/5 — booth seat counts and the lounge six tops (Evan)
+
+Main booths 41, 42, 43 and New Lounge booths 101, 102, 103 have no seat 4 (the wall side), so
+they are `seats:3`. Seat 1 is unchanged (W on 41 to 43, E on 101 to 103) and the three seats run
+clockwise from it. Lounge rounds 201, 202, 203 are six tops now (`seats:6`, Evan: "typically five
+or six", make them six). test-sched.py pins all nine counts. The printable floor plan PDF places
+booth seats on the booth's sides in 90 degree steps, so a 3 seat booth keeps its seats where the
+4 seat one had them and just drops the wall seat.
+
+## 12/5 — Curry 51 to 53, Smockton 91 and 91B (Evan)
+
+- **51, 52, 53 run out from the left wall now** (`shape:"b"`, horizontal). There is a wall behind
+  seat 1, so nobody sits on the wall end. Two seats on each long side: seat 1 on the top side
+  next to the wall (`seat1:"NW"`), seat 2 to its right, then 3 and 4 on the bottom side going
+  clockwise. This supersedes the 12/1 note that stood them vertical with seat 1 on the W side.
+  It is our read of Evan's voice note; he may correct it.
+- **91B is a two top**, seat 1 on the right (`seats:2, seat1:"E"`). Supersedes the 12/1 N note.
+- **91 is an eight top** (`seats:8`).
+- test-sched.py pins all of it.
+
+## 12/5 later — Main and Curry table shapes (Evan)
+
+PR 34 (above) is merged. Evan's next round, all in `build/5h-data-floormap.js`:
+- **Curry 51 to 53 turned 90 degrees left** from the PR 34 drawing: `bv`, wall end at the bottom,
+  seat 1 at the bottom of the left side (`SW`), 2 above it, 3 and 4 down the right side.
+- **Curry 65 and 84 are five-tops** against one booth on the back wall. They carry a `pos` array
+  (seats in clockwise order; NW/NE/SE/SW = the two spots on a long side, E/W = an end) and a `note`.
+  65: seat 1 is the left end (Evan), 2 and 3 on the booth, 4 and 5 facing, nobody on the right end.
+  84: 1 and 2 on the booth, 3 the booth seat on the right end, 4 and 5 facing. Our read of his
+  voice note; check with him before treating it as final.
+- **Main 21 and 24 are round six-tops**, **22 and 23 are rectangles** (`b` with `kind:"Four-top"`,
+  two per long side, seat 1 top right), **Curry 73 is a round six-top**, **31 and 32
+  are square two-tops** (`sq`, seat 1 N, matching 82 and 83). 24 sits at x:31 so it clears the Vault door.
+- `kind` on a table overrides its label in the detail panel; a diamond only says "Four-top" when it seats 4.
+
+## 12/5 — seat numbers in the app, and the printable PDF (Evan)
+
+- **The floor map shows only seat 1 by default.** A "Show all seat numbers" button in the
+  legend (`fpToggleSeats()`, `var FPALLSEATS`, no initializer) draws every seat, numbered
+  clockwise from seat 1, and turns back to "Show seat 1 only". Seat 1 keeps the `.fpseat1`
+  class, every other seat is `.fpseatn`, so the seat-1 tests still count 14 on Main. Positions
+  come from `fpSeatSpots()` in 6-app.js, which follows the same rules as the printed plan.
+  Pushed-together tables still show only seat 1. Evan did not want the whole plan cluttered.
+- To keep the numbers from colliding, New Lounge 103 and 101 moved out a little (x 26 and 70)
+  and Smockton 91 moved right (x 87). Drawing only, nothing about the tables changed.
+- **Printable PDF** (`/mnt/project-files/mos-app/`, built by `mkfloorpdf.js` saved next to it,
+  not in this repo). One page per room, then Every Room, then **Front of House**. Room pages
+  never say "the room you are in most nights" (Evan). The header gives the seat count, and a
+  strip under the map lists tables by size, sections by name (never who has them), push
+  together pairs, booth and table notes, private room capacity and booking through Lillian.
+- **Front of House page** is Evan's rough layout: Main bottom left, the Bar / Lounge above it,
+  Smockton above that (behind the 400s), the Curry to the right of Main and a bit bigger with
+  53 level with 101, the walk up by 51 to 53, and the entryway between the Smockton and the
+  Curry's back wall (behind 65 and 84). The door on the right as you walk in leads to the
+  Smockton. Which wall the front door is on is our read; ask Evan.
+- **No "most nights" line on Main** (Evan 12/5). The Main room's subtitle is "the main dining room"
+  in both floor files, mkfloor.py and the Spanish map. test-sched.py fails if it comes back.
+- **Print PDF** (Evan 12/5, for work): room pages carry only the room name, seat total and the map,
+  as big as the page allows. Front of House has rooms and tables only, no entryway, door or
+  directions text. Saved as 2026-12-05-mos-floor-plan-print-v2.pdf next to mkfloorpdf.js.
+
+## 12/6 — the floor map follows the printed host sheet (Evan)
+
+Evan sent the Dec 6 host sheet: "Model the floor plan like this on the full page version here
+is the map perfectly". Two drawings now live in `build/5h-data-floormap.js`:
+- **`FLOOR_WHOLE`** is the sheet itself, in the photo's own frame (945 x 1135): every table's
+  centre, the sheet's icon shape (diamond, round, square), walls, booths, the bar and the two
+  curved booths. It is the **Whole floor** view, the first button and the default on the
+  floor tab (`FPROOM === -1`, `renderWhole()` in 6-app.js). No seat dots there; open a room for
+  seat 1. On a phone it scrolls sideways (`.fpscroll.on`, min-width 560px).
+- **The room views** keep Evan's dictated shapes and seat 1 (the 12/1 to 12/5 notes). Where the
+  sheet's icon differs (it draws most Main and Curry tables as diamonds), the room view wins.
+- Off the sheet: the Vault is four tables, **501 to 504** (no seat 1 yet), in Back of Main.
+  Vault 100, and lounge 301 and 302, are gone. **405** and **93B** are new; **403** is round.
+  Seat 1 for 501 to 504, 405 and 93B is not confirmed, so they draw no seat dots.
+- The handwritten sections and reservation marks on a sheet are tonight only. Never bake them
+  into the data. test-sched.py checks FLOOR_WHOLE and FLOORMAP hold the same tables.
+- New sheet = re-plot FLOOR_WHOLE from the photo, then match FLOORMAP's table set.
+- Print PDF: `/mnt/project-files/mos-app/mkfloorpdf.js` draws its Front of House page from
+  FLOOR_WHOLE now. Latest output 2026-12-06-mos-floor-plan-print.pdf.
+
+## 12/7 — every wine names grape, region, producer and year (Evan)
+
+Evan: "Grape, region, producer, and year every time, no matter what", fast pitches included.
+- `WINE_ID` in 2-data-wine.js (right after WINES) holds, for every exact WINES name:
+  `g` grape, `r` region, `p` producer, `y` year, `say` (one opening sentence naming all four)
+  and `chk` (what is not confirmed, shown on the card as "Check the label").
+- Every wine card shows a Grape / Region / Producer / Year row, and its pitch is spoken as
+  `say` + the old pitch (`wineSay()`). The Wine of the Week cards show the row through their
+  `wine` field. WINE_MOVE, EASY_SELLS and the WOTW short lines were rewritten to say all four.
+- The "Name that bottle" game still reads only `w.pitch`, so the answer is not given away.
+- WINES names were NOT renamed (that ripples into PAIRINGS, the quiz and WINE_V). Correct names
+  and spellings show in the facts row instead.
+- qc.py fails if a wine has no WINE_ID, a field is empty, or (with no `chk`) the opening line
+  leaves out the year, "non vintage", or an aged tawny's "years old".
+- Spanish: the opening sentence stays in English (names and years); the rest of the pitch is
+  translated. Those combined keys are in the last Object.assign block of 5g. A new wine needs
+  a WINE_ID entry, and its combined Spanish key, or its pitch shows in English.
+- Cloud check: Playwright browsers cannot download here, so this round was checked in jsdom.
+  Run test.py and test-sched.py on the Mac.

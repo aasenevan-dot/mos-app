@@ -188,10 +188,22 @@ function wineCard(w,open,noid){
     <summary class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.r)}</div></div>
       <div class="wright"><span class="cprice">${esc(w.p)}</span><span class="tag ${w.t.toLowerCase()}">${w.t}</span></div></summary>
     <div class="cbody"><b>Tastes like:</b> ${esc(w.f)}<br><b>Structure:</b> tannin ${esc(w.T)} &middot; acid ${esc(w.A)} &middot; body ${esc(w.B)}<br><b>Finish:</b> ${esc(w.fin)}<br><b>Pair with:</b> ${esc(w.pair)}</div>
-    <div class="pitch">&ldquo;${esc(w.pitch)}&rdquo;</div>
+    ${wineFour(w.n)}
+    <div class="pitch">&ldquo;${esc(wineSay(w.n,w.pitch))}&rdquo;</div>
     ${wineGuideIdx(w.n)>=0?`<button type="button" class="wglink" onclick="openWineGuide(${wineGuideIdx(w.n)})">Read the full server guide &rsaquo;</button>`:""}
     <div class="tags"><span class="tag ${w.t.toLowerCase()}">${w.t}</span><span class="tag">${(WINE_TYPES.find(c=>c[0]===w.v)||[,w.v])[1]}</span>${w.btg?`<span class="tag good">BY THE GLASS</span>`:""}${w.c==="old"?`<span class="tag">Old World</span>`:""}</div>
   </details>`;
+}
+/* The four facts (12/6, Evan): grape, region, producer and year on every wine, every time.
+   WINE_ID (2-data-wine.js) holds them; the pitch opens with its `say` line. A wine whose
+   fact is not on our list or not confirmed shows a "check the label" line. */
+function wineFour(n){
+  const d=typeof WINE_ID!=="undefined"&&WINE_ID[n]; if(!d)return "";
+  return `<div class="w4"><div><span>Grape</span>${esc(d.g)}</div><div><span>Region</span>${esc(d.r)}</div><div><span>Producer</span>${esc(d.p)}</div><div><span>Year</span>${esc(d.y)}</div></div>${d.chk?`<div class="w4chk"><b>Check the label:</b> ${esc(d.chk)}</div>`:""}`;
+}
+function wineSay(n,rest){
+  const d=typeof WINE_ID!=="undefined"&&WINE_ID[n];
+  return d?(rest?d.say+" "+rest:d.say):(rest||"");
 }
 /* Easy sells sit above everything. A tap jumps to that wine in the list and opens it. */
 function easySells(){
@@ -943,7 +955,7 @@ function search(q){
     score += toks.filter(x=>!wordHit(x)&&x.length>=4&&nameWords.some(wd=>nearWord(wd,x))).length;
     hits.push({w,t,d,tab,score,act,dh});
   };
-  WINES.forEach(x=>{if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p]))add("Wine",x.n+" — "+x.p,x.pitch,"wine");});
+  WINES.forEach(x=>{const d=(typeof WINE_ID!=="undefined"&&WINE_ID[x.n])||{};if(matches([x.n,x.r,x.f,x.pair,x.pitch,x.p,d.g,d.r,d.p,d.y,d.say]))add("Wine",x.n+" — "+x.p,wineSay(x.n,x.pitch),"wine");});
   COCKTAILS.forEach(x=>{const gl=(COCKTAIL_GRPS.find(g=>g[0]===x.grp)||[])[1]||"";if(matches([x.n,x.build,x.garnish,x.desc,x.p,x.grp,gl,x.grp==="specialty"?"seasonal holiday christmas new":"",x.base||"",x.profile||"",(x.pair||[]).map(y=>y[0]).join(" "),"garnish"]))add("Cocktail"+(x.base?" · "+x.base:""),x.n+(x.p?" — "+x.p:""),"Garnish: "+x.garnish+" · "+x.build,"cocktails");});
   /* drink notes (the Secret Santa verbal sells live only here) and the wine tab's easy sells */
   DRINK_NOTES.forEach(n=>{if(matches([n[0],n[1],"drink cocktail"]))add("Drinks",n[0],n[1],"cocktails","go('cocktails','#sec-drinkmenu')");});
@@ -3300,6 +3312,7 @@ function wotwCard(w,extra){
   return `<div class="card hl">
     <div class="crow"><div><div class="cname">${esc(w.n)}</div><div class="csub">${esc(w.tag||"")}</div></div><div class="cprice">${esc(w.p)}</div></div>
     <div class="cbody">${rows}${extra||""}</div>
+    ${w.wine?wineFour(w.wine):""}
     ${w.pitch?`<div class="pitch">&ldquo;${esc(w.pitch)}&rdquo;</div>`:""}
     ${w.short?`<div class="cbody" style="margin-top:8px"><b>Short version:</b> &ldquo;${esc(w.short)}&rdquo;</div>`:""}
     ${w.qa&&w.qa.length?`<div class="cbody" style="margin-top:8px"><b>If they ask</b><ul class="steps">${w.qa.map(q=>`<li><b class="inl">${esc(q[0])}</b> ${esc(q[1])}</li>`).join("")}</ul></div>`:""}

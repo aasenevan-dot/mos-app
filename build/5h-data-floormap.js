@@ -6,7 +6,9 @@
      "Whole floor" view and the first thing the plan shows.
    - FLOORMAP is the room by room view. Positions follow the sheet. Shapes and seat counts
      follow what Evan dictated, which is more exact than the sheet's icons (the sheet draws
-     21 to 24 and 31 to 32 as diamonds and 11 to 14 standing up).
+     21 and 24 as diamonds and 11 to 14 standing up).
+     Exceptions Evan called out after the sheet (12/7 to 12/8): the Vault (100) is one room again,
+     21 and 24 are round, and 22, 23, 31, 32 stand up as tall boxes in both drawings.
    Positions are percentages of each room's stage. They are a faithful arrangement, not a
    survey.
 
@@ -25,31 +27,36 @@
           clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
           Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round
           six-top, 31 and 32 are square two-tops. `kind` overrides the table's label.
+          Dec 8 (Evan): 22, 23, 31 and 32 stand up as vertical boxes on every drawing, the host sheet
+          view included. 22 and 23 seat 1 top right (NE), two per side. 31 and 32 are two-tops,
+          seat 1 on the right side (E), seat 2 on the left. 32 pushes onto 23 and 31 onto 22,
+          so each pair is the same size box, lined up, chairs on the same sides.
           Smockton 91 is an eight top; 91B is a two top with seat 1 on the right (E).
-          A table with no seat1 has not had its seat 1 confirmed yet (501 to 504, 405, 93B).
+          A table with no seat1 has not had its seat 1 confirmed yet (93B).
+          The Vault (100) is one private room, a 15 seat horseshoe, seat 1 bottom right, door side empty.
+          405 is a two top pushed into the corner: seat 1 the open right side, seat 2 the open bottom.
    ============ */
 const FLOORMAP = [
  {room:"Main", sub:"the main dining room and the Vault", tables:[
    {t:"43", x:41, y:12, shape:"b", seats:3, seat1:"W"},
    {t:"42", x:61, y:12, shape:"b", seats:3, seat1:"W"},
    {t:"41", x:80, y:12, shape:"b", seats:3, seat1:"W"},
-   {t:"501", x:10, y:27, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
-   {t:"502", x:23, y:27, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
-   {t:"32", x:55, y:37, shape:"sq", seats:2, seat1:"N"},
-   {t:"31", x:72, y:37, shape:"sq", seats:2, seat1:"N"},
+   {t:"100", lbl:"Vault", x:13.5, y:44, shape:"vault", seats:15, seat1:"SE",
+    note:"The private room. Seats horseshoe clockwise from seat 1 at the bottom right — the entrance side is a door, so nobody sits there."},
+   {t:"32", x:55, y:37, shape:"bv", kind:"Two-top", seats:2, seat1:"E"},
+   {t:"31", x:72, y:37, shape:"bv", kind:"Two-top", seats:2, seat1:"E"},
    {t:"24", x:39, y:49, shape:"r", seats:6, seat1:"NE"},
    {t:"21", x:89, y:49, shape:"r", seats:6, seat1:"NE"},
-   {t:"23", x:55, y:58, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
-   {t:"22", x:72, y:58, shape:"b", kind:"Four-top", seats:4, seat1:"NE"},
-   {t:"503", x:10, y:60, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
-   {t:"504", x:23, y:60, shape:"sq", seats:4, note:"In the Vault, the private room off Main."},
+   {t:"23", x:55, y:58, shape:"bv", kind:"Four-top", seats:4, seat1:"NE"},
+   {t:"22", x:72, y:58, shape:"bv", kind:"Four-top", seats:4, seat1:"NE"},
    {t:"14", x:37, y:87, shape:"b", seats:4, seat1:"SE"},
    {t:"13", x:52, y:87, shape:"b", seats:4, seat1:"SE"},
    {t:"12", x:72, y:87, shape:"b", seats:4, seat1:"SE"},
    {t:"11", x:87, y:87, shape:"b", seats:4, seat1:"SE"}
  ]},
  {room:"Bar / Lounge", sub:"the lounge, the bar top and the New Lounge", tables:[
-   {t:"405", x:25, y:10, shape:"d", seats:4},
+   {t:"405", x:12, y:8, shape:"sq", seats:2, seat1:"E", pos:["E","S"], corner:"NW",
+    note:"Two top, usually pushed into the corner. The two wall sides have no seat."},
    {t:"401", x:86, y:14, shape:"d", seats:4, seat1:"NE"},
    {t:"404", x:25, y:28, shape:"d", seats:4, seat1:"NE"},
    {t:"403", x:47, y:28, shape:"r", seats:4, seat1:"NE"},
@@ -114,17 +121,17 @@ const FLOOR_WHOLE = {w:945, h:1135,
  tables:[
   ["96",276,52,"d",42,42],["97",348,49,"d",42,42],["98",428,48,"d",42,42],["99",515,48,"d",42,42],
   ["95",276,120,"d",42,42],["94",346,120,"d",42,42],["93",428,120,"d",42,42],["92",505,120,"d",42,42],
-  ["91",580,112,"sq",40,72],["91B",318,196,"sq",30,30],["93B",447,203,"sq",30,30],["405",287,265,"d",42,42],
+  ["91",580,112,"sq",40,72],["91B",318,196,"sq",30,30],["93B",447,203,"sq",30,30],["405",280,248,"sq",30,30],
   ["401",591,297,"d",42,42],["404",285,353,"d",42,42],["403",392,353,"r",44,44],["402",497,353,"d",42,42],
   ["B1",217,446,"bar",27,27],["B2",249,446,"bar",27,27],["B3",279,446,"bar",27,27],["B4",309,446,"bar",27,27],
   ["B5",339,446,"bar",27,27],["B6",370,446,"bar",27,27],["B7",400,446,"bar",27,27],["B8",430,446,"bar",27,27],
   ["B9",461,446,"bar",27,27],["B10",491,446,"bar",27,27],["B11",521,446,"bar",27,27],["B12",570,488,"bar",27,27],
   ["B13",570,522,"bar",27,27],["B14",570,558,"bar",27,27],["203",230,618,"r",40,40],["202",350,618,"r",40,40],
   ["201",452,618,"r",40,40],["103",243,718,"sq",38,38],["102",363,725,"sq",38,38],["101",467,725,"sq",38,38],
-  ["43",240,805,"sq",38,38],["42",355,807,"sq",38,38],["41",465,807,"sq",38,38],["501",57,853,"sq",54,54,12],
-  ["502",128,857,"sq",54,54,12],["503",54,967,"sq",54,54,-10],["504",127,972,"sq",54,54,-10],["32",320,893,"d",42,42],
-  ["31",415,893,"d",42,42],["24",226,930,"d",42,42],["23",318,960,"d",42,42],["22",418,960,"d",42,42],
-  ["21",517,930,"d",42,42],["14",213,1065,"sq",30,62],["13",297,1065,"sq",30,62],["12",418,1065,"sq",30,62],
+  ["43",240,805,"sq",38,38],["42",355,807,"sq",38,38],["41",465,807,"sq",38,38],["100",94,915,"vault",72,122],
+  ["32",318,879,"sq",30,62],
+  ["31",418,879,"sq",30,62],["24",226,930,"r",44,44],["23",318,960,"sq",30,62],["22",418,960,"sq",30,62],
+  ["21",517,930,"r",44,44],["14",213,1065,"sq",30,62],["13",297,1065,"sq",30,62],["12",418,1065,"sq",30,62],
   ["11",507,1065,"sq",30,62],["65",770,632,"sq",46,46],["84",848,632,"sq",46,46],["53",636,778,"sq",34,76],
   ["52",636,862,"sq",34,76],["51",636,950,"sq",34,76],["64",736,771,"d",42,42],["63",736,865,"d",42,42],
   ["62",738,970,"d",42,42],["74",818,732,"d",42,42],["73",830,830,"r",44,44],["72",832,927,"d",42,42],
@@ -142,15 +149,15 @@ const FLOOR_WHOLE = {w:945, h:1135,
   ["booth",578,730,32,265],["wall",555,728,82,5],["wall",555,995,82,5]
  ],
  labels:[
-  ["Smockton",150,85],["Lounge",440,280],["Bar",370,522],["New Lounge",340,668],["Main",110,1065],["Vault",92,912],["Curry",700,695]
+  ["Smockton",150,85],["Lounge",440,280],["Bar",370,522],["New Lounge",340,668],["Main",110,1065],["Curry",700,695]
  ]
 };
 
 /* THE SECTIONS, as the floor actually splits. `name` is the section itself and does not
    change; `who` is whoever has it tonight and is what the Money tab lets you retype.
-   Main always runs as two teams. The Vault (501 to 504) belongs to the back. */
+   Main always runs as two teams. The Vault (100) belongs to the back. */
 const SECTIONS = [
- {name:"Back of Main",  who:"", tables:["501","502","503","504","43","32","24","23","14","13"]},
+ {name:"Back of Main",  who:"", tables:["100","43","32","24","23","14","13"]},
  {name:"Front of Main", who:"", tables:["42","41","31","22","21","12","11"]},
  {name:"Smockton",      who:"", tables:["91","99","98","97","96","95"]},
  {name:"Smockton cocktail", who:"", tables:["94","93","92","91B","93B"]},

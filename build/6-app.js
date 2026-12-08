@@ -2277,7 +2277,7 @@ function fpSeatSpots(tb){
   /* booths stand close end to end, so their end seats sit tighter to the table */
   const g2=G-1;
   if(tb.shape==="b"){P.E=[R-g2,cy];P.W=[L+g2,cy];} else if(tb.shape==="bv"){P.N=[cx,T+g2];P.S=[cx,B-g2];}
-  if(tb.pos&&(tb.shape==="b"||tb.shape==="bv"))return tb.pos.map(k=>pct(P[k]));
+  if(tb.pos&&(tb.shape==="b"||tb.shape==="bv"||tb.shape==="sq"))return tb.pos.map(k=>pct(P[k]));
   if((tb.shape==="b"||tb.shape==="bv")&&tb.seats===4&&tb.seat1.length===2){
     const ord=["NE","SE","SW","NW"], k=ord.indexOf(tb.seat1);
     for(let i=0;i<4;i++)out.push(pct(P[ord[(k+i)%4]]));

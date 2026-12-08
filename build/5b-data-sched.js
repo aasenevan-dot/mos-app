@@ -132,6 +132,68 @@ const WEEKLY=[
 const OFFSITE_NOTE="Fellowship, food, and fun — bringing a church family and the community together over a shared meal. Want to serve one? Email or text Yaris at admin@prime47carmel.com or 317.703.4284.";
 
 const SCHEDULE={
+ week:"Week of 12/9 – 12/15, 2026", year:2026, start:"2026-12-09",
+ days:[["12/9","We"],["12/10","Th"],["12/11","Fr"],["12/12","Sa"],["12/13","Su"],["12/14","Mo"],["12/15","Tu"]],
+ sections:[
+  ["Managers",[
+   ["Mike","1","2","1","3","","","4"],
+   ["CJ","","1","3","1","1","1",""]
+  ]],
+  ["BQTs",[
+   ["","","","","","","",""]
+  ]],
+  ["Fronts",[
+   ["Alexis","345","2","3 MGR","330","9AM","","1 MGR"],
+   ["Chad","OFF","2","330","3 MGR","9am?","OFF","OFF"],
+   ["Hunter","OFF","OFF","330","330","OFF","OFF","345"],
+   ["Diana","345","330","330","330","9AM","",""],
+   ["MorganB","OFF","","330","330","9AM","345","OFF"],
+   ["Nathan","OFF","OFF","330","330","OFF","345","345"],
+   ["Fabian","OFF","330","330","330","9AM","345","345"],
+   ["Alex","345","","330","330","3","OFF","345"]
+  ],["60","113","198","173","30","16","66"]],
+  ["Backs",[
+   ["Lupe","","","","","","",""],
+   ["Morgan W","345","330","330","330","3","","OFF"],
+   ["Evan","OFF","OFF","330","330","9AM","345","OFF"],
+   ["Meagan","345","","330","330","9AM","","345"],
+   ["D","OFF","OFF","330","330","9AM","OFF","OFF"],
+   ["Barbie","345","330","330","330","9AM","OFF","345"],
+   ["Erin","3 LUCAS","","330 EXPO","330 OS","9am?","345","OFF"],
+   ["Abby","OFF","330","330","330 Expo","OFF","OFF","345"],
+   ["Victoria","","330 FR Follow","","330","","345","345 FR Follow"],
+   ["Josh","3 LUCAS","","330","330","3 EXPO","","345"],
+   ["Evah","4 EXPO","330","330","","3","",""]
+  ]],
+  ["Bar",[
+   ["Krista","RO","2","3","5","830 AM","",""],
+   ["Christian","3","430","4","3","3","3",""],
+   ["Jennea","OFF","OFF","5","4","10AM","OFF","3"]
+  ]],
+  ["Cktail",[
+   ["Jenny","345 Front","330","330","330 FRONT","3","345",""],
+   ["Taylor","345","","330 Front","330","RO","OFF","345"]
+  ]],
+  ["Host",[
+   ["Mackenzie","","4","4","12","10AM","","4Busser"],
+   ["Leila","4","RO","430","","9AM","4","4"],
+   ["Bella","OFF","430","","5","","5","5"],
+   ["Maria","4","","5","5 Busser","4","4 Busser","OFF"]
+  ]],
+  ["Expo",[
+   ["Jackson","345 Back","4","4","4","","","4"]
+  ]],
+  ["Busser",[
+   ["Conner","OFF","OFF","OFF","OFF","OFF","OFF","OFF"],
+   ["Dalton","OFF","4","4","430","10Am","","OFF"],
+   ["Mikey","4","430","5","5","3","",""],
+   ["LUCAS","OFF","OFF","OFF","OFF","OFF","OFF","OFF"]
+  ]]
+ ],
+ note:"Transcribed from the printed sheet (photo). The BQTs and Sales Goal rows are empty this week. Expo is just Jackson. Sunday 12/13 is a 9 AM day for most of the floor. Chad’s and Erin’s Sunday boxes are blacked out but still carry “9am” printed in white, so both are shown as “9am?” until a manager confirms. Sarah is off the sheet. Conner and LUCAS are on the sheet but blacked out all week. “LUCAS” / “EXPO” / “OS” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12”. Jennea’s Friday 5 sits at the right edge of its box.", src:"schedule photo 12/9-12/15"
+};
+const SCHEDULE_HISTORY=[
+{
  week:"Week of 12/2 \u2013 12/8, 2026", year:2026, start:"2026-12-02",
  days:[["12/2","We"],["12/3","Th"],["12/4","Fr"],["12/5","Sa"],["12/6","Su"],["12/7","Mo"],["12/8","Tu"]],
  sections:[
@@ -192,8 +254,7 @@ const SCHEDULE={
   ]]
  ],
  note:"Transcribed from the updated printed sheet (photo). The BQTs and Sales Goals rows are empty this week. Expo is just Jackson. \u201cBQT\u201d (printed in red) marks the Saturday banquet crew at 2:30: Alexis and Nathan in Fronts, Morgan W and Erin in Backs. \u201cOS\u201d / \u201cMGR\u201d / \u201cFront\u201d / \u201cBack\u201d / \u201cBusser\u201d / \u201cExpo\u201d / \u201cFR Follow\u201d are tags kept as written. Mackenzie\u2019s Saturday cell is printed \u201c12\u201d. Jennea\u2019s Friday 5 sits at the right edge of its box. LUCAS is on the sheet but blacked out all week.", src:"schedule photo 12/2-12/8"
-};
-const SCHEDULE_HISTORY=[
+},
 {
  week:"Week of 11/25 \u2013 12/1, 2026", year:2026, start:"2026-11-25",
  days:[["11/25","We"],["11/26","Th"],["11/27","Fr"],["11/28","Sa"],["11/29","Su"],["11/30","Mo"],["12/1","Tu"]],

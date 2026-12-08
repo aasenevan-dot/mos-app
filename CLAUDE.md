@@ -1423,3 +1423,7 @@ Evan saw the Dec 7 print PDF and said "Update the app". In `build/5h-data-floorm
 - Cloud check only: no Playwright browser here, so this round was checked in jsdom. Run test.py and
   test-sched.py on the Mac.
 - The print PDF builder lives outside the repo at `/mnt/project-files/mos-app/mkfloorpdf.js`.
+- **93B has seats now** (Evan 12/8: "add a seat one and seat two for 93B"): seat 1 on the right
+  (E), seat 2 on the left, same as 91B. Which side is our guess; ask Evan.
+- Smockton 92 to 99 keep seat 1 at NE. Evan sent management two PDFs (v1 as is, v2 with seat 1
+  moved to where seat 2 is, SE) to pick from. If they pick v2, change those eight to `seat1:"SE"`.

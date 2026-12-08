@@ -853,8 +853,8 @@ async def main():
         if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
         # 12/5 (Evan): booths 41-43 and 101-103 have no seat 4; lounge rounds 201-203 are six tops
         cnt=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
-          return ['41','42','43','101','102','103','201','202','203','91','91B'].map(t=>t+':'+a[t].seats).join(' ')+' 91B:'+a['91B'].seat1;})()""")
-        wcnt="41:3 42:3 43:3 101:3 102:3 103:3 201:6 202:6 203:6 91:8 91B:2 91B:E"
+          return ['41','42','43','101','102','103','201','202','203','91','91B'].map(t=>t+':'+a[t].seats).join(' ')+' 91B:'+a['91B'].seat1+' 93B:'+a['93B'].seats+a['93B'].seat1;})()""")
+        wcnt="41:3 42:3 43:3 101:3 102:3 103:3 201:6 202:6 203:6 91:8 91B:2 91B:E 93B:2E"
         if cnt!=wcnt: bad.append(f"booth / lounge round seat counts wrong:\n      {cnt}\n      {wcnt}")
         # 12/5 later (Evan): Main 21 and 24 round six-tops, 73 a round six-top, 65 and 84 five-tops
         # 12/8 (Evan): 22, 23 stand up (bv), seat 1 top right; 31, 32 stand up two-tops, seat 1 on the right,

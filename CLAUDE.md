@@ -1414,6 +1414,9 @@ Evan saw the Dec 7 print PDF and said "Update the app". In `build/5h-data-floorm
   two-tops (`bv`, `kind:"Two-top"`, seat 1 right side `E`, seat 2 left). 32 pushes onto 23 and 31 onto
   22, so each pair is the same box with chairs on the same sides. FLOOR_WHOLE draws all four as 30x62
   boxes lined up at x 318 and 418.
+- **11 to 14 lie flat on the whole floor too.** The host sheet stands them up, but Evan dictated them as
+  horizontal booths with seat 1 bottom right (12/1), and on 12/8 he asked why the two drawings differ.
+  FLOOR_WHOLE now draws them as wide 56x30 boxes, so the Whole floor view matches the Main room view.
 - 93B still has no seat 1 (Evan's sentence about it was cut off).
 - Tests repinned: Main draws 14 seat-1 dots (was 13), the all-seats max is 15 (the Vault), the whole
   floor has 66 tables (was 69).

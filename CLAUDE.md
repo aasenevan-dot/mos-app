@@ -1398,3 +1398,32 @@ Evan: "Grape, region, producer, and year every time, no matter what", fast pitch
   a WINE_ID entry, and its combined Spanish key, or its pitch shows in English.
 - Cloud check: Playwright browsers cannot download here, so this round was checked in jsdom.
   Run test.py and test-sched.py on the Mac.
+
+## 12/8 — Vault back, 405 seat 1, and 22/23/31/32 stand up (Evan)
+
+Evan saw the Dec 7 print PDF and said "Update the app". In `build/5h-data-floormap.js`:
+- **The Vault is one room again** (`t:"100"`, shape `vault`, 15 seats, seat 1 bottom right, nobody on
+  the door side), the drawing from before PR 36. 501 to 504 are gone from FLOORMAP, FLOOR_WHOLE and
+  SECTIONS. FLOOR_WHOLE draws it as `["100",94,915,"vault",72,122]`. This supersedes the 12/6 note that
+  made the Vault four tables.
+- **21 and 24 are round** in FLOOR_WHOLE too.
+- **405** is a corner two top: `sq`, seat 1 on the right (E), seat 2 the bottom (`pos:["E","S"]`),
+  `corner:"NW"` (walls top and left; the print PDF draws the L, the app does not yet). Seat 1 there is
+  our read, not confirmed. `fpSeatSpots()` now reads `pos` on square tables too.
+- **22 and 23 stand up** (`bv`, seat 1 top right `NE`, two chairs a side). **31 and 32 stand up** as
+  two-tops (`bv`, `kind:"Two-top"`, seat 1 right side `E`, seat 2 left). 32 pushes onto 23 and 31 onto
+  22, so each pair is the same box with chairs on the same sides. FLOOR_WHOLE draws all four as 30x62
+  boxes lined up at x 318 and 418.
+- **11 to 14 lie flat on the whole floor too.** The host sheet stands them up, but Evan dictated them as
+  horizontal booths with seat 1 bottom right (12/1), and on 12/8 he asked why the two drawings differ.
+  FLOOR_WHOLE now draws them as wide 56x30 boxes, so the Whole floor view matches the Main room view.
+- 93B still has no seat 1 (Evan's sentence about it was cut off).
+- Tests repinned: Main draws 14 seat-1 dots (was 13), the all-seats max is 15 (the Vault), the whole
+  floor has 66 tables (was 69).
+- Cloud check only: no Playwright browser here, so this round was checked in jsdom. Run test.py and
+  test-sched.py on the Mac.
+- The print PDF builder lives outside the repo at `/mnt/project-files/mos-app/mkfloorpdf.js`.
+- **93B has seats now** (Evan 12/8: "add a seat one and seat two for 93B"): seat 1 on the right
+  (E), seat 2 on the left, same as 91B. Which side is our guess; ask Evan.
+- Smockton 92 to 99 keep seat 1 at NE. Evan sent management two PDFs (v1 as is, v2 with seat 1
+  moved to where seat 2 is, SE) to pick from. If they pick v2, change those eight to `seat1:"SE"`.

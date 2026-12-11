@@ -305,7 +305,7 @@ const SPIRIT_CAT={"Bourbon":"bourbon","Bardstown":"bourbon","High-End Whiskey":"
 /* rows that point somewhere else rather than name something pourable */
 const DRINK_NOTES=[
   ["Smoked Draft Old Fashioned","It pours off the draft line. It is in the list as a cocktail and the full build is on its card."],
-  ["Secret Santa menu","Not on the printed menu. A verbal sell for fun guests and VIPs: the Gingerbread Espresso Martini, the Peppermint DDB and the Mistletoe Mojito, a cranberry mojito. Confirm the build with the bar before you describe one."],
+  ["Secret Santa menu","Not on the printed menu. A verbal sell for fun guests and VIPs: the Gingerbread Espresso Martini, the Peppermint DDB (DDB is Dawn Dee Bar) and the Mistletoe Mojito, a cranberry mojito. Confirm the build with the bar before you describe one."],
   ["Straight tequila list","The straight tequila shelf was never captured. Pull the current list from Toast before you quote one. El Charro and LALO are the two we pour into cocktails."]
 ];
 var DRINKS_ALL=[];

@@ -21,7 +21,7 @@ W("Cain 5 \"Spring Mountain\" 2013","cab","Best","$300","Spring Mountain, Napa",
 W("Cain 5 \"Spring Mountain\" 2014","cab","Best","$325","Spring Mountain, Napa","Black cherry, graphite, cedar, dried herbs, tobacco, cocoa","Med-High","Med-High","Med-Full","Long, earthy, savory spice","Mo's Tomahawk, NY Strip, Filet for serious wine guests","Aged Spring Mountain blend; great for guests who like tobacco, cedar, and earth. Training-sheet line: much more about harmony and evolution than sheer Napa power — layered, savory, and it opens up beautifully through the meal."),
 W("Cakebread Cellars 2021","cab","Better","$180","Napa — recognizable Napa family name","Blackberry, currant, plum, vanilla, baking spice","Med-High","Med","Full","Polished Napa finish, smooth oak","Filet Mignon, NY Strip, business dinner steak table","A familiar premium Napa name; easy confident steak recommendation."),
 W("Caymus \"California\" 2022","cab","Good","$100","Wagner family; plush Caymus style","Ripe blackberry, dark cherry, cocoa, vanilla","Med","Low-Med","Full","Plush, smooth, fruit-forward","Ribeye, Filet, guest who asks for Caymus style","Caymus richness at a friendlier bottle price."),
-W("Caymus Napa Valley 2023","cab","Better","$155","Napa — Wagner family","Dark cherry, cassis, blackberry jam, chocolate, vanilla","Med","Low-Med","Full","Plush, rich, recognizable","Delmonico Ribeye, NY Strip, Mo's Tomahawk","The name a lot of Cabernet drinkers recognize; plush and easy with steak."),
+W("Caymus Napa Valley 2023","cab","Better","$160","Napa — Wagner family","Dark cherry, cassis, blackberry jam, chocolate, vanilla","Med","Low-Med","Full","Plush, rich, recognizable","Delmonico Ribeye, NY Strip, Mo's Tomahawk","The name a lot of Cabernet drinkers recognize; plush and easy with steak."),
 W("Caymus Special Select 2019","cab","Best","$525","Napa — Wagner flagship. Only wine ever named Wine Spectator Wine of the Year twice","Black fruit, cassis, mocha, sweet oak, dark chocolate","Med-High","Med","Full","Long, lush, special-occasion Caymus","Mo's Tomahawk, Porterhouse, Wagyu, high-check celebration","If they already like Caymus, this is the special-occasion jump."),
 W("Caymus \"Suisun Grand Durif\" 2021","cab","Good","$65","Suisun Valley — Petite Sirah/Durif","Blackberry, blueberry, black pepper, cocoa","High","Med","Full","Dark, grippy, bold","Prime Meatballs, Delmonico","Petite Sirah/Durif style: dark color, dark fruit, more grip, friendly price."),
 W("Far Niente \"Bella Union\" 2021/2023","cab","Good","$105","Rutherford-style, by Far Niente","Black cherry, cassis, cedar, plum, dark chocolate, vanilla","Med","Med","Full","Polished, integrated, smooth","Filet, NY Strip, Steak 47","By Far Niente, polished Rutherford-style Cabernet blend without Far Niente pricing."),
@@ -99,11 +99,13 @@ W("Hilt Estate Pinot Noir","gred","Best","$25 / $95","Sta. Rita Hills, CA — sa
 W("Conundrum Red Blend","gred","Good","$16 / $50","California","Blackberry, cherry, vanilla, sweet spice","Med","Med","Med-Full","Smooth, fruit-forward, easy","Prime Meatballs, mixed steak table","Safe, smooth red blend for someone who wants easy red without full Cabernet."),
 W("Turning Point Red Blend","gred","Good","$14 / $53","Sonoma, CA — by Goldschmidt Vineyards","Black cherry, plum, cocoa, soft spice","Med","Med","Med-Full","Smooth Sonoma value","Apps, filet, steak table on value","Good-value red blend: easy with steak or appetizers."),
 W("The Critic Cabernet Sauvignon","gred","Good","$17 / $62","Napa","Bing cherry, currant, caramel, spice","Med-High","Med","Full","Approachable Napa Cabernet","Ribeye, NY Strip, Steak 47","Approachable Napa Cabernet by the glass; dark fruit and spice without being too aggressive."),
-W("Caymus Cabernet Sauvignon","gred","Better","$32 / $155","Napa","Dark cherry, blackberry, cassis, cocoa, vanilla","Med","Low-Med","Full","Plush, rich, recognizable","Ribeye, NY Strip, Mo's Tomahawk","Recognizable premium Cabernet; rich, plush, and easy with steak."),
+W("Caymus Cabernet Sauvignon","gred","Better","$32 / $160","Napa","Dark cherry, blackberry, cassis, cocoa, vanilla","Med","Low-Med","Full","Plush, rich, recognizable","Ribeye, NY Strip, Mo's Tomahawk","Recognizable premium Cabernet; rich, plush, and easy with steak."),
 W("Advice From John Merlot","gred","Good","$16 / $60","California — by Orin Swift","Plum, black cherry, mocha, soft spice","Low-Med","Med","Med-Full","Soft, smooth, lower-grip red","Filet, Steak 47, guest who says Cab is too dry","Softer than Cabernet, still red-wine enough for steak. Table story: the label is real bathroom-wall graffiti — advice from THE john."),
 W("Ghost Pines Cabernet Sauvignon","gred","Good","$14 / $53","Napa / Sonoma, CA","Blackberry, dark cherry, vanilla, oak spice","Med-High","Med","Full","Value Cabernet finish","Ribeye, NY Strip, Cab value guest","Steak-friendly dark fruit without jumping into the higher-priced Napa bottles."),
 W("Pessimist Red Blend","gred","Good","$15 / $58","Paso Robles, CA — by Daou","Blackberry, blueberry, plum, cocoa, spice","Med","Med","Full","Bold, plush, fruit-forward","Ribeye, Prime Meatballs","Bolder Paso red blend; richer than Pinot, softer than serious Cab."),
 W("Dona Paula Malbec","gred","Good","$14 / $52","Mendoza, Argentina (high desert — sun by day, cold nights keep it fresh)","Black plum, blueberry, violet, cocoa","Med","Med","Med-Full","Smooth, fruit-forward Malbec finish","Filet, NY Strip, Prime Meatballs","Easy red for guests who want smooth fruit without Cabernet grip."),
+
+W("Bloodlines Cabernet Sauvignon","gred","Better","$20 / $65","California — by Orin Swift","Dark fruit California Cabernet. Tasting notes not confirmed yet, taste it with the bar","Med-High","Med","Full","California Cabernet finish","Ribeye, NY Strip","A California Cabernet Sauvignon by the glass from Orin Swift, the same producer as Advice From John. Read the year off the bottle."),
 
 /* ---- BY THE GLASS: WHITE ---- */
 W("Ruffino Moscato d'Asti","gwhite","Good","$13 / $48","Piedmont, Italy — sweetest white","Peach, orange blossom, citrus, floral sweetness","None","Med","Light","Sweet, lightly bubbly, soft","Dessert, cotton candy, guest who dislikes dry wine","Sweetest, softest white on the list; floral and lightly bubbly."),
@@ -115,7 +117,8 @@ W("Auntsfield Single Vineyard Sauvignon Blanc","gwhite","Better","$14 / $53","Ma
 W("Buehler Chardonnay","gwhite","Good","$13 / $50","Russian River Valley, CA","Ripe apple, pear, citrus, light vanilla, toasted oak","None","Med","Med","Smooth, balanced, lightly oaked","Sea bass, scallops","Middle-ground Chardonnay: ripe fruit, light vanilla, smooth but balanced."),
 W("Freixenet Cava Blanc de Blanc","gwhite","Good","$12 / $45","Spain — bubbles by the glass (confirm in Toast)","Green apple, citrus, toasted bread, clean bubbles","None","High","Light","Crisp, dry, celebratory","Oysters, towers, any toast","Dry Spanish bubbles at an easy price — the default celebration glass."),
 W("La Marca Prosecco","gwhite","Good","$13 gl — verify bottle","Italy — bubbles by the glass (confirm in Toast)","Peach, green apple, honeysuckle, soft bubbles","None","Med-High","Light","Softer, fruitier bubbles","Celebrations, spritz drinkers, dessert","The friendly Prosecco — softer and fruitier than the Cava."),
-W("Mionetto Rose","gwhite","Good","$14 gl — verify bottle","Italy — pink bubbles by the glass (confirm in Toast)","Strawberry, raspberry, floral, crisp finish","None","Med-High","Light","Pink, pretty, dry-ish","Celebrations, rose drinkers, light desserts","Pink bubbles for the table that wants the pretty glass."),
+W("Mionetto Rose","gwhite","Good","$14 / $51","Italy — pink bubbles by the glass","Strawberry, raspberry, floral, crisp finish","None","Med-High","Light","Pink, pretty, dry-ish","Celebrations, rose drinkers, light desserts","Pink bubbles for the table that wants the pretty glass."),
+W("Conundrum White Blend","gwhite","Good","$12 / $45","California — by the Wagner family of Caymus","Aromatic white blend. Tasting notes not confirmed yet, taste it with the bar","None","Med","Light-Med","Easy, aromatic white blend","Salads, lighter starters","The white side of the Conundrum the guest may already know from our red by the glass. Read the grapes and the year off the bottle."),
 W("Post & Beam Chardonnay","gwhite","Better","$20 / $78","Napa, CA — by Far Niente","Golden apple, pear, lemon curd, vanilla, polished oak","None","Med","Med-Full","Polished premium Napa Chardonnay","Lobster, scallops, sea bass, chicken","By Far Niente; the premium polished Chardonnay by the glass.")
 ];
 
@@ -221,6 +224,8 @@ const WINE_ID={
 "Freixenet Cava Blanc de Blanc":I("Macabeo, Xarel·lo and Parellada","Catalonia, Spain (Cava)","Freixenet","Non vintage","Freixenet Blanc de Blancs, a non vintage Cava of Macabeo, Xarel·lo and Parellada from Catalonia in Spain.","The grapes are Freixenet's usual three. Confirm on the back label."),
 "La Marca Prosecco":I("Glera","Prosecco, Veneto, Italy","La Marca","Non vintage","La Marca Prosecco, a non vintage sparkling Glera from the Veneto in Italy."),
 "Mionetto Rose":I("Glera with a little Pinot Noir","Prosecco Rosé, Veneto, Italy","Mionetto","Vintage dated, year not on our list","Mionetto Prosecco Rosé, Glera with a little Pinot Noir from the Veneto in Italy, from the vintage on the label.","Prosecco Rosé always carries a year. Read it off the bottle."),
+"Bloodlines Cabernet Sauvignon":I("Cabernet Sauvignon","California","Orin Swift","Not on the menu","Bloodlines Cabernet Sauvignon from Orin Swift in California.","The menu has no year. Read it off the bottle."),
+"Conundrum White Blend":I("White blend, grapes not on the menu","California","Conundrum, the Wagner family of Caymus","Not on the menu","Conundrum White, a California white blend from the Wagner family of Caymus.","The menu lists no grapes and no year. Read both off the bottle."),
 "Post & Beam Chardonnay":I("Chardonnay","Carneros, Napa Valley","Post & Beam, from Far Niente","2023 (not on our list)","The 2023 Post & Beam Chardonnay from Carneros, made by the Far Niente family.","The glass list has no year. 2023 is the current release. Check the bottle.")
 };
 
@@ -231,10 +236,10 @@ const WINE_MOVE = {
  glass:[
   ["Post & Beam Chardonnay","$20 glass / $78 bottle","The 2023 Post & Beam Chardonnay from Carneros in Napa Valley. Golden apple and lemon curd over vanilla and polished oak — Far Niente's Napa Chardonnay, and it tastes like the address."],
   ["Belle Glos “Las Alturas” Pinot Noir","$18 / $62","The 2024 Belle Glos Las Alturas Pinot Noir from the Santa Lucia Highlands in Monterey. Dark cherry, plum and baking spice with a plush, velvet middle — a Pinot with real weight to it, not a thin one."],
-  ["Caymus Cabernet Sauvignon","$32 / $155","The 2023 Caymus Napa Valley Cabernet Sauvignon from the Wagner family. Blackberry jam, chocolate and vanilla, rich and soft from the very first sip — the Napa Cabernet everybody already trusts."]
+  ["Caymus Cabernet Sauvignon","$32 / $160","The 2023 Caymus Napa Valley Cabernet Sauvignon from the Wagner family. Blackberry jam, chocolate and vanilla, rich and soft from the very first sip — the Napa Cabernet everybody already trusts."]
  ],
  bottle:[
-  ["Caymus Napa Valley 2023","Wagner family Cabernet Sauvignon from Napa Valley, the one everyone recognizes","$155"],
+  ["Caymus Napa Valley 2023","Wagner family Cabernet Sauvignon from Napa Valley, the one everyone recognizes","$160"],
   ["Gary Farrell Russian River Valley Pinot Noir 2022","Sonoma Pinot Noir, silky, works with fish or filet","$120"],
   ["Auntsfield Single Vineyard Sauvignon Blanc 2024","Marlborough, New Zealand, the step up from Kim Crawford — crisp, for a seafood table","$53"]
  ]
@@ -252,7 +257,7 @@ const EASY_SELLS = [
  ["Caymus Napa Valley 2023","Napa Valley Cabernet Sauvignon from the Wagner family, the one everyone recognizes"],
  ["Gary Farrell Russian River Valley 2022","silky Russian River Valley Pinot Noir from Sonoma, works with fish or filet"],
  ["Auntsfield Single Vineyard Sauvignon Blanc","the 2024 Marlborough Sauvignon Blanc, the step up from Kim Crawford, crisp, for a seafood table"],
- ["Caymus \"California\" 2022","Wagner family Cabernet Sauvignon from across California, the Caymus name under $155"]
+ ["Caymus \"California\" 2022","Wagner family Cabernet Sauvignon from across California, the Caymus name under $160"]
 ];
 
 const WINE_CATS = [
@@ -434,7 +439,7 @@ const FASTANSWERS = [
 ];
 
 /* wine TYPE (varietal) for the type filter — every kind gets a chip, and by-the-glass works with the types */
-const WINE_TYPES=[["all","All types"],["cab","Cabernet"],["blend","Red Blends"],["pinot","Pinot Noir"],["merlot","Merlot"],["otherred","Other Reds"],["chard","Chardonnay"],["sauvblanc","Sauv Blanc"],["pgrigio","Pinot Grigio"],["riesling","Riesling & Moscato"],["rose","Ros\u00e9"],["port","Port"],["bubbles","Bubbles & Champagne"]];
+const WINE_TYPES=[["all","All types"],["cab","Cabernet"],["blend","Red Blends"],["pinot","Pinot Noir"],["merlot","Merlot"],["otherred","Other Reds"],["chard","Chardonnay"],["sauvblanc","Sauv Blanc"],["pgrigio","Pinot Grigio"],["whiteblend","White Blends"],["riesling","Riesling & Moscato"],["rose","Ros\u00e9"],["port","Port"],["bubbles","Bubbles & Champagne"]];
 const WINE_V={
 "Quinta do Noval Black Reserve Port": "port",
 "Smith Woodhouse 10yr Tawny Port": "port",
@@ -529,6 +534,8 @@ const WINE_V={
 "Freixenet Cava Blanc de Blanc": "bubbles",
 "La Marca Prosecco": "bubbles",
 "Mionetto Rose": "bubbles",
+"Bloodlines Cabernet Sauvignon": "cab",
+"Conundrum White Blend": "whiteblend",
 "Post & Beam Chardonnay": "chard"
 };
 /* ports are poured by the glass even though they sit in their own category */

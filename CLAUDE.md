@@ -1097,8 +1097,8 @@ Then: "completely update the cocktails, maybe even the pairings... People are go
 Mozap to learn about them. So you better make this good and detailed."
 - Winter list (grp "specialty", COCKTAIL_GRPS label "Winter Cocktails"): The Rockefeller, White
   Christmas Cosmo, The Nutcracker Gimlet, Little Saint Spritz, Yule Mule, Evening Ember, Snowed In.
-  Builds, glass and garnish are the sheet, word for word. No prices or ABV on the sheet, so `p:""`
-  (cards show no price, the price filter only shows them under Any price, Price Blitz skips them).
+  Builds, glass and garnish are the sheet, word for word. No prices or ABV on the sheet. Prices came later off the
+  12/11 printed menu (see that section).
 - Every fall cocktail is GONE and in RETIRED_COCKTAILS (incl. At The Orchard, which was the second
   draft line). qc.py fails if any shipped file names one.
 - Mo's Bloody Mary Martini moved to signatures (the sheet says "Moving to Signatures").
@@ -1114,8 +1114,8 @@ Mozap to learn about them. So you better make this good and detailed."
 - Quiz: all t:"seasonal" fall questions dropped, 34 winter questions added in the Manager's Call
   voice (specs, glass, garnish, base, allergens, descriptions, pairings, guest fit, Secret Santa).
   Spanish for every new string is in the 5g Object.assign block and quiz-es.json.
-- OPEN: which Luxardo liqueur is in Snowed In; winter prices; what pours off the second draft line;
-  Secret Santa builds (and what DDB stands for).
+- OPEN: which Luxardo liqueur is in Snowed In; what pours off the second draft line;
+  Secret Santa builds. Winter prices and DDB are closed by the 12/11 printed menu.
 
 
 ## 12/1 — Evan's own plate photos (first five in)
@@ -1450,3 +1450,33 @@ grape, region, producer and 2023, it leads EASY_SELLS, and the handout is the th
 object (`magnien`), word for word, source URLs left out. The guide's pairings name duck and veal,
 which are not on our menu; they stay in the guide as printed. The "[year off the label]" stopgap
 above is gone.
+
+## 12/11 — the printed drink, wine, spirits and dessert menu
+
+Evan sent two photos of the current printed menu, kept at `photos/menu/` (1100px, no location
+data). The app's Drinks tab stays the source of truth; the photos only added facts.
+- **Winter cocktail prices**: Rockefeller $18, White Christmas Cosmo $15, Nutcracker Gimlet $19,
+  Little Saint Spritz $15, Yule Mule $13, Evening Ember $18, Snowed In $16. They now show prices,
+  filter by price and play in Price Blitz.
+- **DDB = Dawn Dee Bar** (Evan confirmed). The DDB Chocolate Espresso Martini card spells it out,
+  and the Secret Santa line says it for the Peppermint DDB. The dessert lane names the Espresso
+  Martini and the DDB, the two on the printed dessert cocktail list.
+- **Caymus is $32 / $160** off the printed featured list, everywhere (supersedes the 8/7 $155).
+- **New by the glass:** Bloodlines Cabernet Sauvignon (Orin Swift) $20 / $65 and Conundrum White
+  Blend $12 / $45. The printed list has no years, so WINE_ID year reads "Not on the menu" and
+  "Check the label" says to read it off the bottle. Tasting notes are not confirmed. New wine type
+  `whiteblend` ("White Blends"). Mionetto Rosé is $14 / $51.
+- **Spirits:** added Angel's Envy Rye, Bulleit Rye, Elijah Craig 15 and 18, Jim Beam Honey,
+  Bardstown Silver Oak, E.H. Taylor Rye and Cured Oak, Eagle Rare 10, the three Wellers
+  ("When available" on the allocated ones). Maker's 46 became "Maker's Cask" (confirm the bottle).
+  Glenmorangie 12 is $19 and 14 is $21.
+- **Beer:** NUTRL Watermelon replaced Black Cherry, Corona Extra replaced Founders All Day IPA,
+  Metazoa Puppy Slumber Party added with no style (ask the bar).
+- **On the app but NOT on the printed menu, left alone for Evan to call:** Coco Caramel Carajillo,
+  Esso Affo, Turning Point Red Blend, Freixenet Cava, La Marca Prosecco by the glass, Bardstown
+  Discovery / Founders Finish / Prisoner, Foursquare, WV Great Barrel, Goose Island, Pappy,
+  Macallan 25, Thomas Handy, Blanton's Gold and SFTB, WT Masters Keep, Midwinter Night's Dram,
+  George Dickel Rye, JD Single Barrel, Seagram's VO, Famous Grouse, J&B.
+- Port and desserts already matched. quiz-bank.json is an archive and still says $155 on purpose.
+- Cloud check only (jsdom); run test.py and test-sched.py on the Mac.
+

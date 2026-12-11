@@ -1441,3 +1441,12 @@ Four wine of the week quiz questions were rewritten (Spanish in 5g's last block 
 The sheet printed "Every Table Ever Time" and "(7)" after the bone-in filet; the first is spelled
 right in the app, the count is left as printed. No Playwright browser in the cloud again; checked
 in jsdom. Run test.py and test-sched.py on the Mac (test-sched pins the new wine of the week).
+
+**Later 12/11: the producer and year came in.** Evan sent the house's printed server wine guide
+(two pages, photos in `photos/wine-guides/`). It is the 2023 Domaine Michel Magnien Bourgogne
+Côte d’Or, 100% Pinot Noir, Côte de Nuits fruit, $90. `WOTW.now` links the list bottle
+("Domaine Michel Magnien Bourgogne Rouge", name NOT renamed), WINE_ID carries the confirmed
+grape, region, producer and 2023, it leads EASY_SELLS, and the handout is the third WINE_GUIDES
+object (`magnien`), word for word, source URLs left out. The guide's pairings name duck and veal,
+which are not on our menu; they stay in the guide as printed. The "[year off the label]" stopgap
+above is gone.

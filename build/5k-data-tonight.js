@@ -26,7 +26,7 @@ const TONIGHT=[
  {date:"2026-12-11",
   popnn:"Every Table, Every Time · Present in your Section · Table Turns",
   soup:"Chicken Pot Pie",
-  wine:"Bourgogne Côte d’Or Pinot Noir, Burgundy, France $90 (producer and vintage not on the sheet)",
+  wine:"2023 Domaine Michel Magnien Bourgogne Côte d’Or, Pinot Noir, Burgundy, France $90",
   item:"22oz Bone-in Ribeye",
   offmenu:["48 Oz Porterhouse $180","14oz Bone-In Filet with Shrimp Scampi $83.45 (7)"],
   points:["Take care of your health","No shift drinks before side work","Focus Through the SHIFT, NO PHONES!!","You are the Guide","Teams will leave as a team"]},

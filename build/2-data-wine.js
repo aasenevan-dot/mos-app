@@ -181,7 +181,7 @@ const WINE_ID={
 "Chateau L'eyzer Pomerol 2022":I("Merlot led blend with Cabernet Franc","Pomerol, Bordeaux, France","Not confirmed. No Château L'eyzer exists, likely Château Mazeyres","2022","The 2022 Pomerol on our list, a Merlot led Bordeaux blend, read the château name off the label.","No château by this name exists. Most likely Château Mazeyres. Read the producer off the label."),
 "Chateau Plince Pomerol":I("Merlot led blend with Cabernet Franc","Pomerol, Bordeaux, France","Château Plince, the Moreau family","2022 (not on our list)","The 2022 Château Plince, a Merlot led blend with Cabernet Franc from Pomerol in Bordeaux.","Our list has no year. 2022 is the current release. Check the label."),
 "Crocus L'Atier Malbec de Cahors":I("Malbec","Cahors, southwest France","Crocus, Paul Hobbs with Bertrand Vigouroux (the bottle reads L'Atelier)","2021 (not on our list)","The 2021 Crocus L'Atelier Malbec from Cahors in France, Paul Hobbs' project there.","Our list has no year. 2021 is the current release. Check the label."),
-"Domaine Michel Magnien Bourgogne Rouge":I("Pinot Noir","Bourgogne, Burgundy, France","Domaine Michel Magnien","2023 (not on our list)","The 2023 Domaine Michel Magnien Bourgogne Rouge, a Pinot Noir from Burgundy.","Our list has no year. 2023 is the current release. Check the label."),
+"Domaine Michel Magnien Bourgogne Rouge":I("Pinot Noir, 100%","Bourgogne Côte d’Or, Burgundy, France, fruit from the Côte de Nuits","Domaine Michel Magnien, Morey-Saint-Denis","2023","The 2023 Domaine Michel Magnien Bourgogne Côte d’Or, a Pinot Noir from Burgundy in France."),
 "Domaine du Pegau Chateauneuf-du-Pape":I("Grenache led blend with Syrah and Mourvèdre","Châteauneuf-du-Pape, southern Rhône, France","Domaine du Pegau, the Féraud family","2022 (not on our list)","The 2022 Domaine du Pegau Châteauneuf-du-Pape, a Grenache led blend from the southern Rhône.","Our list has no year. 2022 is the likely current release. Check the label."),
 "Domaine de la Solitude Cotes du Rhone":I("Grenache and Syrah with Mourvèdre","Côtes du Rhône, France","Domaine de la Solitude, the Lançon family","2024 (not on our list)","The 2024 Domaine de la Solitude Côtes du Rhône, Grenache and Syrah from the Rhône Valley.","Our list has no year. 2024 is the current release. Check the label."),
 "Drouhin-Vaudon Chablis":I("Chardonnay","Chablis, Burgundy, France","Joseph Drouhin (Domaine Drouhin Vaudon)","2023 (not on our list)","The 2023 Joseph Drouhin Vaudon Chablis, an unoaked Chardonnay from Chablis in Burgundy.","Our list has no year. 2023 is the current release. Check the label."),
@@ -247,6 +247,7 @@ const WINE_MOVE = {
    Burgundy names no producer, so last week's Robert Craig still leads); the next three are the step-up bottles from WINE_MOVE,
    in the same words. */
 const EASY_SELLS = [
+ ["Domaine Michel Magnien Bourgogne Rouge","this week’s wine of the week, the 2023 Bourgogne Côte d’Or Pinot Noir from Domaine Michel Magnien in Burgundy, for the filet"],
  ["Robert Craig \"Affinity\" 2021","last week’s wine of the week, the 2021 Napa Valley Cabernet Sauvignon led blend from Robert Craig, for the ribeye or strip"],
  ["Caymus Napa Valley 2023","Napa Valley Cabernet Sauvignon from the Wagner family, the one everyone recognizes"],
  ["Gary Farrell Russian River Valley 2022","silky Russian River Valley Pinot Noir from Sonoma, works with fish or filet"],
@@ -326,11 +327,15 @@ const PAIRINGS = [
    card to its server guide; `key` = the words the daily quiz looks for. */
 const WOTW = {
  title:"Wine of the Week",
- now:{n:"Bourgogne Côte d’Or Pinot Noir",key:"bourgogne",p:"$90 bottle",tag:"THIS WEEK",
- what:"Pinot Noir from the Bourgogne Côte d’Or in Burgundy, France. The pre-shift sheet does not give the producer or the year.",
- why:"Our list’s only $90 red Burgundy is the Domaine Michel Magnien Bourgogne Rouge, so it is most likely that bottle. Read the producer and the year off the label before you pitch it.",
- pair:"The filet and lighter plates. Red Burgundy is lighter and earthier than the Napa reds.",
- short:"Our wine of the week is the [year off the label] [producer off the label] Bourgogne Côte d’Or, a Pinot Noir from Burgundy, France, at $90 a bottle."},
+ now:{n:"Domaine Michel Magnien Bourgogne Côte d’Or 2023",wine:"Domaine Michel Magnien Bourgogne Rouge",key:"bourgogne",p:"$90 bottle",tag:"THIS WEEK",
+ what:"100% Pinot Noir from the Bourgogne Côte d’Or in Burgundy, France, with fruit from the Côte de Nuits. Made by Domaine Michel Magnien, a family estate in Morey-Saint-Denis that farms biodynamically.",
+ flavor:"Fresh cherry and raspberry, a little floral, a touch of spice.",
+ structure:"Light to medium body, bright acid, silky gentle tannin. Clean, elegant finish.",
+ why:"Better tier bottle on our list. Real red Burgundy for the guest who wants something lighter and more refined than a Cabernet.",
+ pair:"The filet first. Also duck, mushroom dishes, veal and a simply seasoned New York strip.",
+ pitch:"If you like Pinot Noir or want a lighter, elegant red, our wine of the week is the 2023 Domaine Michel Magnien Bourgogne Côte d’Or. It’s 100% Pinot Noir from Burgundy, France, with fresh cherry and raspberry, a little floral lift and a silky finish. It’s beautiful with the filet or anything with mushrooms.",
+ short:"Our wine of the week is the 2023 Domaine Michel Magnien Bourgogne Côte d’Or, a Pinot Noir from Burgundy, France, and it’s lovely with the filet.",
+ qa:[["Is Pinot Noir a light wine?","Lighter in body and tannin than Cabernet, but full of flavor. This one is fresh red fruit, bright acid and a silky texture, not heavy oak."],["What does Côte d’Or mean?","Golden Slope, Burgundy’s famous vineyard belt. It’s more specific than plain Bourgogne, but it isn’t a village, Premier Cru or Grand Cru wine."],["How do I serve it?","Lightly chilled, about 55 to 60°F, in a Burgundy glass with a wide bowl. It rarely needs a decant. If it seems shy, give it 10 to 15 minutes of air in the glass."],["How much is it?","$90 a bottle. A manager opens and pours it."]]},
  last:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125 bottle",tag:"LAST WEEK · BOTTLE ONLY",
  what:"Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.",
  flavor:"Black cherry, currant, plum, cedar, dried herbs.",
@@ -341,7 +346,7 @@ const WOTW = {
  short:"Our wine of the week is the 2021 Robert Craig Affinity, a Cabernet Sauvignon led blend from mountain vineyards in Napa Valley, and it’s great with the ribeye or the strip.",
  qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Can I get it by the glass?","No, it’s bottle only, $125."],["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
  contrast:[
- ["Wants a lighter, earthier red","Bourgogne Côte d’Or Pinot Noir","This week’s feature, red Burgundy, $90."],
+ ["Wants a lighter, earthier red","Magnien Bourgogne Côte d’Or 2023","This week’s feature, red Burgundy Pinot Noir, $90."],
  ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Last week’s feature, mountain Napa blend, black cherry, currant, cedar."],
  ["Wants the Cabernet everyone recognizes","Caymus Napa Valley","Plush, rich, dark cherry and chocolate."],
  ["Pinot drinker who wants more weight","Sea Smoke Ten","An earlier feature, full for a Pinot."]
@@ -532,7 +537,8 @@ WINES.forEach(w=>{w.v=WINE_V[w.n]; w.btg=(w.c==="gred"||w.c==="gwhite"||w.c==="p
 /* Bottle guides: the printed server wine training handouts, one deep guide per bottle.
    wine = the exact WINES name the guide belongs to (its card gets a link down to it).
    Page 2 of the Sea Smoke handout has not been transcribed yet.
-   Robert Craig Affinity: only page 3 (Service & Tableside Selling) has been sent; add pages 1 and 2 when they come. */
+   Robert Craig Affinity: only page 3 (Service & Tableside Selling) has been sent; add pages 1 and 2 when they come.
+   Michel Magnien: both pages of the house handout, transcribed word for word (12/11). */
 const WINE_GUIDES=[
  {id:"seasmoke",wine:"Sea Smoke Estate \"TEN\" 2023",
   title:"Sea Smoke Ten Pinot Noir",sub:"Server wine guide · Sta. Rita Hills, California",
@@ -589,5 +595,42 @@ const WINE_GUIDES=[
   sources:[
    "Robert Craig Winery, “2021 Affinity Cabernet Sauvignon” official wine note / technical sheet. robertcraigwine.com/wp-content/uploads/2024/02/2021_Affinity_Cabernet-Sauvignon_WineNote.pdf",
    "Robert Craig Winery, Spring 2024 release notes. robertcraigwine.com/spring-2024-release-elton-slone/",
-   "Antonio Galloni, Vinous, December 2023 tasting note, reproduced in Robert Craig Winery’s 2021 review PDF."]}
+   "Antonio Galloni, Vinous, December 2023 tasting note, reproduced in Robert Craig Winery’s 2021 review PDF."]},
+ {id:"magnien",wine:"Domaine Michel Magnien Bourgogne Rouge",
+  title:"Domaine Michel Magnien Bourgogne Côte d’Or 2023",sub:"Server wine guide · Burgundy, France · $90",
+  note:"Remember: sell this as an elegant, fresh Pinot Noir, not as a powerful Cabernet style red.",
+  quick:"This is an elegant red Burgundy made from 100% Pinot Noir. Expect fresh cherry and raspberry, delicate floral notes and a touch of spice, with bright acidity and silky, gentle tannins. It’s a lighter, refined red that pairs beautifully with filet, duck, mushrooms and other savory dishes.",
+  story:"Domaine Michel Magnien is based in Morey-Saint-Denis, in Burgundy’s Côte de Nuits. The family domaine is led by Frédéric Magnien, the fifth generation of the family. The estate is known for careful vineyard work and biodynamic farming. For this Bourgogne Côte d’Or bottling, the producer’s information identifies the fruit as Pinot Noir from the Côte de Nuits, the heartland of red Burgundy.",
+  regionHead:"What does Bourgogne Côte d’Or mean?",
+  region:"Bourgogne is the French name for Burgundy, a historic wine region in eastern France. Côte d’Or means “Golden Slope” and refers to the celebrated vineyard belt running through Burgundy’s Côte de Nuits and Côte de Beaune. The Bourgogne Côte d’Or appellation is more geographically specific than the broad Bourgogne regional appellation, but it is not a village, Premier Cru or Grand Cru designation. The wine is 100% Pinot Noir.",
+  describe:[
+   ["Appearance","Bright ruby red."],
+   ["Aromas","Red berries, cherry and raspberry, with floral notes and a gentle hint of spice."],
+   ["Palate","Fresh and supple, with delicate red-fruit flavor, balanced acidity and silky, fine tannins."],
+   ["Finish","Clean and elegant, with lingering red fruit and subtle savory character."],
+   ["Style","Light- to medium-bodied, refined and food-friendly, not a big, heavily oaked or highly tannic red."]],
+  pairings:[
+   ["Filet mignon","Tender beef suits the wine’s silky texture and delicate tannins; avoid overpowering it with very heavy sauces.","A beautiful choice if you prefer an elegant, lighter red with your filet."],
+   ["Duck","Classic Burgundy pairing: the wine’s acidity and red-fruit character complement rich duck.","Pinot Noir and duck are a classic match. The fruit and freshness work wonderfully."],
+   ["Mushroom dishes","Earthy mushroom flavors echo the wine’s savory side and add depth to its delicate fruit.","If you enjoy mushrooms, this Burgundy is especially food-friendly."],
+   ["Veal","The wine’s finesse and fresh acidity complement veal without dominating its flavor.","A refined red that lets the flavor of veal come through."],
+   ["New York strip","Works best with a simply seasoned or moderately rich preparation; the wine is more delicate than a Cabernet.","If you’d like something lighter than Cabernet, this is a lovely alternative."]],
+  serving:[
+   ["Temperature","Serve lightly chilled, around 55–60°F (13–16°C). Too warm can make the wine seem soft; a slight chill highlights its freshness."],
+   ["Glassware","Use a Burgundy-style glass with a wider bowl to help the delicate aromas open."],
+   ["Decanting","Usually not necessary. Open and taste; if the wine seems shy, give it 10–15 minutes of air in the glass or a brief gentle decant."],
+   ["Opening","Present the bottle and confirm the 2023 vintage and appellation, open cleanly, and offer the host a taste."],
+   ["Winemaking context","The producer’s materials describe biodynamic vineyard practices and careful, gentle extraction. A related 2023 technical sheet for the domaine’s Bourgogne Pinot Noir describes 100% Pinot Noir, with aging split between concrete and used Burgundian barrels; confirm details against the exact Côte d’Or bottling before quoting them to guests."]],
+  script:"If you enjoy Pinot Noir or want a lighter, elegant red with dinner, I’d recommend the Michel Magnien Bourgogne Côte d’Or. It’s from Burgundy in France and shows fresh cherry and raspberry, floral notes and a silky finish. It’s especially lovely with filet, duck or mushroom dishes.",
+  askQ:"Is Pinot Noir a light wine?",
+  askA:"It is generally lighter in body and tannin than Cabernet Sauvignon, but it still has plenty of flavor. This one emphasizes fresh red fruit, acidity and a silky texture rather than heavy oak or powerful tannins.",
+  check:[
+   ["What grape is it?","100% Pinot Noir."],
+   ["Where is it from?","Bourgogne Côte d’Or, in Burgundy, eastern France; the producer identifies the fruit as coming from the Côte de Nuits."],
+   ["What is Côte d’Or?","“Golden Slope,” Burgundy’s famous vineyard belt."],
+   ["How would you describe the style?","Fresh red fruit, floral notes, bright acidity and silky tannins."]],
+  sources:[
+   "Winebow, 2023 Michel Magnien Bourgogne Pinot Noir technical sheet (producer profile, biodynamic certification, estate background and related Bourgogne cuvée details).",
+   "Domaine Michel Magnien / importer product information for Bourgogne Côte d’Or Pinot Noir.",
+   "Wine.com, 2023 vintage region and tasting description."]}
 ];

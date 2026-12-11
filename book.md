@@ -340,7 +340,7 @@ Also in the building: raspberry and lemon sorbet live in the freezer, dairy-free
 
 Every celebrating table gets a free treat, their pick: the **Celebration Sundae** — ice cream in a large soup bowl with chocolate, caramel, a sprinkle or two — or a **comp Mo's Cookie** with the chocolate poured by the server at the table. We do NOT sing — we light a **sparkler** and make the table feel special. Pull the spent sparkler with a black linen and hold the ice cream down with the serving spoon so it does not come along for the ride. Every celebration gets a sparkler; sing only if you want to.
 
-The dessert course is also the after-dinner drink course — port, espresso martinis, the Esso Affo, the Coco Caramel Carajillo. Day 9 covers them; sell them together.
+The dessert course is also the after-dinner drink course. Port, the Espresso Martini and the DDB Chocolate Espresso Martini all belong there. Day 9 covers them, so sell them together.
 
 ---
 
@@ -470,7 +470,7 @@ Every spirit is the same trick: ferment something, then distill it. What you fer
 
 ## The whiskey shelf — how to walk it
 
-The everyday bourbon wall runs $11 to $25 — Buffalo Trace is the classic house pour; Woodford to **Woodford Double Oaked** is the built-in upsell line: "Woodford on the rocks is great — have you tried the Double Oaked?" The **Bardstown** shelf is story bottles: the West Virginia Great Barrel collab in cherry-oak barrels, the Goose Island stout-barrel finish, and the **Prime 47 Blend** — a single barrel OUR people tasted in Bardstown, Kentucky and bought exclusively for our restaurants. You are pouring from a barrel our own team chose; there is no better whiskey story in the building. The unicorn shelf is priced per ounce — Pappy Van Winkle 10 through 15, Macallan 25, and **Louis XIII cognac at $250 an ounce, the most expensive pour in the building**. Scotch runs from friendly blends to Lagavulin and Laphroaig peat monsters. Ports are the dessert-course secret weapon.
+The everyday bourbon wall runs $11 to $25 — Buffalo Trace is the classic house pour; Woodford to **Woodford Double Oaked** is the built-in upsell line: "Woodford on the rocks is great — have you tried the Double Oaked?" The **Bardstown** shelf is story bottles. The Silver Oak collab is bourbon finished in Silver Oak Cabernet barrels, and the **Prime 47 Blend** is a single barrel OUR people tasted in Bardstown, Kentucky and bought exclusively for our restaurants. You are pouring from a barrel our own team chose; there is no better whiskey story in the building. The high end whiskey shelf pours 1 oz, from Blanton's to the E.H. Taylor line, and cognac is priced per ounce. **Louis XIII cognac at $250 an ounce is the most expensive pour in the building**. Scotch runs from friendly blends to Lagavulin and Laphroaig peat monsters. Ports are the dessert-course secret weapon.
 
 **STILL TO GET:** the straight tequila page from Toast — never captured, already on the ask list.
 

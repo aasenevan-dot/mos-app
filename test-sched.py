@@ -1049,13 +1049,16 @@ async def main():
           search('sea smoke').forEach(h=>{if(h.w==='Wine of the Week'&&!/last week|earlier/.test(h.t))o.push('Sea Smoke shown as current: '+h.t);});
           return o;})()""")
         if gone: bad.append(f"retired items still come up as current: {gone}")
-        # 12/11 sheet: Burgundy Pinot is the wine of the week, no producer or year guessed,
+        # 12/11: the Magnien Burgundy is the wine of the week. The house server guide gave the
+        # producer and the 2023 vintage, so the card links the list bottle and its guide.
         # Robert Craig moved to last week. Repin when the next wine of the week comes in.
-        wk=await pg.evaluate("[WOTW.now.n,WOTW.now.p,!!WOTW.now.wine,WOTW.last.n,TONIGHT[0].date,TONIGHT[0].wine]")
-        if wk[0]!="Bourgogne Côte d’Or Pinot Noir" or wk[1]!="$90 bottle" or wk[2] or "Robert Craig" not in wk[3]:
+        wk=await pg.evaluate("[WOTW.now.n,WOTW.now.p,WOTW.now.wine||'',WOTW.last.n,TONIGHT[0].date,TONIGHT[0].wine,WINE_ID[WOTW.now.wine]&&WINE_ID[WOTW.now.wine].y,wineGuideIdx(WOTW.now.wine)]")
+        if wk[0]!="Domaine Michel Magnien Bourgogne Côte d’Or 2023" or wk[1]!="$90 bottle" or wk[2]!="Domaine Michel Magnien Bourgogne Rouge" or "Robert Craig" not in wk[3]:
             bad.append(f"12/11 wine of the week wrong: {wk}")
-        if wk[4]!="2026-12-11" or "producer and vintage not on the sheet" not in wk[5]:
-            bad.append(f"12/11 sheet not on top of TONIGHT: {wk[4:]}")
+        if wk[4]!="2026-12-11" or "Magnien" not in wk[5] or "2023" not in wk[5]:
+            bad.append(f"12/11 sheet not on top of TONIGHT: {wk[4:6]}")
+        if wk[6]!="2023" or wk[7]<0:
+            bad.append(f"Magnien year or server guide missing: {wk[6:]}")
         rcnow=await pg.evaluate("search('robert craig').filter(h=>h.w==='Wine of the Week'&&!/last week/.test(h.t)).map(h=>h.t)")
         if rcnow: bad.append(f"Robert Craig shown as current: {rcnow}")
         nav=await pg.evaluate("""(()=>{const o={};for(const q of ['tonight','table check','trainer','vocab','past sheets','winter cocktails']){

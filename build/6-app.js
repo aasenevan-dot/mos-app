@@ -974,6 +974,14 @@ function search(q){
     }
   });
   Object.entries(SPIRITS).forEach(([sec,rows])=>rows.forEach(r=>{if(matches([sec,r[0],r[1],r[2]]))add(sec,r[0]+" — "+r[1],r[2],"cocktails");}));
+  /* drinks off the printed menu: findable, but they open the archive and say so */
+  if(typeof DRINKS_OFF!=="undefined"){
+    const offGo="go('extra','#sec-drinksoff')";
+    const offDh=d=>`<span>Not on the menu right now.</span> <span>${esc(d)}</span>`;
+    DRINKS_OFF.cocktails.forEach(c=>{if(matches([c.n,c.build,c.desc,"cocktail off menu"]))add("Off the menu",c.n,"Not on the menu right now. "+c.desc,"extra",offGo,offDh(c.desc));});
+    Object.entries(DRINKS_OFF.spirits).forEach(([sec,rows])=>rows.forEach(r=>{if(matches([sec,r[0],r[2],"off menu"]))add("Off the menu",r[0],"Not on the menu right now. "+r[2],"extra",offGo,offDh(r[2]));}));
+    WINES_OFF.forEach(w=>{if(matches([w.n,w.f,"wine off menu"]))add("Off the menu",w.n,"Not on the menu right now. "+w.f,"extra",offGo,offDh(w.f));});
+  }
   BEER.forEach(b=>{if(matches([b[0],b[2],b[3]]))add("Beer",b[0]+" — "+b[1],b[2]+". "+b[3],"cocktails");});
   OPEN.forEach(o=>{if(matches([o[0],o[1]]))add("Test answer",o[0],o[1],"study");});
   SPECIALS_ON.forEach(s=>{
@@ -1407,11 +1415,22 @@ function tcRender(){
     <p class="sub" style="margin:8px 0 0">Ring every allergy in Toast and tell your back server, expo, the chef and a manager.</p>
   </div>`;
 }
-function tnRows(t){
-  return [["Soup",t.soup],["Wine of the week",t.wine],["Item of the week",t.item],
+/* Home only: the wine of the week as a short block. Uses WOTW.now.card (grape, region,
+   producer, year, one-line pitch, top pairing) when the sheet's wine is the current WOTW. */
+function tnWine(t){
+  const w=typeof WOTW!=="undefined"&&WOTW.now, c=w&&w.card;
+  if(!c||!t.wine||String(t.wine).toLowerCase().indexOf(String(w.key||"").toLowerCase())<0)return "";
+  return `<b>${esc(w.n)}</b> <span>${esc(w.p)}</span>
+    <span class="tnwf">${[c.g,c.r,c.p,c.y].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(" · ")}</span>
+    <span class="tnwl">${esc(c.line)}</span>
+    ${c.pair?`<span class="tnwl"><span>Best with</span> <span>${esc(c.pair)}</span></span>`:""}`;
+}
+function tnRows(t,home){
+  const wh=home?tnWine(t):"";
+  return [["Soup",t.soup],["Wine of the week",wh?"\u0001":t.wine],["Item of the week",t.item],
     ["Off menu",(t.offmenu||[]).join(" · ")],["86’d",(t.out||[]).join(" · ")],
     ["Point of Passion",t.popnn],["Note",t.note]]
-    .filter(r=>r[1]).map(r=>`<div class="tnrow"><span class="tnk">${esc(r[0])}</span><span class="tnv">${esc(r[1])}</span></div>`).join("");
+    .filter(r=>r[1]).map(r=>`<div class="tnrow${r[1]==="\u0001"?" tnwine":""}"><span class="tnk">${esc(r[0])}</span><span class="tnv">${r[1]==="\u0001"?wh:esc(r[1])}</span></div>`).join("");
 }
 function tnFeatures(){
   /* weekday features (Spinalis Sunday, Tomahawk Tuesday, Ladies Night) that run today */
@@ -1445,7 +1464,7 @@ function tonightBlock(){
   return `<div class="card hl tonight" id="tonight">
     <div class="crow"><div><div class="cname">${live?"Tonight":"Latest pre-shift sheet"}</div>
       <div class="csub">${live?esc(tnDay(t.date)):"from "+esc(tnDay(t.date))+" · confirm the soup at lineup"}</div></div></div>
-    <div class="tnrows">${tnRows(t)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}${dated.map(r=>`<div class="tnrow tndated"><span class="tnk">${esc(r[0])}</span><span class="tnv"><b>${esc(r[1])}</b>${r[2]?` <span>${esc(r[2])}</span>`:""}</span></div>`).join("")}</div>
+    <div class="tnrows">${tnRows(t,1)}${feat.map(s=>`<div class="tnrow"><span class="tnk">Today only</span><span class="tnv"><span>${esc(s[0])}</span> <span>${esc(s[1])}</span></span></div>`).join("")}${dated.map(r=>`<div class="tnrow tndated"><span class="tnk">${esc(r[0])}</span><span class="tnv"><b>${esc(r[1])}</b>${r[2]?` <span>${esc(r[2])}</span>`:""}</span></div>`).join("")}</div>
     ${(t.points||[]).length?`<details class="tnmore"><summary>Points of emphasis</summary><ol class="steps">${t.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
     <div class="tnbtns">
       <button type="button" class="wglink" onclick="go('menu','#sec-specials')">All specials &rsaquo;</button>
@@ -1912,6 +1931,16 @@ function build(){
       ${WOTW.last?`<p class="sub" style="margin:6px 0"><b>Last week</b></p><div class="grid wide">${wotwCard(WOTW.last)}</div>`:""}
       ${(WOTW.past||[]).map(f=>`<p class="sub" style="margin:14px 0 6px"><b>${esc(f.title)}</b></p>
         <div class="grid wide">${[f.a,f.b].filter(Boolean).map(w=>wotwCard(w)).join("")}</div>${wotwContrast(f.contrast)}`).join("")}`)}
+
+    <details class="acc" id="sec-drinksoff"><summary>Drinks off the current menu<span class="hint">not on the printed menu, so do not offer them</span></summary><div class="accbody">
+      <p class="sub" style="margin:6px 0">Kept so you can answer a guest who remembers one. Tell them it is not on the menu right now, then offer something close from the Drinks tab.</p>
+      <p class="sub" style="margin:12px 0 4px"><b>Cocktails</b></p>
+      ${tbl(["Drink","Last price","What it was"],DRINKS_OFF.cocktails.map(c=>[`<b>${esc(c.n)}</b>`,esc(c.p),`<span>${esc(c.build)}</span> <span>${esc(c.desc)}</span>`]))}
+      <p class="sub" style="margin:12px 0 4px"><b>Wines by the glass</b></p>
+      ${tbl(["Wine","Last price","Grape, region, producer, year"],WINES_OFF.map(w=>{const d=WINE_ID[w.n]||{};return [`<b>${esc(w.n)}</b>`,esc(w.p),[d.g,d.r,d.p,d.y].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(" · ")];}))}
+      ${Object.entries(DRINKS_OFF.spirits).map(([sec,rows])=>`<p class="sub" style="margin:12px 0 4px"><b>${esc(sec)}</b></p>
+      ${tbl(["Bottle","Last price","Notes"],rows.map(r=>[`<b>${esc(r[0])}</b>`,esc(r[1]),esc(r[2])]))}`).join("")}
+    </div></details>
 
     ${acc("The printed floor plans","photographed off the wall — the live, tappable plan lives on the Money tab",
       FLOOR.map(r=>`<p class="sub" style="margin:10px 0 4px"><b>${esc(r.n)}</b> — ${esc(r.sub)}</p>

@@ -85,14 +85,6 @@ const COCKTAILS = [
  glass:"Guest-dependent",garnish:"Garnish cleanly, match the flavor lane",
  desc:"Non-alcoholic, flexible, guest-led.",note:"Ask the guest which lane: citrus, berry, tropical, herbal."},
 
- {n:"Coco Caramel Carajillo",p:"$20",grp:"dessert",base:"Rum / coffee",
- build:"Werther's caramel-infused Hard Truth toasted coconut rum, Licor 43 Vanilla, espresso.",
- glass:"Highball",garnish:"Salted vanilla cold foam, coconut flakes",
- desc:"Caramel, coconut, coffee. Rich after-dinner drink.",note:""},
- {n:"Esso Affo",p:"$18",grp:"dessert",base:"Espresso martini style",
- build:"Espresso martini style with no simple syrup, plus 1 scoop of vanilla ice cream.",
- glass:"Martini glass",garnish:"Coffee sea salt",
- desc:"Affogato meets espresso martini. Coffee, cream, and vanilla. Shaken by the bartender — the FRONT SERVER pours it tableside.",note:""},
  {n:"Espresso Martini",p:"$17",grp:"dessert",base:"Vodka / coffee",
  build:"Coffee, vodka, sweet.",glass:"Martini",garnish:"—",
  desc:"Classic after-dinner coffee cocktail.",note:""},
@@ -160,23 +152,10 @@ const SPIRITS = {
  ["Woodford Reserve","$14","Polished, brown sugar, spice"],
  ["Woodford Reserve Double Oak","$18","Upsell: sweeter oak, vanilla, toasted finish"]],
  "Bardstown & Specialty":[
- ["Discovery Series","$30","Premium Bardstown blend; rich and layered"],
- ["Founders Finish","$35","Finished bourbon; deeper dessert notes"],
  ["Origin Series","$15","Entry Bardstown option"],
  ["Silver Oak","$50","Bardstown and Silver Oak collaboration, bourbon finished in Silver Oak Cabernet barrels"],
- ["\"The Prisoner\"","$40","Wine-finished style; dark fruit and oak"],
- ["Foursquare","$40","Rum crossover; rich, molasses, barrel spice"],
- ["West Virginia Great Barrel","$35","Bardstown collab with the WV Great Barrel Co. cooperage — rye blend finished in infrared-toasted cherry-oak barrels, 110 proof. The cooperage was built to help rebuild Greenbrier County, WV after the 2016 flood. Cherry, vanilla, rye spice."],
- ["Goose Island","$35","Bardstown collab — bourbon finished in Goose Island Bourbon County Stout barrels, the beer that invented bourbon-barrel aging. Chocolate, vanilla, roast."],
  ["Prime 47 Blend","$30","Bardstown single barrel picked by OUR people: the Prime 47 Carmel bar manager toured Bardstown, Kentucky, tasted at the source, and bought one exclusive barrel for our restaurants. You are pouring from a barrel our own team chose."]],
  "High-End Whiskey (1 oz unless marked)":[
- ["Pappy Van Winkle 10","$100/oz","The unicorn shelf — per-ounce pricing"],
- ["Pappy Van Winkle 12","$125/oz","Per-ounce pricing"],
- ["Pappy 13 Rye","$200/oz","Per-ounce pricing"],
- ["Pappy Van Winkle 15","$175/oz","Per-ounce pricing"],
- ["Louis XIII Cognac","$250/oz","The most expensive pour in the building"],
- ["Macallan 25","$150/oz","1 oz pours only"],
- ["Thomas Handy Sazerac","$150","Antique Collection rye"],
  ["E.H. Taylor Small Batch","$25","Bottled-in-bond style, spice, caramel"],
  ["E.H. Taylor Straight Rye","$25","E.H. Taylor's bottled in bond rye"],
  ["E.H. Taylor Cured Oak","$25","When available. A limited E.H. Taylor release"],
@@ -188,21 +167,14 @@ const SPIRITS = {
  ["Weller Full Proof","$30","When available. Wheated bourbon bottled at barrel entry proof"],
  ["Weller Single Barrel","$35","When available. Wheated bourbon from one barrel"],
  ["Weller Special Reserve","$40","When available. Wheated bourbon, softer profile"],
- ["Blanton's","$30","Single barrel, collectible, smooth spice"],
- ["Blanton's Gold","$75","Higher-proof Blanton's, richer"],
- ["Blanton's SFTB","$100","Straight from the barrel, high proof"],
- ["Wild Turkey Masters Keep","$80","Premium Turkey, oak and spice"],
- ["Midwinter Night's Dram","$50","Rye, port-finished, baking spice"]],
+ ["Blanton's","$30","Single barrel, collectible, smooth spice"]],
  "Tennessee, Canadian & Irish":[
  ["Gentleman Jack","$15","Smooth Tennessee whiskey"],
- ["George Dickel Rye","$14","Rye spice, dry finish"],
  ["Jack Daniel's","$11","Classic Tennessee whiskey"],
- ["Jack Daniel's Single Barrel","$20","Richer Jack, single barrel"],
  ["Canadian Club","$9.50","Light Canadian whisky"],
  ["Crown Royal","$11","Smooth Canadian blend"],
  ["Jameson Irish","$11","Irish whiskey, smooth and light"],
- ["Seagram's 7","$9","Light blended whiskey"],
- ["Seagram's VO","$10","Canadian blend"]],
+ ["Seagram's 7","$9","Light blended whiskey"]],
  "Scotch":[
  ["Aberlour A'bunadh","$26","Sherry cask, rich, powerful"],
  ["Balvenie 12 Doublewood","$21","Honey, vanilla, sherry roundness"],
@@ -220,8 +192,6 @@ const SPIRITS = {
  ["Chivas Regal 12","$12","Smooth blended Scotch"],
  ["Dewar's White Label","$11","Light blended Scotch"],
  ["Dewar's 18","$20","Richer blended Scotch"],
- ["Famous Grouse","$10","Entry blended Scotch"],
- ["J & B","$11","Light blend"],
  ["Johnnie Walker Red","$11","Entry blend, smoke and spice"],
  ["Johnnie Walker Black","$15","More smoke and depth"],
  ["Johnnie Walker Blue","$60","Luxury blend, smooth, polished"]],
@@ -238,6 +208,54 @@ const SPIRITS = {
  ["Straight tequila list","VERIFY","Not captured in the vault photos. Pull the current list from Toast."],
  ["El Charro Reposado","cocktail use","Reposado: light oak, vanilla, cooked agave"],
  ["LALO / El Charro Blanco","cocktail use","Blanco: clean agave, pepper, citrus"]]
+};
+
+/* DRINKS_OFF: drinks that are NOT on the current printed menu (12/11 printed menu).
+   Kept so a server can answer a guest who remembers one. Never offered: they show only in
+   Reference & Archive, the quiz does not ask about them, and qc.py fails if a live list names one.
+   The Secret Santa menu is NOT here. It is a live verbal sell in DRINK_NOTES. */
+const DRINKS_OFF = {
+ cocktails:[
+ {n:"Coco Caramel Carajillo",p:"$20",grp:"dessert",base:"Rum / coffee",
+ build:"Werther's caramel-infused Hard Truth toasted coconut rum, Licor 43 Vanilla, espresso.",
+ glass:"Highball",garnish:"Salted vanilla cold foam, coconut flakes",
+ desc:"Caramel, coconut, coffee. Rich after-dinner drink.",note:""},
+ {n:"Esso Affo",p:"$18",grp:"dessert",base:"Espresso martini style",
+ build:"Espresso martini style with no simple syrup, plus 1 scoop of vanilla ice cream.",
+ glass:"Martini glass",garnish:"Coffee sea salt",
+ desc:"Affogato meets espresso martini. Coffee, cream, and vanilla. Shaken by the bartender — the FRONT SERVER pours it tableside.",note:""},
+ ],
+ spirits:{
+ "Bardstown & Specialty":[
+  ["Discovery Series","$30","Premium Bardstown blend; rich and layered"],
+  ["Founders Finish","$35","Finished bourbon; deeper dessert notes"],
+  ["\"The Prisoner\"","$40","Wine-finished style; dark fruit and oak"],
+  ["Foursquare","$40","Rum crossover; rich, molasses, barrel spice"],
+  ["West Virginia Great Barrel","$35","Bardstown collab with the WV Great Barrel Co. cooperage — rye blend finished in infrared-toasted cherry-oak barrels, 110 proof. The cooperage was built to help rebuild Greenbrier County, WV after the 2016 flood. Cherry, vanilla, rye spice."],
+  ["Goose Island","$35","Bardstown collab — bourbon finished in Goose Island Bourbon County Stout barrels, the beer that invented bourbon-barrel aging. Chocolate, vanilla, roast."]
+ ],
+ "High-End Whiskey (1 oz unless marked)":[
+  ["Pappy Van Winkle 10","$100/oz","The unicorn shelf — per-ounce pricing"],
+  ["Pappy Van Winkle 12","$125/oz","Per-ounce pricing"],
+  ["Pappy 13 Rye","$200/oz","Per-ounce pricing"],
+  ["Pappy Van Winkle 15","$175/oz","Per-ounce pricing"],
+  ["Macallan 25","$150/oz","1 oz pours only"],
+  ["Thomas Handy Sazerac","$150","Antique Collection rye"],
+  ["Blanton's Gold","$75","Higher-proof Blanton's, richer"],
+  ["Blanton's SFTB","$100","Straight from the barrel, high proof"],
+  ["Wild Turkey Masters Keep","$80","Premium Turkey, oak and spice"],
+  ["Midwinter Night's Dram","$50","Rye, port-finished, baking spice"]
+ ],
+ "Tennessee, Canadian & Irish":[
+  ["George Dickel Rye","$14","Rye spice, dry finish"],
+  ["Jack Daniel's Single Barrel","$20","Richer Jack, single barrel"],
+  ["Seagram's VO","$10","Canadian blend"]
+ ],
+ "Scotch":[
+  ["Famous Grouse","$10","Entry blended Scotch"],
+  ["J & B","$11","Light blend"]
+ ]
+ }
 };
 
 /* ============ BEER ============ */

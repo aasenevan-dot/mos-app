@@ -1480,3 +1480,27 @@ data). The app's Drinks tab stays the source of truth; the photos only added fac
 - Port and desserts already matched. quiz-bank.json is an archive and still says $155 on purpose.
 - Cloud check only (jsdom); run test.py and test-sched.py on the Mac.
 
+
+## 12/11 later — drinks off the printed menu are archived, and a short home wine of the week
+
+Evan: "Archive anything not on there except Santa's secret menu." Everything the app carried
+that the 12/11 printed menu does not list moved out of the live lists, not deleted:
+- `DRINKS_OFF` (3-data-drinks.js) holds the Coco Caramel Carajillo and Esso Affo, plus the
+  off-menu spirits (Bardstown Discovery, Founders Finish, The Prisoner, Foursquare, WV Great
+  Barrel, Goose Island, the Pappys, Macallan 25, Thomas Handy, Blanton's Gold and SFTB, WT
+  Masters Keep, Midwinter Night's Dram, George Dickel Rye, JD Single Barrel, Seagram's VO,
+  Famous Grouse, J&B). `WINES_OFF` (2-data-wine.js) holds Turning Point, Freixenet Cava and
+  La Marca by the glass; their WINE_ID entries stay so the archive still names grape, region,
+  producer and year. Both render in Reference & Archive as "Drinks off the current menu"
+  (#sec-drinksoff) and search finds them as "Off the menu". This supersedes the older notes
+  that call Esso Affo a live drink.
+- The Secret Santa menu stays live in DRINK_NOTES on purpose, even though it is not printed.
+- Quiz questions about archived drinks were removed or rewritten; book.md and mkdeck.js were
+  cleaned and regenerated. qc.py fails if an archived name is back on a live list or in shipped
+  text (Goose Island and "The Prisoner" are skipped because the beer and the wine share them).
+- Tequila, draft, cordials, coffee and the bottle wine list were NOT touched, because those
+  pages were not photographed.
+- Home: the Tonight card's wine row is a short block built from `WOTW.now.card` (grape, region,
+  producer, year, one-line pitch, top pairing) plus the name and price. It only shows when the
+  sheet's wine matches WOTW.now.key. New wine of the week = fill in a new `card`.
+- Cloud check only (jsdom); run test.py and test-sched.py on the Mac.

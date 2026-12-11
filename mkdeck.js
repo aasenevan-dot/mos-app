@@ -944,7 +944,7 @@ divider(4, "Alternatives, Accessories and Desserts", "Dish descriptions, allerge
     ["We do NOT sing", "we light a sparkler", "Pull the spent sparkler with a black linen, and hold the ice cream down with the serving spoon so it does not come along for the ride."]
   ], { cols: 3, top: 1.72, h: 2.0 });
   pullNote(s, "The dessert course is also the after-dinner drink course.",
-    "Port, espresso martinis, the Esso Affo, the Coco Caramel Carajillo. Day 9 covers them — sell them together.", 4.05);
+    "Port, the Espresso Martini and the DDB Chocolate Espresso Martini. Day 9 covers them, so sell them together.", 4.05);
   blk("shout", "Every celebration gets a sparkler. Sing only if you want to.");
   s.addText("Every celebration gets a sparkler. Sing only if you want to.", {
     x: M, y: 5.12, w: CW, h: 0.4, margin: 0, align: "center",
@@ -1272,8 +1272,8 @@ divider(9, "Wine and Spirits", "Origins of spirits, specialty and seasonal cockt
   rows(s, [
     ["•", "The everyday wall runs $11 to $25. ", "Buffalo Trace is the classic house pour."],
     ["•", "The built-in upsell line: ", "“Woodford on the rocks is great — have you tried the Double Oaked?”"],
-    ["•", "The Bardstown shelf is story bottles. ", "The West Virginia Great Barrel collab in cherry-oak barrels, the Goose Island stout-barrel finish, and the Prime 47 Blend — a single barrel OUR people tasted in Bardstown, Kentucky and bought exclusively for our restaurants. You are pouring from a barrel our own team chose. There is no better whiskey story in the building."],
-    ["•", "The unicorn shelf is priced per ounce. ", "Pappy Van Winkle 10 through 15, Macallan 25, and Louis XIII cognac at $250 an ounce — the most expensive pour in the building."],
+    ["•", "The Bardstown shelf is story bottles. ", "The Silver Oak collab is bourbon finished in Silver Oak Cabernet barrels, and the Prime 47 Blend is a single barrel OUR people tasted in Bardstown, Kentucky and bought exclusively for our restaurants. You are pouring from a barrel our own team chose. There is no better whiskey story in the building."],
+    ["•", "The high end whiskey shelf pours 1 oz. ", "From Blanton's to the E.H. Taylor line. Cognac is priced per ounce, and Louis XIII at $250 an ounce is the most expensive pour in the building."],
     ["•", "Scotch runs friendly blends to peat monsters ", "— Lagavulin and Laphroaig. Ports are the dessert-course secret weapon."]
   ], { top: 1.62, fs: 12 });
 }
@@ -1293,7 +1293,7 @@ placeholder(D9, "the straight tequila page from Toast",
     {
       head: "Signatures and dessert",
       items: byGrp("signature").map(c => `${c.n} ${c.p} — ${c.desc}`)
-        .concat([byGrp("dessert").map(c => `${c.n} ${c.p}`).join(" · ") + ". Esso Affo is poured tableside by the FRONT server."])
+        .concat([byGrp("dessert").map(c => `${c.n} ${c.p}`).join(" · ") + "."])
     },
     {
       head: "The recommendation lanes",

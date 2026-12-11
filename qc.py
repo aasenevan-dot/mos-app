@@ -242,6 +242,29 @@ for _w in _wid["WINES"]:
         # an aged tawny has no vintage; its age statement ("ten years old") is the year
         if not _yr and "non vintage" not in _say and "nonvintage" not in _say and "years old" not in _say:
             problems.append(f"{_w['n']!r} opening line does not say the year or non vintage")
+# Drinks off the printed menu (12/11) live only in DRINKS_OFF / WINES_OFF, shown in the
+# Reference & Archive accordion. No live list may carry one, and no lesson, quiz or pitch may
+# teach one. "Goose Island" and "The Prisoner" are skipped in the text scan because a beer
+# (Goose Island 312) and a wine (The Prisoner) on the menu share those names.
+_off = js("3-data-drinks.js", ["COCKTAILS","SPIRITS","DRINKS_OFF"])
+_offw = js("2-data-wine.js", ["WINES","WINES_OFF","WINE_ID"])
+_offn = ([c["n"] for c in _off["DRINKS_OFF"]["cocktails"]] + [w["n"] for w in _offw["WINES_OFF"]]
+         + [r[0] for rows in _off["DRINKS_OFF"]["spirits"].values() for r in rows])
+_livenames = ({c["n"] for c in _off["COCKTAILS"]} | {w["n"] for w in _offw["WINES"]}
+              | {r[0] for rows in _off["SPIRITS"].values() for r in rows})
+for _n in _offn:
+    if _n in _livenames: problems.append(f"{_n!r} is both on a live list and in the off-menu archive")
+for _w in _offw["WINES_OFF"]:
+    if _w["n"] not in _offw["WINE_ID"]: problems.append(f"archived wine {_w['n']!r} has no WINE_ID entry")
+_scan = [n for n in _offn if n not in ("Goose Island", '"The Prisoner"')]
+for path in [ROOT/"build"/f for f in ("4-data-food.js","5-data-quiz.js","5c-data-book.js",
+             "5e-data-deck.js","5k-data-tonight.js","6-app.js")] + [ROOT/"book.md", ROOT/"mkdeck.js"]:
+    if not path.exists(): continue
+    txt = path.read_text(encoding="utf-8")
+    for n in _scan:
+        if n in txt or n.replace("&", "&amp;") in txt:
+            problems.append(f"{path.name} still names {n!r}, which is off the printed menu")
+_wn |= {w["n"] for w in _offw["WINES_OFF"]}
 for _n in _wid["WINE_ID"]:
     if _n not in _wn:
         problems.append(f"WINE_ID names {_n!r}, which is not an exact WINES name")

@@ -508,6 +508,17 @@ async def main():
           BEER.forEach(b=>{if(!names.has(b[0])) gone.push(b[0]);});
           return gone;})()""")
         if miss: bad.append(f"drinks missing from the one list: {miss[:6]}")
+        # 12/11: drinks off the printed menu live only in Reference & Archive, never on a live
+        # list, and the Secret Santa verbal sells stay live
+        offbad=await pg.evaluate("""(function(){
+          const live=new Set(DRINKS_ALL.map(d=>d.n)), out=[];
+          DRINKS_OFF.cocktails.forEach(c=>{if(live.has(c.n))out.push(c.n);});
+          Object.values(DRINKS_OFF.spirits).forEach(rows=>rows.forEach(r=>{if(live.has(r[0]))out.push(r[0]);}));
+          WINES_OFF.forEach(w=>{if(WINES.some(x=>x.n===w.n))out.push(w.n);});
+          if(!document.querySelector('#sec-drinksoff'))out.push('no archive accordion');
+          if(!DRINK_NOTES.some(n=>n[0]==='Secret Santa menu'))out.push('Secret Santa gone');
+          return out;})()""")
+        if offbad: bad.append(f"off-menu drinks leaking or archive missing: {offbad}")
         # 11/30: retired cocktails are GONE, not archived. No archive chip, no retired
         # name anywhere in the drink tab, and nothing in the quiz bank names one.
         if await pg.evaluate("!!document.querySelector('#drinkGrps button[data-g=verify]')"):

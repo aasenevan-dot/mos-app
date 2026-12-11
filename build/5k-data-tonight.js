@@ -23,6 +23,13 @@
    {date:"2026-12-05", popnn:"", soup:"", wine:"", item:"", offmenu:[], points:[]},
 */
 const TONIGHT=[
+ {date:"2026-12-11",
+  popnn:"Every Table, Every Time · Present in your Section · Table Turns",
+  soup:"Chicken Pot Pie",
+  wine:"Bourgogne Côte d’Or Pinot Noir, Burgundy, France $90 (producer and vintage not on the sheet)",
+  item:"22oz Bone-in Ribeye",
+  offmenu:["48 Oz Porterhouse $180","14oz Bone-In Filet with Shrimp Scampi $83.45 (7)"],
+  points:["Take care of your health","No shift drinks before side work","Focus Through the SHIFT, NO PHONES!!","You are the Guide","Teams will leave as a team"]},
  {date:"2026-12-01",
   wine:"Robert Craig Affinity 2021, bottle only"},
  {date:"2026-11-21",

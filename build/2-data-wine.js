@@ -243,10 +243,11 @@ const WINE_MOVE = {
 /* EASY SELLS (12/1, Evan): the short row at the top of the Wine tab. Wine is where we
    struggle most on sales, so these are the approachable bottles to lead with. Name must be
    the EXACT WINES name (qc.py checks it); the tier and price come from the list itself.
-   The wine of the week leads the row; the next three are the step-up bottles from WINE_MOVE,
+   The wine of the week leads the row when it is an exact WINES name (12/11: the sheet's
+   Burgundy names no producer, so last week's Robert Craig still leads); the next three are the step-up bottles from WINE_MOVE,
    in the same words. */
 const EASY_SELLS = [
- ["Robert Craig \"Affinity\" 2021","wine of the week, a Napa Valley Cabernet Sauvignon led blend for the ribeye or strip"],
+ ["Robert Craig \"Affinity\" 2021","last week’s wine of the week, the 2021 Napa Valley Cabernet Sauvignon led blend from Robert Craig, for the ribeye or strip"],
  ["Caymus Napa Valley 2023","Napa Valley Cabernet Sauvignon from the Wagner family, the one everyone recognizes"],
  ["Gary Farrell Russian River Valley 2022","silky Russian River Valley Pinot Noir from Sonoma, works with fish or filet"],
  ["Auntsfield Single Vineyard Sauvignon Blanc","the 2024 Marlborough Sauvignon Blanc, the step up from Kim Crawford, crisp, for a seafood table"],
@@ -325,7 +326,12 @@ const PAIRINGS = [
    card to its server guide; `key` = the words the daily quiz looks for. */
 const WOTW = {
  title:"Wine of the Week",
- now:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125 bottle",tag:"THIS WEEK · BOTTLE ONLY",
+ now:{n:"Bourgogne Côte d’Or Pinot Noir",key:"bourgogne",p:"$90 bottle",tag:"THIS WEEK",
+ what:"Pinot Noir from the Bourgogne Côte d’Or in Burgundy, France. The pre-shift sheet does not give the producer or the year.",
+ why:"Our list’s only $90 red Burgundy is the Domaine Michel Magnien Bourgogne Rouge, so it is most likely that bottle. Read the producer and the year off the label before you pitch it.",
+ pair:"The filet and lighter plates. Red Burgundy is lighter and earthier than the Napa reds.",
+ short:"Our wine of the week is the [year off the label] [producer off the label] Bourgogne Côte d’Or, a Pinot Noir from Burgundy, France, at $90 a bottle."},
+ last:{n:"Robert Craig \u201cAffinity\u201d 2021",wine:"Robert Craig \"Affinity\" 2021",key:"robert craig",p:"$125 bottle",tag:"LAST WEEK · BOTTLE ONLY",
  what:"Napa Valley Cabernet Sauvignon based Bordeaux-style blend. Most of the fruit comes from the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder.",
  flavor:"Black cherry, currant, plum, cedar, dried herbs.",
  structure:"Full body, medium-high tannin, medium acid. Structured, approachable Napa blend.",
@@ -334,7 +340,14 @@ const WOTW = {
  pitch:"If you’re looking for a substantial Napa Valley red to go with your steak, I’d recommend the 2021 Robert Craig Affinity. It’s Cabernet Sauvignon-led, with mountain-grown fruit that gives it extra depth and structure. You’ll find dark cassis, spice, lavender and a touch of tobacco and graphite. It’s especially good with our ribeye or New York strip.",
  short:"Our wine of the week is the 2021 Robert Craig Affinity, a Cabernet Sauvignon led blend from mountain vineyards in Napa Valley, and it’s great with the ribeye or the strip.",
  qa:[["Is this a Cabernet or a blend?", "It’s a Cabernet Sauvignon-based Bordeaux-style blend. Cabernet is the main grape, with smaller amounts of Merlot, Malbec and Petit Verdot. Those supporting grapes add layers of texture, fruit and complexity."], ["Where does the fruit come from?", "Mostly the winery’s mountain estate vineyards on Howell Mountain and Mount Veeder, plus longtime Napa Valley grower partners."], ["Can I get it by the glass?","No, it’s bottle only, $125."],["Should it be decanted?", "It’s structured and opens with air. Decant about 45 to 60 minutes before service when you can, and taste as it opens."]]},
- last:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"LAST WEEK",
+ contrast:[
+ ["Wants a lighter, earthier red","Bourgogne Côte d’Or Pinot Noir","This week’s feature, red Burgundy, $90."],
+ ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Last week’s feature, mountain Napa blend, black cherry, currant, cedar."],
+ ["Wants the Cabernet everyone recognizes","Caymus Napa Valley","Plush, rich, dark cherry and chocolate."],
+ ["Pinot drinker who wants more weight","Sea Smoke Ten","An earlier feature, full for a Pinot."]
+ ],
+ past:[{title:"Sea Smoke Ten",
+ a:{n:"Sea Smoke Estate \u201cTEN\u201d Pinot Noir 2023",wine:"Sea Smoke Estate \"TEN\" 2023",key:"sea smoke",p:"$250",tag:"EARLIER",
  what:"Sta. Rita Hills Pinot Noir from the Santa Barbara coast. A more powerful, structured style of California Pinot \u2014 named for the ten Pinot Noir clones planted on the estate.",
  flavor:"Dark cherry, blackberry, cola, spice, baking chocolate.",
  structure:"Full for a Pinot, medium tannin, medium acid. Long, plush, velvety finish.",
@@ -342,13 +355,8 @@ const WOTW = {
  pair:"Filet, the strip, the ribeye and the wagyu \u2014 enough structure for a steak without overpowering it.",
  pitch:"If you like Pinot Noir, our wine of the week is a special one. It’s the 2023 Sea Smoke Ten Pinot Noir from the Sta. Rita Hills, just north of Santa Barbara. Every evening a marine fog the winery calls sea smoke rolls in from the Pacific and cools the vines. Ten is for the ten different Pinot Noir clones planted on the estate, all in one bottle. It’s their deepest, most structured Pinot, with dark berries, a little spice and a long, velvety finish. It’s beautiful with our 22 ounce bone-in ribeye.",
  short:"Our wine of the week is the 2023 Sea Smoke Ten, a deeper, bolder Pinot Noir from the Sta. Rita Hills, and it’s great with the bone-in ribeye.",
- qa:[["What makes it special?","It’s named for the ten Pinot Noir clones on the estate, and it’s the winery’s deepest, most structured Pinot. Cool fog off the Pacific keeps it fresh while the fruit gets ripe."],["Isn’t Pinot usually light?","A lot of Pinot is. This one is fuller on purpose. You still get Pinot’s smoothness, with more depth and grip."],["What should I eat with it?","The 22 ounce bone-in ribeye. The marbling softens the tannins. It also works with the filet or the strip."],["How much is it?","$250 a bottle. A manager opens and pours it, in Bordeaux glasses."]]},
- contrast:[
- ["Napa Cabernet drinker, mid budget","Robert Craig Affinity","Mountain Napa blend, black cherry, currant, cedar."],
- ["Wants the Cabernet everyone recognizes","Caymus Napa Valley","Plush, rich, dark cherry and chocolate."],
- ["Pinot drinker who wants more weight","Sea Smoke Ten","Last week\u2019s feature, full for a Pinot."]
- ],
- past:[{title:"Justin Isosceles and Groth Oakville Estate",
+ qa:[["What makes it special?","It’s named for the ten Pinot Noir clones on the estate, and it’s the winery’s deepest, most structured Pinot. Cool fog off the Pacific keeps it fresh while the fruit gets ripe."],["Isn’t Pinot usually light?","A lot of Pinot is. This one is fuller on purpose. You still get Pinot’s smoothness, with more depth and grip."],["What should I eat with it?","The 22 ounce bone-in ribeye. The marbling softens the tannins. It also works with the filet or the strip."],["How much is it?","$250 a bottle. A manager opens and pours it, in Bordeaux glasses."]]}},
+ {title:"Justin Isosceles and Groth Oakville Estate",
  a:{n:"Justin \u201cIsosceles\u201d 2021",wine:"Justin \"Isosceles\" 2021",p:"$180",tag:"EARLIER",
  what:"Paso Robles Bordeaux-style California blend \u2014 warm, bold, and ripe. Structured and dark without being another standard Napa Cab.",
  flavor:"Black cherry, cassis, plum, dried herbs, vanilla spice.",

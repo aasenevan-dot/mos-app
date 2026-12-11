@@ -1046,9 +1046,18 @@ async def main():
         gone=await pg.evaluate("""(()=>{const o=[];
           RETIRED_COCKTAILS.concat(['Forest Mushrooms']).forEach(n=>{
             search(n).forEach(h=>{if(/^(Cocktail|Enhancement|Go to|Drinks)/.test(h.w)&&h.t.indexOf(n)===0)o.push(n+' -> '+h.w);});});
-          search('sea smoke').forEach(h=>{if(h.w==='Wine of the Week'&&!/last week/.test(h.t))o.push('Sea Smoke shown as current: '+h.t);});
+          search('sea smoke').forEach(h=>{if(h.w==='Wine of the Week'&&!/last week|earlier/.test(h.t))o.push('Sea Smoke shown as current: '+h.t);});
           return o;})()""")
         if gone: bad.append(f"retired items still come up as current: {gone}")
+        # 12/11 sheet: Burgundy Pinot is the wine of the week, no producer or year guessed,
+        # Robert Craig moved to last week. Repin when the next wine of the week comes in.
+        wk=await pg.evaluate("[WOTW.now.n,WOTW.now.p,!!WOTW.now.wine,WOTW.last.n,TONIGHT[0].date,TONIGHT[0].wine]")
+        if wk[0]!="Bourgogne Côte d’Or Pinot Noir" or wk[1]!="$90 bottle" or wk[2] or "Robert Craig" not in wk[3]:
+            bad.append(f"12/11 wine of the week wrong: {wk}")
+        if wk[4]!="2026-12-11" or "producer and vintage not on the sheet" not in wk[5]:
+            bad.append(f"12/11 sheet not on top of TONIGHT: {wk[4:]}")
+        rcnow=await pg.evaluate("search('robert craig').filter(h=>h.w==='Wine of the Week'&&!/last week/.test(h.t)).map(h=>h.t)")
+        if rcnow: bad.append(f"Robert Craig shown as current: {rcnow}")
         nav=await pg.evaluate("""(()=>{const o={};for(const q of ['tonight','table check','trainer','vocab','past sheets','winter cocktails']){
           const h=search(q).find(x=>x.w==='Go to');try{new Function(h.act)();o[q]=TAB;}catch(e){o[q]='ERR '+e.message;}
           if(typeof closeBook==='function')closeBook();}go('shift');return o;})()""")

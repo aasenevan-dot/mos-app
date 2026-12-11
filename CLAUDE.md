@@ -1427,3 +1427,17 @@ Evan saw the Dec 7 print PDF and said "Update the app". In `build/5h-data-floorm
   (E), seat 2 on the left, same as 91B. Which side is our guess; ask Evan.
 - Smockton 92 to 99 keep seat 1 at NE. Evan sent management two PDFs (v1 as is, v2 with seat 1
   moved to where seat 2 is, SE) to pick from. If they pick v2, change those eight to `seat1:"SE"`.
+
+## 12/11 — pre-shift sheet, and a Burgundy wine of the week with no producer
+
+The 12/11 sheet is `TONIGHT[0]` (photo kept at `photos/preshift/2026-12-11-preshift-sheet.jpg`,
+resized, no location data). Its wine of the week is "Bourgogne Cote-D'OR Pinot Noir, Burgundy,
+France $90" with NO producer or year, so `WOTW.now` has no `wine` link and its card says so.
+The only $90 red Burgundy on our list is the Domaine Michel Magnien Bourgogne Rouge; the card
+calls it the likely bottle and says to read the label. When Evan confirms the bottle, add
+`wine:"Domaine Michel Magnien Bourgogne Rouge"` (or the right WINES name), fill the producer and
+year into `short`, and let it lead EASY_SELLS. Robert Craig moved to `last`, Sea Smoke to `past`.
+Four wine of the week quiz questions were rewritten (Spanish in 5g's last block and quiz-es.json).
+The sheet printed "Every Table Ever Time" and "(7)" after the bone-in filet; the first is spelled
+right in the app, the count is left as printed. No Playwright browser in the cloud again; checked
+in jsdom. Run test.py and test-sched.py on the Mac (test-sched pins the new wine of the week).

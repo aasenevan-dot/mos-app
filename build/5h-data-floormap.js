@@ -21,7 +21,7 @@
           Tables 11 to 14 are horizontal booths: seat 1 is the bottom right corner (SE).
           New Lounge 101 to 103: seat 1 is the right side (E).
           Booths 41 to 43 and 101 to 103 seat 3: the wall side has no seat 4.
-          Lounge rounds 201 to 203 are six tops. 403 is round on the sheet.
+          Lounge rounds 201 to 203 are six tops. Dec 12 (Evan): Smockton 95 and 96 are round six-tops, same spots, seat 1 NE. 403 is round on the sheet.
           Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side,
           seat 1 at the bottom of the left side (SW), seat 2 above it, then 3 and 4 down the right.
           Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
@@ -82,25 +82,25 @@ const FLOORMAP = [
    {t:"74", x:63, y:28, shape:"d", seats:4, seat1:"NE"},
    {t:"83", x:86, y:32, shape:"sq", seats:2, seat1:"N"},
    {t:"64", x:41, y:35, shape:"d", seats:4, seat1:"NE"},
-   {t:"53", x:14, y:36, shape:"bv", seats:4, seat1:"SW"},
+   {t:"53", x:14, y:36, shape:"bv", seats:4, seat1:"NE"},
    {t:"73", x:66, y:46, shape:"r", seats:6, seat1:"NE"},
-   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"SW"},
+   {t:"52", x:14, y:52, shape:"bv", seats:4, seat1:"NE"},
    {t:"63", x:41, y:52, shape:"d", seats:4, seat1:"NE"},
    {t:"72", x:67, y:63, shape:"d", seats:4, seat1:"NE"},
-   {t:"51", x:14, y:68, shape:"bv", seats:4, seat1:"SW"},
+   {t:"51", x:14, y:68, shape:"bv", seats:4, seat1:"NE"},
    {t:"82", x:86, y:68, shape:"sq", seats:2, seat1:"N"},
    {t:"62", x:41, y:71, shape:"d", seats:4, seat1:"NE"},
-   {t:"61", x:33, y:88, shape:"bv", seats:4, seat1:"SE"},
-   {t:"71", x:54, y:88, shape:"bv", seats:4, seat1:"SE"},
-   {t:"81", x:76, y:88, shape:"bv", seats:4, seat1:"SE"}
+   {t:"61", x:33, y:88, shape:"b", seats:4, seat1:"SE"},
+   {t:"71", x:54, y:88, shape:"b", seats:4, seat1:"SE"},
+   {t:"81", x:76, y:88, shape:"b", seats:4, seat1:"SE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
-   {t:"96", x:16, y:24, shape:"d", seats:4, seat1:"NE"},
+   {t:"96", x:16, y:24, shape:"r", seats:6, seat1:"NE"},
    {t:"97", x:33, y:24, shape:"d", seats:4, seat1:"NE"},
    {t:"98", x:51, y:24, shape:"d", seats:4, seat1:"NE"},
    {t:"99", x:71, y:24, shape:"d", seats:4, seat1:"NE"},
    {t:"91", x:87, y:48, shape:"banq", seats:8, seat1:"N"},
-   {t:"95", x:16, y:51, shape:"d", seats:4, seat1:"NE"},
+   {t:"95", x:16, y:51, shape:"r", seats:6, seat1:"NE"},
    {t:"94", x:32, y:51, shape:"d", seats:4, seat1:"NE"},
    {t:"93", x:51, y:51, shape:"d", seats:4, seat1:"NE"},
    {t:"92", x:69, y:51, shape:"d", seats:4, seat1:"NE"},
@@ -120,8 +120,8 @@ const FLOORMAP = [
    labels: [room name, centre x, centre y]. The sheet itself has no room names. */
 const FLOOR_WHOLE = {w:945, h:1135,
  tables:[
-  ["96",276,52,"d",42,42],["97",348,49,"d",42,42],["98",428,48,"d",42,42],["99",515,48,"d",42,42],
-  ["95",276,120,"d",42,42],["94",346,120,"d",42,42],["93",428,120,"d",42,42],["92",505,120,"d",42,42],
+  ["96",276,52,"r",44,44],["97",348,49,"d",42,42],["98",428,48,"d",42,42],["99",515,48,"d",42,42],
+  ["95",276,120,"r",44,44],["94",346,120,"d",42,42],["93",428,120,"d",42,42],["92",505,120,"d",42,42],
   ["91",580,112,"sq",40,72],["91B",318,196,"sq",30,30],["93B",447,203,"sq",30,30],["405",280,248,"sq",30,30],
   ["401",591,297,"d",42,42],["404",285,353,"d",42,42],["403",392,353,"r",44,44],["402",497,353,"d",42,42],
   ["B1",217,446,"bar",27,27],["B2",249,446,"bar",27,27],["B3",279,446,"bar",27,27],["B4",309,446,"bar",27,27],
@@ -136,8 +136,8 @@ const FLOOR_WHOLE = {w:945, h:1135,
   ["11",507,1063,"sq",56,30],["65",770,632,"sq",46,46],["84",848,632,"sq",46,46],["53",636,778,"sq",34,76],
   ["52",636,862,"sq",34,76],["51",636,950,"sq",34,76],["64",736,771,"d",42,42],["63",736,865,"d",42,42],
   ["62",738,970,"d",42,42],["74",818,732,"d",42,42],["73",830,830,"r",44,44],["72",832,927,"d",42,42],
-  ["83",900,755,"sq",28,28],["82",902,956,"sq",28,28],["61",706,1063,"sq",34,70],["71",785,1063,"sq",34,70],
-  ["81",865,1063,"sq",34,70]
+  ["83",900,755,"sq",28,28],["82",902,956,"sq",28,28],["61",706,1063,"sq",70,34],["71",785,1063,"sq",70,34],
+  ["81",865,1063,"sq",70,34]
  ],
  art:[
   ["arcR",565,50,70,130],["wall",632,10,3,245],["wall",262,228,216,3],["wall",530,228,18,3],

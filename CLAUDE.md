@@ -1504,3 +1504,15 @@ that the 12/11 printed menu does not list moved out of the live lists, not delet
   producer, year, one-line pitch, top pairing) plus the name and price. It only shows when the
   sheet's wine matches WOTW.now.key. New wine of the week = fill in a new `card`.
 - Cloud check only (jsdom); run test.py and test-sched.py on the Mac.
+
+## 12/12 — final floor plan (version B)
+
+Evan picked version B as the final floor plan, built on floor v1 (the old v2 is scrapped).
+In `build/5h-data-floormap.js`:
+- **Smockton 95 and 96 are round six tops** (`shape:"r"`, 6 seats, seat 1 NE), same spots.
+- **Curry 61, 71 and 81 are horizontal four tops** (`shape:"b"`, seat 1 SE). FLOOR_WHOLE draws
+  them as 70 x 34 boxes. Supersedes the 12/1 note that stood them up.
+- **Curry 51, 52 and 53: the old seat 3 is seat 1 now** (`seat1:"NE"`), same clockwise order,
+  because that is what the staff were told (seat 1 the old way put a guest's back in your face).
+  Supersedes the 12/5 SW note. test-sched.py pins all three changes.
+- The printed copy is `2026-12-12-mos-floor-plan-FINAL.pdf` in the project files, not in this repo.

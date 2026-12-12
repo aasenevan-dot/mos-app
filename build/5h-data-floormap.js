@@ -25,7 +25,7 @@
           Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side.
           Dec 12 (Evan, final floor B): seat 1 is the top of the right side (NE), the seat that
           used to be called 3, and the order still runs clockwise from it.
-          Dec 12: Curry 61, 71 and 81 are horizontal four tops, seat 1 bottom right (SE).
+          Dec 12: Curry 61, 71 and 81 are horizontal four tops; the old seat 4 is seat 1 (top right, NE), same clockwise order.
           Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
           clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
           Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round

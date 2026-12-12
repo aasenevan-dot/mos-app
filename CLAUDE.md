@@ -1510,8 +1510,11 @@ that the 12/11 printed menu does not list moved out of the live lists, not delet
 Evan picked version B as the final floor plan, built on floor v1 (the old v2 is scrapped).
 In `build/5h-data-floormap.js`:
 - **Smockton 95 and 96 are round six tops** (`shape:"r"`, 6 seats, seat 1 NE), same spots.
-- **Curry 61, 71 and 81 are horizontal four tops** (`shape:"b"`, seat 1 SE). FLOOR_WHOLE draws
-  them as 70 x 34 boxes. Supersedes the 12/1 note that stood them up.
+- **Curry 61, 71 and 81 are horizontal four tops** (`shape:"b"`). FLOOR_WHOLE draws
+  them as 70 x 34 boxes. Supersedes the 12/1 note that stood them up. Same day, Evan: like
+  51 to 53, the old seat 4 is seat 1 now (`seat1:"NE"`, top right), same clockwise order.
+  This supersedes the 12/2 SE note.
+- **Bar / Lounge view: 405 sits in line above 404** (x 25, y 9), matching the whole floor plan.
 - **Curry 51, 52 and 53: the old seat 3 is seat 1 now** (`seat1:"NE"`), same clockwise order,
   because that is what the staff were told (seat 1 the old way put a guest's back in your face).
   Supersedes the 12/5 SW note. test-sched.py pins all three changes.

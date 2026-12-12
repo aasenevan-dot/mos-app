@@ -862,7 +862,8 @@ async def main():
         if sv["back"]!=[14,0]: bad.append(f"turning seat numbers off should leave seat 1 only, saw {sv['back']}")
         cur=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));
           return ['61','71','81'].map(t=>a[t].seat1).join(',');})()""")
-        if cur!="SE,SE,SE": bad.append(f"Curry 61/71/81 seat 1 should be SE (bottom right), got {cur}")
+        # 12/12 (Evan): like 51-53, the old seat 4 is seat 1 now (top right, NE), same clockwise order
+        if cur!="NE,NE,NE": bad.append(f"Curry 61/71/81 seat 1 should be NE (top right), got {cur}")
         # 12/12 (Evan, final floor B): Smockton 95 and 96 are round six tops, seat 1 NE;
         # Curry 51-53 call the old seat 3 seat 1 (NE), same clockwise order
         sm=await pg.evaluate("""(()=>{const a={};FLOORMAP.forEach(r=>r.tables.forEach(t=>a[t.t]=t));

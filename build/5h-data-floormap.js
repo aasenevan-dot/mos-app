@@ -25,7 +25,7 @@
           Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side.
           Dec 12 (Evan, final floor B): seat 1 is the top of the right side (NE), the seat that
           used to be called 3, and the order still runs clockwise from it.
-          Dec 12: Curry 61, 71 and 81 are horizontal four tops, seat 1 bottom right (SE).
+          Dec 12: Curry 61, 71 and 81 are horizontal four tops; the old seat 4 is seat 1 (top right, NE), same clockwise order.
           Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
           clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
           Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round
@@ -92,9 +92,9 @@ const FLOORMAP = [
    {t:"51", x:14, y:68, shape:"bv", seats:4, seat1:"NE"},
    {t:"82", x:86, y:68, shape:"sq", seats:2, seat1:"N"},
    {t:"62", x:41, y:71, shape:"d", seats:4, seat1:"NE"},
-   {t:"61", x:33, y:88, shape:"b", seats:4, seat1:"SE"},
-   {t:"71", x:54, y:88, shape:"b", seats:4, seat1:"SE"},
-   {t:"81", x:76, y:88, shape:"b", seats:4, seat1:"SE"}
+   {t:"61", x:33, y:88, shape:"b", seats:4, seat1:"NE"},
+   {t:"71", x:54, y:88, shape:"b", seats:4, seat1:"NE"},
+   {t:"81", x:76, y:88, shape:"b", seats:4, seat1:"NE"}
  ]},
  {room:"Smockton", sub:"the big private room — 70 seated, 125 cocktail", tables:[
    {t:"96", x:16, y:24, shape:"r", seats:6, seat1:"NE"},

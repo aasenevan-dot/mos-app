@@ -22,8 +22,10 @@
           New Lounge 101 to 103: seat 1 is the right side (E).
           Booths 41 to 43 and 101 to 103 seat 3: the wall side has no seat 4.
           Lounge rounds 201 to 203 are six tops. Dec 12 (Evan): Smockton 95 and 96 are round six-tops, same spots, seat 1 NE. 403 is round on the sheet.
-          Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side,
-          seat 1 at the bottom of the left side (SW), seat 2 above it, then 3 and 4 down the right.
+          Curry 51 to 53 stand up with the wall end at the bottom: two seats on each long side.
+          Dec 12 (Evan, final floor B): seat 1 is the top of the right side (NE), the seat that
+          used to be called 3, and the order still runs clockwise from it.
+          Dec 12: Curry 61, 71 and 81 are horizontal four tops, seat 1 bottom right (SE).
           Curry 65 and 84 are five-tops against one back wall booth. `pos` lists their seats in
           clockwise order (NW/NE/SE/SW are the two spots on a long side, E/W an end).
           Main 21 and 24 are round six-tops, 22 and 23 are rectangles seating two per long side, Curry 73 is a round

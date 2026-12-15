@@ -145,24 +145,24 @@ const SCHEDULE={
   ["Fronts",[
    ["Alexis","345","2","3 MGR","330","","","1 MGR"],
    ["Chad","OFF","2","330","3 MGR","OFF","OFF","OFF"],
-   ["Hunter","OFF","330","330","330","OFF","OFF","345"],
-   ["Diana","345","","330","330","3","345",""],
-   ["MorganB","OFF","330","330","330","3","","OFF"],
+   ["Hunter","OFF","10am & 330","330","330","OFF","OFF","345"],
+   ["Diana","345","330","330","330","3","",""],
+   ["MorganB","OFF","OFF","330","330","3","345","OFF"],
    ["Nathan","OFF","OFF","330","330","OFF","345","345"],
    ["Fabian","OFF","330","330","330","3","345","345"],
    ["Alex","345","","330","330","3","OFF","345"]
   ],["100","119","162","195","71","47","63"]],
   ["Backs",[
    ["Lupe","","","","","","",""],
-   ["Morgan W","345","330","330","330","3","","OFF"],
+   ["Morgan W","345","330","330","330","","","OFF"],
    ["Evan","OFF","OFF","330","330","3","345","OFF"],
-   ["Meagan","345","","330","330","","345 Expo",""],
+   ["Meagan","345","","330","330","3","345 Expo",""],
    ["D","OFF","OFF","330 Expo","330","3","OFF","OFF"],
    ["Barbie","345","","330","330","3 Expo","OFF","345"],
    ["Erin","","330","330","330","OFF","345","OFF"],
    ["Abby","OFF","330","330","330 Expo","OFF","OFF","345"],
    ["Victoria","345 FR Follow","330","330","330","","345",""],
-   ["Josh","","","RO","330","3","","345"],
+   ["Josh","","10am","RO","330","3","","345"],
    ["Evah","345","330","330","","","","345 Expo"]
   ]],
   ["Bar",[
@@ -175,9 +175,9 @@ const SCHEDULE={
    ["Taylor","345","","RO","330","3","OFF","345"]
   ]],
   ["Host",[
-   ["Mackenzie","","4 Busser","4","12 Busser","3","","4"],
-   ["Leila","4","4","430","5","","4",""],
-   ["Bella","OFF","430","","4","","5","5"],
+   ["Mackenzie","","4 Busser","4","12 Busser","RO","4","4"],
+   ["Leila","4","4","430","5","4","",""],
+   ["Bella","OFF","430","","4","5","5","5"],
    ["Maria","4","4 Busser","5","5","","5 Busser","OFF"]
   ]],
   ["Expo",[
@@ -190,7 +190,7 @@ const SCHEDULE={
    ["LUCAS","OFF","OFF","OFF","OFF","OFF","OFF","OFF"]
   ]]
  ],
- note:"Transcribed from the printed sheet (photo, 12/14). The BQTs and Sales Goal rows are empty this week. Expo is just Jackson. Sunday 12/20 is a 3 PM day, not a brunch. Josh and Evah stay on Backs. Conner and LUCAS are on the sheet but blacked out all week. “Expo” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”. Jennea’s Friday 5 sits at the right edge of its box. The photo is tilted, so a few cells low on the sheet (Victoria and Abby on Sun/Mon/Tue) were read by row alignment.", src:"schedule photo 12/16-12/22"
+ note:"Transcribed from the updated sheet (photo sent 12/14, 10:40 PM). Hunter and Josh have a 10am on Thursday 12/17. The BQTs and Sales Goal rows are empty this week. Expo is just Jackson. Sunday 12/20 is a 3 PM day, not a brunch. Josh and Evah stay on Backs. Conner and LUCAS are on the sheet but blacked out all week. “Expo” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”. Jennea’s Friday 5 sits at the right edge of its box. The photo is tilted, so a few cells low on the sheet (Victoria and Abby on Sun/Mon/Tue) were read by row alignment.", src:"updated schedule photo 12/16-12/22"
 };
 const SCHEDULE_HISTORY=[
 {

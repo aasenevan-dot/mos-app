@@ -155,7 +155,7 @@ const SCHEDULE={
   ["Backs",[
    ["Lupe","","","","","","",""],
    ["Morgan W","345","2","","330","","","OFF"],
-   ["Evan","OFF","2?","","330","3","345","OFF"],
+   ["Evan","OFF","2","","330","3","345","OFF"],
    ["Meagan","345","2","","330","3","",""],
    ["D","OFF","OFF","","330","3","OFF","OFF"],
    ["Barbie","345","2","","330","3 Expo","OFF","345"],
@@ -190,7 +190,7 @@ const SCHEDULE={
    ["LUCAS","OFF","OFF","OFF","OFF","OFF","OFF","OFF"]
   ]]
  ],
- note:"Transcribed from the printed sheet (photo). The BQTs row is empty this week and the Sales Goal row only names the holidays, Christmas Eve on Thursday 12/24 and Christmas on Friday 12/25. Nobody is on Friday 12/25, we are closed. Thursday 12/24 is a 2 PM day for the whole floor. MorganB, Nathan, Evan and Jennea have blacked out Thursday boxes that still carry a “2” printed in white, so all four are shown as “2?” until a manager confirms. Expo is just Jackson. Conner and LUCAS are on the sheet but blacked out all week. “Expo” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”.", src:"schedule photo 12/23-12/29"
+ note:"Transcribed from the printed sheet (photo). The BQTs row is empty this week and the Sales Goal row only names the holidays, Christmas Eve on Thursday 12/24 and Christmas on Friday 12/25. Nobody is on Friday 12/25, we are closed. Thursday 12/24 is a 2 PM day for the whole floor. MorganB, Nathan and Jennea have blacked out Thursday boxes that still carry a “2” printed in white, so all three are shown as “2?” until a manager confirms. Expo is just Jackson. Conner and LUCAS are on the sheet but blacked out all week. “Expo” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”.", src:"schedule photo 12/23-12/29"
 };
 const SCHEDULE_HISTORY=[
 {

@@ -39,7 +39,7 @@ async def main():
         if "Evan <i>3:30</i>" not in roster: bad.append("Evan time not formatted 3:30")
         # master grid exactness
         # These pin the POSTED week's grid, so they move every time a new sheet goes up.
-        for cell in ['<span class="dw">We</span>12/16','class="off"','class="ro"','Barbie','1 MGR','3 MGR','12 Busser','4 Busser','>195<','colspan="8">Managers','covrow','Covers \u00b7 Sun 12/13']:
+        for cell in ['<span class="dw">We</span>12/23','class="off"','class="ro"','Barbie','1 MGR','3 MGR','12 Busser','2 expo','>334<','colspan="8">Managers','covrow','Covers \u00b7 Sun 12/20']:
             if cell not in grid: bad.append(f"grid missing {cell}")
         # Victoria came back onto the roster on the 9/9 sheet, so she is no longer expected gone.
         for gone in ["Jeremiah","Gavin","Lupe","LUCAS","Eleisia","AUDRINA"]:
@@ -54,21 +54,22 @@ async def main():
         if ops.count('class="out"')<3: pass
         # The day selector defaults to TODAY when today falls inside the posted week, and to
         # day 0 when it doesn't (e.g. next week's sheet goes up before the week starts). So
-        # drive it to the Friday explicitly rather than asserting whatever today happens to
-        # produce -- otherwise this test silently depends on the calendar.
-        await pg.evaluate("document.querySelector('#ipDay').value='2';ipPrefill();calcIP()")
+        # drive it to one day explicitly rather than asserting whatever today happens to
+        # produce -- otherwise this test silently depends on the calendar. Saturday, not
+        # Friday, because the 12/23 sheet has nobody on Friday (closed Christmas Day).
+        await pg.evaluate("document.querySelector('#ipDay').value='3';ipPrefill();calcIP()")
         # Staffing prefills come off whichever week is posted, so assert them against the
         # roster in SCHEDULE rather than pinning last week's numbers. This still catches a
         # broken prefill; it just doesn't break every time a new sheet goes up.
         want=await pg.evaluate("""(function(){
           const cnt=n=>{const s=SCHEDULE.sections.find(x=>x[0]===n); if(!s)return 0;
-            return s[1].filter(r=>{const c=String(r[3]||'').trim();
+            return s[1].filter(r=>{const c=String(r[4]||'').trim();
               return c && c!=='?' && !/^off\\??$/i.test(c) && !/^ro\\??$/i.test(c);}).length;};
-          return {b:SCHEDULE.sections.find(x=>x[0]==='Fronts')[2][2],
+          return {b:SCHEDULE.sections.find(x=>x[0]==='Fronts')[2][3],
                   t:Math.min(cnt('Fronts'),cnt('Backs')), c:Math.min(3,cnt('Cktail')),
                   bu:cnt('Busser'), ex:cnt('Expo'), br:cnt('Bar')};})()""")
         vals=await pg.evaluate("({d:document.querySelector('#ipDay').value,b:document.querySelector('#ipBooks').value,t:document.querySelector('#ipTeams').value,c:document.querySelector('#ipCk').value,bu:document.querySelector('#ipBus').value,ex:document.querySelector('#ipExpo').value,br:document.querySelector('#ipBar').value,g:document.querySelector('#bqcGratPct').value})")
-        exp={"d":"2","b":str(want["b"]),"t":str(want["t"]),"c":str(want["c"]),"bu":str(want["bu"]),"ex":str(want["ex"]),"br":str(want["br"]),"g":"23"}
+        exp={"d":"3","b":str(want["b"]),"t":str(want["t"]),"c":str(want["c"]),"bu":str(want["bu"]),"ex":str(want["ex"]),"br":str(want["br"]),"g":"23"}
         if vals!=exp: bad.append(f"prefills wrong: {vals} != roster-derived {exp}")
         ipout=await pg.evaluate("document.querySelector('#ipOut').innerHTML")
         # "Staffing this night" was a sub-heading inside this output; it was removed 8/7
@@ -808,7 +809,7 @@ async def main():
         if "11/19" not in oldest: bad.append(f"oldest week wrong: {oldest}")
         # Hunter's Mon/Tue on the posted sheet — repin when a new week goes up
         hun=await pg.evaluate("SCHEDULE.sections.find(s=>s[0]==='Fronts')[1].find(r=>r[0]==='Hunter').slice(6)")
-        if hun!=["OFF","345"]: bad.append(f"Hunter Mo/Tu wrong for the 12/16 sheet: {hun}")
+        if hun!=["OFF","345"]: bad.append(f"Hunter Mo/Tu wrong for the 12/23 sheet: {hun}")
         # home button + nav
         if not await pg.evaluate("!!document.querySelector('button[data-qa=\\'sched|\\']')"): bad.append("home Schedule button missing")
         # ---- floor plan: lives on Money now, merges, plotting, section names ----
@@ -1205,8 +1206,8 @@ async def main():
         if "Chad" not in h2.split("exactly as posted")[0] or "2pm Carmel" not in h2.split("exactly as posted")[0]:
             bad.append("Saturday roster missing Chad 2pm Carmel")
         await ctx.close()
-        # ---- load 2: 12/23/2026 — past the posted week (12/16–12/22), and no history week covers it ----
-        t3=int(datetime.datetime(2026,12,23,15,0).timestamp()*1000)
+        # ---- load 2: 12/30/2026 — past the posted week (12/23–12/29), and no history week covers it ----
+        t3=int(datetime.datetime(2026,12,30,15,0).timestamp()*1000)
         ctx=await b.new_context(viewport={"width":393,"height":852},is_mobile=True,has_touch=True)
         pg=await ctx.new_page()
         await pg.add_init_script(MOCK % t3)

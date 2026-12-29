@@ -131,7 +131,72 @@ const WEEKLY=[
 ];
 const OFFSITE_NOTE="Fellowship, food, and fun — bringing a church family and the community together over a shared meal. Want to serve one? Email or text Yaris at admin@prime47carmel.com or 317.703.4284.";
 
+/* Two different people are named Evan on the 12/30 sheet. The back server stays plain "Evan"
+   (his calendar sync matches that exact name) and the busser is "Evan (busser)". Keep doing
+   that on every new sheet that lists both. */
 const SCHEDULE={
+ week:"Week of 12/30/26 – 1/5/27", year:2026, start:"2026-12-30",
+ days:[["12/30","We"],["12/31","Th"],["1/1","Fr"],["1/2","Sa"],["1/3","Su"],["1/4","Mo"],["1/5","Tu"]],
+ sections:[
+  ["Managers",[
+   ["Mike","1","1","1","3","","","4"],
+   ["CJ","","2","RO","1","1","1",""]
+  ]],
+  ["BQTs",[
+   ["","","","","","","",""]
+  ]],
+  ["Fronts",[
+   ["Alexis","345","2","3 MGR","330","","","1 MGR"],
+   ["Chad","OFF","2 MGR","RO","3 MGR","OFF","OFF","OFF"],
+   ["Hunter","OFF","2","330","330","OFF","OFF","345"],
+   ["Diana","345","2","330","330","3","",""],
+   ["MorganB","OFF","2","330","330","3","345","OFF"],
+   ["Nathan","OFF","2","330","330","OFF","345","345"],
+   ["Fabian","OFF","2","","330","3","345",""],
+   ["Alex","345","2","330","330","3","OFF","345"],
+   ["Victoria","345","2","330","330","","345",""]
+  ],["69","440","11","62","2","47","63"]],
+  ["Backs",[
+   ["Lupe","","","","","","",""],
+   ["Morgan W","345","2","330","330","","345","OFF"],
+   ["Evan","OFF","2","330","330","3","RO","OFF"],
+   ["Meagan","345","2","","330","3","345",""],
+   ["D","OFF","OFF","330","330","3","OFF","OFF"],
+   ["Barbie","345","2","RO","330","3","OFF","345"],
+   ["Erin","","2","330","330","OFF","345 Expo","OFF"],
+   ["Abby","OFF","","330","","OFF","OFF","345"],
+   ["Josh","","2","330","330","","345","345"],
+   ["Evah","345","2","330","","3 Expo","345",""],
+   ["Christian","345","2","","330","","",""]
+  ]],
+  ["Bar",[
+   ["Krista","","2","3","5","","","3"],
+   ["Christian","3","2","4","3","","3",""],
+   ["Jennea","OFF","OFF","5","4","3","OFF","5"]
+  ]],
+  ["Cktail",[
+   ["Jenny","","2","330","","","345",""],
+   ["Taylor","345","2","","330","3","OFF","345"]
+  ]],
+  ["Host",[
+   ["Mackenzie","","2","4","12 Busser","","4","4"],
+   ["Leila","4","2","430","5","330","",""],
+   ["Bella","OFF","2","","4","5","5","5"],
+   ["Maria","4","","5","5","","5 Busser","OFF"]
+  ]],
+  ["Expo",[
+   ["Jackson","4","2","4","4","","","345Back"]
+  ]],
+  ["Busser",[
+   ["Evan (busser)","","2","530","4","","","530"],
+   ["Dalton","OFF","2","4","430","5","4","OFF"],
+   ["Mikey","4","2","RO","5","3","","4"]
+  ]]
+ ],
+ note:"Transcribed from the printed sheet (photo). Thursday 12/31, New Year’s Eve, is a 2 PM day for everybody with a time on it. D, Jennea, Abby, Maria and Lupe have no time printed that day. The BQTs and Sales Goal rows are empty this week. Two names show up twice: Evan is on Backs and on Busser, and Christian is on Backs and on Bar. Each row is kept separate, and the one on Busser is labeled “Evan (busser)” so the two are easy to tell apart. Victoria is on Fronts now. Expo is just Jackson. “Expo” / “MGR” / “Back” / “Busser” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”.", src:"schedule photo 12/30-1/5"
+};
+const SCHEDULE_HISTORY=[
+{
  week:"Week of 12/23 – 12/29, 2026", year:2026, start:"2026-12-23",
  days:[["12/23","We"],["12/24","Th"],["12/25","Fr"],["12/26","Sa"],["12/27","Su"],["12/28","Mo"],["12/29","Tu"]],
  sections:[
@@ -191,8 +256,7 @@ const SCHEDULE={
   ]]
  ],
  note:"Transcribed from the printed sheet (photo). The BQTs row is empty this week and the Sales Goal row only names the holidays, Christmas Eve on Thursday 12/24 and Christmas on Friday 12/25. Nobody is on Friday 12/25, we are closed. Thursday 12/24 is a 2 PM day for the whole floor. MorganB, Nathan and Jennea have blacked out Thursday boxes that still carry a “2” printed in white, so all three are shown as “2?” until a manager confirms. Expo is just Jackson. Conner and LUCAS are on the sheet but blacked out all week. “Expo” / “MGR” / “Front” / “Back” / “Busser” / “FR Follow” are tags kept as written. Mackenzie’s Saturday cell is printed “12 Busser”.", src:"schedule photo 12/23-12/29"
-};
-const SCHEDULE_HISTORY=[
+},
 {
  week:"Week of 12/16 – 12/22, 2026", year:2026, start:"2026-12-16",
  days:[["12/16","We"],["12/17","Th"],["12/18","Fr"],["12/19","Sa"],["12/20","Su"],["12/21","Mo"],["12/22","Tu"]],

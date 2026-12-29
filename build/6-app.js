@@ -1965,8 +1965,9 @@ function build(){
     <div class="sechead"><h2>${esc(v[0])}</h2><span>${v[1].length} terms</span></div>
     ${tbl(["Term","What it means"],v[1].map(r=>[`<b>${esc(r[0])}</b>`,esc(r[1])]))}`).join("")}`;
 
-  const IPD0=(function(){const t=new Date();if(t.getFullYear()!==SCHEDULE.year)return 0;
-    const i=SCHEDULE.days.findIndex(x=>x[0]===((t.getMonth()+1)+"/"+t.getDate()));return i<0?0:i;})();
+  /* schedIsDay, not a bare year compare: the 12/30 week runs into January of the next year */
+  const IPD0=(function(){const t=new Date();
+    const i=SCHEDULE.days.findIndex(x=>schedIsDay(SCHEDULE,x[0],t));return i<0?0:i;})();
   $("#p-money").innerHTML=`
     <div class="sechead" id="sec-checkout"><h2>Checkout</h2><span>sales in — your money out</span></div>
     <div class="tool">

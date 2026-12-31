@@ -1232,6 +1232,13 @@ function tbl(head,rows,cls){
   return `<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${cls&&cls[i]?' class="'+cls[i]+'"':''}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+/* Front POS list, filtered by any part of a name or number */
+function posTable(q){
+  q=String(q||"").toLowerCase().trim();
+  const rows=FRONT_POS.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].includes(q));
+  return rows.length?tbl(["Front","POS #"],rows.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))
+    :`<p class="sub">Nobody by that name or number.</p>`;
+}
 const acc=(title,hint,body,open)=>`<details class="acc"${open?" open":""}><summary>${title}<span class="hint">${hint}</span></summary><div class="accbody">${body}</div></details>`;
 
 function addJumps(key){
@@ -1757,9 +1764,10 @@ function build(){
 
   /* ---------- FRONT POS ---------- */
   $("#p-pos").innerHTML = (typeof FRONT_POS==="undefined") ? "" : `
-    <div class="sechead" id="sec-pos"><h2>Front POS numbers</h2><span>${FRONT_POS.length} on the sheet up front</span></div>
+    <div class="sechead" id="sec-pos"><h2>Front POS numbers</h2><span>${FRONT_POS.length} people</span></div>
+    <input class="fsearch" id="posQ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search a name or number...">
     <p class="sub" style="margin:0 0 10px">Straight off the sheet taped up front. Two crossed-out rows are not here, and the asterisk is printed on the original — nobody has told us what it marks.</p>
-    ${tbl(["Front","POS #"],FRONT_POS.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))}`;
+    <div id="posOut">${posTable("")}</div>`;
 
   /* ---------- STUDY — "Floor IQ" ---------- */
   const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"],["front","Front server"]];
@@ -2082,6 +2090,7 @@ function build(){
     renderAllergens();};
   $("#allergyQ").oninput=renderAllergens;
   $("#tcQ").oninput=tcRender;
+  if($("#posQ"))$("#posQ").oninput=e=>{$("#posOut").innerHTML=posTable(e.target.value);};
   $("#tcPicks").onclick=e=>{const x=e.target.closest("button");if(!x)return;
     if(x.dataset.i==="__clear"){TCSEL=[];$("#tcQ").value="";} else{tcToggle(+x.dataset.i); if(!x.classList.contains("on"))$("#tcQ").value="";}
     tcRender();};
@@ -3095,7 +3104,7 @@ buildNav(); build();
     lab.setAttribute("for",field.id);
   });
   [["#gsearch","Search the whole app"],["#wineQ","Search wine"],["#drinkQ","Search drinks"],
-   ["#allergyQ","Search dishes by name"],["#tcQ","Add a dish the table ordered"]].forEach(([sel,name])=>{
+   ["#allergyQ","Search dishes by name"],["#tcQ","Add a dish the table ordered"],["#posQ","Search POS numbers"]].forEach(([sel,name])=>{
     const el=$(sel); if(el&&!el.getAttribute("aria-label"))el.setAttribute("aria-label",name);
   });
 })();

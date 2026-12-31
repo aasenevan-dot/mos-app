@@ -898,7 +898,7 @@ body{overflow-wrap:break-word}
   .flip .back{display:block}
   details.acc{display:block}
   details.acc>.accbody{display:block}
-  .panel.on::after{content:"Mo's — updated 12/29/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
+  .panel.on::after{content:"Mo's — updated 12/31/2026 — study copy, verify in Toast";display:block;margin-top:16px;padding-top:8px;border-top:1px solid #999;font-size:10px;color:#444}
 }
 .qprog{height:5px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:2px 0 12px}
 .qprog i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s ease}
@@ -2404,7 +2404,8 @@ const FRONT_POS = [
  ["Nate *","478"],
  ["Fabian *","479"],
  ["AlexB *","480"],
- ["Evan","3690"]
+ ["Evan","3690"],
+ ["Tory","0265"]
 ];
 
 const MISE = [
@@ -9737,6 +9738,8 @@ Object.assign(ES,{"DDB stands for Dawn Dee Bar. It is the chocolate version of o
 /* 12/11: drinks off the printed menu (Reference & Archive) and the quiz lines rewritten around them */
 Object.assign(ES,{"Drinks off the current menu": "Bebidas fuera del menú actual", "not on the printed menu, so do not offer them": "no están en el menú impreso, así que no las ofrezcas", "Kept so you can answer a guest who remembers one. Tell them it is not on the menu right now, then offer something close from the Drinks tab.": "Se guardan para que puedas responder a un cliente que recuerde una. Dile que no está en el menú ahora mismo y ofrécele algo parecido de la pestaña de Bebidas.", "Wines by the glass": "Vinos por copa", "Last price": "Último precio", "What it was": "Qué era", "Grape, region, producer, year": "Uva, región, productor, año", "Notes": "Notas", "Off the menu": "Fuera del menú", "Not on the menu right now.": "No está en el menú ahora mismo.", "Scotch": "Whisky escocés", "High-End Whiskey (1 oz unless marked)": "Whiskey de alta gama (1 oz salvo que se indique)", "Only as a dessert cocktail": "Solo como cóctel de postre", "Espresso Martini or DDB Chocolate Espresso Martini": "Espresso Martini o DDB Chocolate Espresso Martini", "The dessert drink lane is the Espresso Martini or the DDB Chocolate Espresso Martini. Both are $17.": "La línea de bebidas de postre es el Espresso Martini o el DDB Chocolate Espresso Martini. Los dos cuestan $17.", "Blanton's is on the high end list, and every high end pour is 1 oz. Everything on the regular bourbon list is a 2 oz pour.": "Blanton's está en la lista de alta gama, y todo lo de alta gama se sirve en 1 oz. Todo lo de la lista normal de bourbon se sirve en 2 oz.", "Jameson Irish is $11 — smooth and light. Crown and Canadian Club are Canadian, Gentleman Jack is Tennessee.": "Jameson irlandés cuesta $11 — suave y ligero. Crown y Canadian Club son canadienses, Gentleman Jack es de Tennessee.", "A Bardstown collab finished in Silver Oak Cabernet barrels": "Una colaboración de Bardstown terminada en barricas de Cabernet de Silver Oak", "An Elijah Craig bourbon aged 18 years": "Un bourbon Elijah Craig añejado 18 años", "\"You're pouring from a barrel our own team chose in Bardstown, Kentucky.\" $30. Silver Oak is the other Bardstown collab on our list.": "\"Estás sirviendo de una barrica que nuestro propio equipo eligió en Bardstown, Kentucky\". $30. Silver Oak es la otra colaboración de Bardstown en nuestra lista.", "The wine bottle pour": "Servir la botella de vino", "Bananas Foster and the tower pasta are the back's shows. The smoke is yours to lift at the table, and the A5 and every wine bottle are a manager's.": "Bananas Foster y la pasta de la torre son los shows del back. El humo lo levantas tú en la mesa, y el A5 y cada botella de vino son de un manager."});
 Object.assign(ES,{"Best with": "Va mejor con", "A lighter, elegant red with fresh cherry, raspberry and a silky finish.": "Un tinto más ligero y elegante, con cereza fresca, frambuesa y un final sedoso.", "Bourgogne Côte d’Or, Burgundy, France": "Bourgogne Côte d’Or, Borgoña, Francia"});
+/* 12/31 Front POS search */
+Object.assign(ES,{"◊ people": "◊ personas", "Search a name or number...": "Busca un nombre o número...", "Nobody by that name or number.": "Nadie con ese nombre o número."});
 
 </script>
 <script>
@@ -11449,6 +11452,13 @@ function tbl(head,rows,cls){
   return `<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${cls&&cls[i]?' class="'+cls[i]+'"':''}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+/* Front POS list, filtered by any part of a name or number */
+function posTable(q){
+  q=String(q||"").toLowerCase().trim();
+  const rows=FRONT_POS.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].includes(q));
+  return rows.length?tbl(["Front","POS #"],rows.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))
+    :`<p class="sub">Nobody by that name or number.</p>`;
+}
 const acc=(title,hint,body,open)=>`<details class="acc"${open?" open":""}><summary>${title}<span class="hint">${hint}</span></summary><div class="accbody">${body}</div></details>`;
 
 function addJumps(key){
@@ -11974,9 +11984,10 @@ function build(){
 
   /* ---------- FRONT POS ---------- */
   $("#p-pos").innerHTML = (typeof FRONT_POS==="undefined") ? "" : `
-    <div class="sechead" id="sec-pos"><h2>Front POS numbers</h2><span>${FRONT_POS.length} on the sheet up front</span></div>
+    <div class="sechead" id="sec-pos"><h2>Front POS numbers</h2><span>${FRONT_POS.length} people</span></div>
+    <input class="fsearch" id="posQ" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search a name or number...">
     <p class="sub" style="margin:0 0 10px">Straight off the sheet taped up front. Two crossed-out rows are not here, and the asterisk is printed on the original — nobody has told us what it marks.</p>
-    ${tbl(["Front","POS #"],FRONT_POS.map(r=>[`<b>${esc(r[0])}</b>`,`<span class="mono">${esc(r[1])}</span>`]))}`;
+    <div id="posOut">${posTable("")}</div>`;
 
   /* ---------- STUDY — "Floor IQ" ---------- */
   const QT=[["all","Everything"],["seasonal","Seasonal cocktails"],["filet","Filet"],["ribeye","Ribeye & big cuts"],["temps","Temps & toppings"],["allergen","Allergens"],["cocktail","Signatures"],["wine","Wine"],["food","Food"],["sides","Sides"],["dessert","Desserts"],["spirits","Spirits & beer"],["service","Service"],["money","Money"],["house","The House"],["front","Front server"]];
@@ -12171,7 +12182,7 @@ function build(){
       <li>The old Kristen Sundae was named for a former owner's wife.</li></ul>`)}
 
     <div class="sechead"><h2>About this app</h2><span>read once</span></div>
-    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>12/29/2026</b>.</div>
+    <div class="note">Mo's Server Command Center — built by Evan (back server) as a training and money tool for the team. It is a STUDY COPY, not official house policy: menus, prices, and rules change, so when a dollar matters, verify in Toast or with a manager. The checkout math is proven against real graded checkouts. Spot something wrong or outdated? Tell Evan — corrections go in same-day. Updated <b>12/31/2026</b>.</div>
     </div>`;
 
   /* ---------- VOCABULARY ---------- */
@@ -12299,6 +12310,7 @@ function build(){
     renderAllergens();};
   $("#allergyQ").oninput=renderAllergens;
   $("#tcQ").oninput=tcRender;
+  if($("#posQ"))$("#posQ").oninput=e=>{$("#posOut").innerHTML=posTable(e.target.value);};
   $("#tcPicks").onclick=e=>{const x=e.target.closest("button");if(!x)return;
     if(x.dataset.i==="__clear"){TCSEL=[];$("#tcQ").value="";} else{tcToggle(+x.dataset.i); if(!x.classList.contains("on"))$("#tcQ").value="";}
     tcRender();};
@@ -13312,7 +13324,7 @@ buildNav(); build();
     lab.setAttribute("for",field.id);
   });
   [["#gsearch","Search the whole app"],["#wineQ","Search wine"],["#drinkQ","Search drinks"],
-   ["#allergyQ","Search dishes by name"],["#tcQ","Add a dish the table ordered"]].forEach(([sel,name])=>{
+   ["#allergyQ","Search dishes by name"],["#tcQ","Add a dish the table ordered"],["#posQ","Search POS numbers"]].forEach(([sel,name])=>{
     const el=$(sel); if(el&&!el.getAttribute("aria-label"))el.setAttribute("aria-label",name);
   });
 })();

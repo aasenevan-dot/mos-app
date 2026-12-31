@@ -56,7 +56,8 @@ const FRONT_POS = [
  ["Nate *","478"],
  ["Fabian *","479"],
  ["AlexB *","480"],
- ["Evan","3690"]
+ ["Evan","3690"],
+ ["Tory","0265"]
 ];
 
 const MISE = [
